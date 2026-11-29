@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sailor · Vourvourou</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=GFS+Didot&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1631260513127-96af176d3fbb?auto=format&fit=crop&w=2000&q=80">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          linen: '#F3EEE4', sand: '#E6DECF', ink: '#18221D', mist: '#5E6B63',
+          teal: { DEFAULT: '#2E6E6A', deep: '#245855' }, brass: '#B08D57'
+        },
+        fontFamily: {
+          serif: ['"Instrument Serif"', '"GFS Didot"', 'Georgia', 'serif'],
+          sans: ['"DM Sans"', 'Commissioner', 'system-ui', 'sans-serif'],
+          mono: ['"DM Mono"', 'ui-monospace', 'monospace']
+        },
+        maxWidth: { site: '1360px' }
+      }
+    }
+  };
+</script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<style>
+  :root{
+    --linen:#F3EEE4; --sand:#E6DECF; --ink:#18221D; --mist:#5E6B63; --teal:#2E6E6A; --teal-deep:#245855; --brass:#B08D57;
+    --hair:rgba(24,34,29,.12); --hair-light:rgba(243,238,228,.18);
+    --ease:cubic-bezier(0.16,1,0.3,1);
+  }
+  html,body{overflow-x:clip}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+  body{background:var(--linen);color:var(--ink);font-family:"DM Sans",Commissioner,system-ui,sans-serif;font-size:clamp(16px,1.05vw,18px);line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:var(--teal);color:var(--linen)}
+  img{display:block;max-width:100%}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  .lenis.lenis-stopped{overflow:hidden}
+
+  /* Type */
+  .display{font-family:"Instrument Serif","GFS Didot",Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:.98}
+  .display em,.h2 em{font-style:italic}
+  .h1{font-size:clamp(2.75rem,7.4vw,8rem)}
+  .h2{font-family:"Instrument Serif","GFS Didot",Georgia,serif;font-weight:400;font-size:clamp(2.4rem,5.2vw,5.25rem);line-height:1;letter-spacing:-.015em}
+  .h3{font-family:"Instrument Serif","GFS Didot",Georgia,serif;font-weight:400;font-size:clamp(1.75rem,2.6vw,2.6rem);line-height:1.05}
+  .label{font-family:"DM Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;line-height:1.4}
+  .tnum{font-variant-numeric:tabular-nums}
+  .lede{font-size:clamp(1.05rem,1.35vw,1.25rem);line-height:1.6;color:var(--mist)}
+
+  /* Layout */
+  .wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:clamp(16px,4vw,56px)}
+  .section{padding-block:clamp(88px,12vw,176px)}
+  section[id]{scroll-margin-top:72px}
+  .hair{border-color:var(--hair)}
+  .rule{height:1px;background:var(--hair);transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
+  .is-in .rule,.rule.is-in{transform:scaleX(1)}
+  .on-dark .rule{background:var(--hair-light)}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:0 1.5rem;border-radius:999px;font-weight:500;font-size:15px;letter-spacing:.01em;transition:background .5s var(--ease),color .5s var(--ease),transform .5s var(--ease),border-color .5s var(--ease);white-space:nowrap;cursor:pointer}
+  .btn:active{transform:scale(.98)}
+  .btn-teal{background:var(--teal);color:var(--linen)}
+  .btn-teal:hover{background:var(--teal-deep)}
+  .btn-ink{background:var(--ink);color:var(--linen)}
+  .btn-ink:hover{background:#000}
+  .btn-line{border:1px solid currentColor;color:inherit}
+  .btn-line:hover{background:var(--ink);color:var(--linen);border-color:var(--ink)}
+  .on-dark .btn-line:hover{background:var(--linen);color:var(--ink);border-color:var(--linen)}
+  .btn svg{width:18px;height:18px;transition:transform .5s var(--ease)}
+  .btn:hover svg.arrow{transform:translateX(4px)}
+  .link{position:relative;display:inline-flex;align-items:center;gap:.4rem}
+  .link::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform-origin:right;transform:scaleX(0);transition:transform .6s var(--ease)}
+  .link:hover::after{transform-origin:left;transform:scaleX(1)}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:6px}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translate3d(0,24px,0);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+  .reveal.is-in{opacity:1;transform:none}
+  .reveal[data-d="1"]{transition-delay:.08s}.reveal[data-d="2"]{transition-delay:.16s}.reveal[data-d="3"]{transition-delay:.24s}.reveal[data-d="4"]{transition-delay:.32s}
+  .unveil>:first-child{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease)}
+  .unveil.is-in>:first-child{clip-path:inset(0 0 0 0)}
+  .unveil img{transform:scale(1.12);transition:transform 1.8s var(--ease)}
+  .unveil.is-in img{transform:scale(1)}
+
+  /* Nav */
+  #nav{transition:background .6s var(--ease),color .6s var(--ease),border-color .6s var(--ease),transform .6s var(--ease)}
+  #nav.solid{background:rgba(243,238,228,.86);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:var(--ink);border-color:var(--hair)}
+  #nav:not(.solid){color:var(--linen);border-color:transparent}
+  .lang button{opacity:.5;transition:opacity .3s}
+  .lang button[aria-pressed="true"]{opacity:1}
+
+  /* Hero */
+  .kenburns{animation:kb 22s var(--ease) both}
+  @keyframes kb{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+  .hero-scrim{background:linear-gradient(180deg,rgba(24,34,29,.5) 0%,rgba(24,34,29,0) 26%,rgba(24,34,29,.08) 50%,rgba(24,34,29,.78) 100%),linear-gradient(90deg,rgba(24,34,29,.5) 0%,rgba(24,34,29,.15) 55%,rgba(24,34,29,0) 80%)}
+  .glass{background:rgba(24,34,29,.32);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(243,238,228,.22)}
+  .field{display:flex;flex-direction:column;gap:2px;padding:.85rem 1.25rem;min-width:0}
+  .field label,.field .label{color:rgba(243,238,228,.7)}
+  .field input,.field select{background:transparent;color:var(--linen);font-size:15px;font-weight:500;border:0;outline:0;padding:0;width:100%;min-height:26px;color-scheme:dark;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .field select option{color:var(--ink)}
+  .field input::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.7;cursor:pointer}
+  .hero-in>*{opacity:0;transform:translateY(28px);animation:rise 1.4s var(--ease) forwards}
+  .hero-in>*:nth-child(1){animation-delay:.3s}.hero-in>*:nth-child(2){animation-delay:.45s}.hero-in>*:nth-child(3){animation-delay:.6s}.hero-in>*:nth-child(4){animation-delay:.8s}.hero-in>*:nth-child(5){animation-delay:.95s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* Gallery */
+  .bento{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:10px;grid-auto-flow:dense}
+  @media(min-width:768px){.bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(180px,17vw,250px);gap:14px}}
+  .tile{position:relative;overflow:hidden;border-radius:4px;cursor:zoom-in;background:var(--sand)}
+  .tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),opacity .6s}
+  .tile:hover img{transform:scale(1.04)}
+  .tile .cap{position:absolute;inset:auto 0 0 0;padding:14px 16px;color:var(--linen);background:linear-gradient(0deg,rgba(24,34,29,.6),transparent);opacity:0;transform:translateY(8px);transition:.6s var(--ease)}
+  .tile:hover .cap,.tile:focus-visible .cap{opacity:1;transform:none}
+  .tile.enter{animation:tileIn .9s var(--ease) both}
+  @keyframes tileIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+  .chip{min-height:44px;padding:0 1.1rem;border:1px solid var(--hair);border-radius:999px;font-size:14px;transition:.4s var(--ease)}
+  .chip:hover{border-color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--linen);border-color:var(--ink)}
+
+  /* Lightbox */
+  #lightbox{opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s}
+  #lightbox.open{opacity:1;visibility:visible;transition:opacity .5s var(--ease)}
+  #lbImg{transition:opacity .35s var(--ease),transform .6s var(--ease)}
+  #lbImg.swap{opacity:0;transform:scale(.985)}
+  .lb-btn{width:52px;height:52px;border-radius:999px;border:1px solid rgba(243,238,228,.25);display:grid;place-items:center;color:var(--linen);transition:.4s var(--ease)}
+  .lb-btn:hover{background:var(--linen);color:var(--ink)}
+
+  /* Tabs */
+  .tab{position:relative;min-height:48px;padding:0 .25rem;color:var(--mist);transition:color .4s}
+  .tab[aria-selected="true"]{color:var(--ink)}
+  #tabInk{position:absolute;bottom:-1px;height:1px;background:var(--ink);transition:transform .7s var(--ease),width .7s var(--ease)}
+  .seg{display:inline-flex;padding:4px;border:1px solid var(--hair);border-radius:999px;background:rgba(255,255,255,.25)}
+  .seg button{min-height:40px;padding:0 1.1rem;border-radius:999px;font-size:14px;transition:.45s var(--ease)}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--linen)}
+  .xfade{position:relative;overflow:hidden;border-radius:4px;background:var(--sand)}
+  .xfade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s var(--ease),transform 1.6s var(--ease)}
+  .xfade img.out{opacity:0;transform:scale(1.04)}
+  .panel-in{animation:panelIn .8s var(--ease) both}
+  @keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* Calendar */
+  .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px}
+  .day{position:relative;height:46px;display:grid;place-items:center;font-size:14px;font-variant-numeric:tabular-nums;border-radius:999px;transition:background .25s,color .25s;z-index:1}
+  .day:not(:disabled):hover{background:var(--sand)}
+  .day:disabled{color:rgba(24,34,29,.25);cursor:not-allowed}
+  .day.booked{text-decoration:line-through}
+  .day .dot{position:absolute;bottom:7px;left:50%;width:3px;height:3px;border-radius:50%;background:var(--brass);transform:translateX(-50%)}
+  .day.in-range::before{content:"";position:absolute;inset:0 -1px;background:rgba(46,110,106,.12);z-index:-1}
+  .day.start::before,.day.end::before{content:"";position:absolute;inset:0;background:rgba(46,110,106,.12);z-index:-1}
+  .day.start::before{left:50%}.day.end::before{right:50%}
+  .day.start.end::before{display:none}
+  .day.start,.day.end{background:var(--teal)!important;color:var(--linen)}
+  .day.start .dot,.day.end .dot{background:var(--linen)}
+  .shake{animation:shake .5s var(--ease)}
+  @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+
+  /* Drawer */
+  #drawer{visibility:hidden;transition:visibility 0s .7s}
+  #drawer.open{visibility:visible;transition:none}
+  #drawerScrim{opacity:0;transition:opacity .6s var(--ease)}
+  #drawer.open #drawerScrim{opacity:1}
+  #drawerPanel{transform:translateY(100%);transition:transform .7s var(--ease)}
+  @media(min-width:768px){#drawerPanel{transform:translateX(100%)}}
+  #drawer.open #drawerPanel{transform:none}
+  .input{width:100%;min-height:52px;padding:.85rem 1rem;border:1px solid var(--hair);border-radius:4px;background:rgba(255,255,255,.45);font-size:16px;transition:border-color .3s,background .3s}
+  .input:focus{outline:0;border-color:var(--teal);background:#fff}
+  .input.err{border-color:#A2462E}
+
+  /* Accordion */
+  .acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+  .acc-body>div{overflow:hidden}
+  .acc[data-open="true"] .acc-body{grid-template-rows:1fr}
+  .acc .acc-icon{transition:transform .7s var(--ease)}
+  .acc[data-open="true"] .acc-icon{transform:rotate(45deg)}
+
+  /* Chart */
+  .chart path.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3.2s var(--ease)}
+  .chart.is-in path.draw{stroke-dashoffset:0}
+  .pin circle{transition:r .5s var(--ease),fill .4s}
+  .pin.hot circle.ring{r:20}
+  .pin.hot circle.core{fill:var(--teal)}
+  .loc-row{transition:background .4s var(--ease),padding .5s var(--ease)}
+  .loc-row:hover,.loc-row.hot{background:rgba(176,141,87,.09);padding-left:.75rem}
+
+  /* Extras rail */
+  .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+  .rail::-webkit-scrollbar{display:none}
+  .rail>*{scroll-snap-align:start;flex:0 0 auto}
+  .xtra[aria-pressed="true"]{background:var(--teal);color:var(--linen);border-color:var(--teal)}
+
+  /* Sticky mobile bar */
+  #mbar{transform:translateY(120%);transition:transform .7s var(--ease)}
+  #mbar.show{transform:none}
+
+  /* Mobile menu */
+  #mmenu{clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease);visibility:hidden}
+  #mmenu.open{clip-path:inset(0 0 0 0);visibility:visible}
+  #mmenu a{opacity:0;transform:translateY(16px);transition:.7s var(--ease)}
+  #mmenu.open a{opacity:1;transform:none}
+
+  .count{display:inline-block}
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+    .reveal,.hero-in>*{opacity:1!important;transform:none!important}
+    .unveil>:first-child{clip-path:none!important}
+    .unveil img{transform:none!important}
+    .chart path.draw{stroke-dashoffset:0!important}
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ═══════════ 00 · NAV ═══════════ -->
+<header id="nav" class="fixed inset-x-0 top-0 z-50 border-b">
+  <div class="wrap flex h-[68px] md:h-[76px] items-center justify-between gap-6">
+    <a href="#top" class="flex items-baseline gap-3 shrink-0" aria-label="Sailor, back to top">
+      <span class="font-serif text-[28px] leading-none tracking-tight">Sailor</span>
+      <span class="label hidden sm:inline opacity-70" data-i18n="nav.sub">Vourvourou · Sithonia</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-9 text-[14px]" aria-label="Main">
+      <a class="link" href="#suites" data-i18n="nav.suites">Suites</a>
+      <a class="link" href="#gallery" data-i18n="nav.gallery">Gallery</a>
+      <a class="link" href="#shore" data-i18n="nav.shore">The Shore</a>
+      <a class="link" href="#stay" data-i18n="nav.stay">Stay</a>
+      <a class="link" href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="flex items-center gap-3 md:gap-5">
+      <div class="lang label flex items-center gap-2" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true" class="min-h-[44px] px-1">EN</button>
+        <span class="opacity-40">/</span>
+        <button type="button" data-lang="el" aria-pressed="false" class="min-h-[44px] px-1">ΕΛ</button>
+      </div>
+      <a href="#stay" class="btn btn-line !min-h-[42px] !px-5 text-[14px] hidden md:inline-flex" data-i18n="nav.cta">Check dates</a>
+      <button id="menuBtn" type="button" class="lg:hidden w-11 h-11 grid place-items-center -mr-2" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mmenu" class="fixed inset-0 z-[45] bg-ink text-linen lg:hidden" aria-hidden="true">
+  <div class="wrap h-full flex flex-col pt-[110px] pb-10">
+    <nav class="flex flex-col gap-1" aria-label="Mobile">
+      <a href="#suites" class="font-serif text-[44px] leading-[1.15]" style="transition-delay:.12s" data-i18n="nav.suites">Suites</a>
+      <a href="#gallery" class="font-serif text-[44px] leading-[1.15]" style="transition-delay:.17s" data-i18n="nav.gallery">Gallery</a>
+      <a href="#shore" class="font-serif text-[44px] leading-[1.15]" style="transition-delay:.22s" data-i18n="nav.shore">The Shore</a>
+      <a href="#stay" class="font-serif text-[44px] leading-[1.15]" style="transition-delay:.27s" data-i18n="nav.stay">Stay</a>
+      <a href="#faq" class="font-serif text-[44px] leading-[1.15]" style="transition-delay:.32s" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="mt-auto">
+      <a href="#stay" class="btn btn-teal w-full" style="transition-delay:.4s" data-i18n="nav.cta">Check dates</a>
+      <p class="label mt-6 opacity-60" data-i18n="nav.mfoot">Two suites · Vourvourou, Halkidiki</p>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ═══════════ 01 · HERO ═══════════ -->
+<section class="relative min-h-[100svh] flex flex-col justify-end overflow-hidden bg-ink text-linen" aria-label="Welcome">
+  <div class="absolute inset-0">
+    <img class="kenburns w-full h-full object-cover" src="https://images.unsplash.com/photo-1631260513127-96af176d3fbb?auto=format&fit=crop&w=2000&q=80" srcset="https://images.unsplash.com/photo-1631260513127-96af176d3fbb?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1631260513127-96af176d3fbb?auto=format&fit=crop&w=1400&q=80 1400w, https://images.unsplash.com/photo-1631260513127-96af176d3fbb?auto=format&fit=crop&w=2000&q=80 2000w" sizes="100vw" alt="Aerial view of pine forest meeting turquoise water on the Sithonia coast" fetchpriority="high">
+    <div class="absolute inset-0 hero-scrim"></div>
+  </div>
+  <div class="absolute inset-x-0 top-[96px] md:top-[112px] wrap flex justify-end pointer-events-none">
+    <p class="label text-linen/75 text-right leading-6">40.19° N · 23.79° E<br><span class="opacity-70">Log 01 / <span data-i18n="hero.arrival">Arrival</span></span></p>
+  </div>
+
+  <div class="relative wrap pt-40 pb-8 md:pb-12 hero-in">
+    <p class="label text-linen/80 mb-6" data-i18n="hero.eyebrow">Two pool suites · Vourvourou, Sithonia</p>
+    <h1 class="display h1 max-w-[13ch]" data-i18n="hero.h1">Pine shade, salt water, and <em>nine small islands</em> to wake up to.</h1>
+    <p class="mt-6 md:mt-8 max-w-[44ch] text-[17px] md:text-[19px] text-linen/85 leading-relaxed" data-i18n="hero.sub">Two private suites with their own plunge pools, a short walk above the quietest bay in Halkidiki.</p>
+
+    <!-- Booking bar -->
+    <form id="heroBar" class="glass mt-10 md:mt-14 rounded-[18px] md:rounded-full hidden md:flex items-stretch max-w-[980px] p-2" autocomplete="off">
+      <div class="field flex-[1.1] border-r border-linen/15">
+        <label class="label" for="hSuite" data-i18n="bar.suite">Suite</label>
+        <select id="hSuite">
+          <option value="three">Sailor Three</option>
+          <option value="two">Sailor Two</option>
+          <option value="either" data-i18n="bar.either">Either</option>
+        </select>
+      </div>
+      <div class="field flex-1 border-r border-linen/15">
+        <label class="label" for="hIn" data-i18n="bar.in">Arrive</label>
+        <input id="hIn" type="date">
+      </div>
+      <div class="field flex-1 border-r border-linen/15">
+        <label class="label" for="hOut" data-i18n="bar.out">Depart</label>
+        <input id="hOut" type="date">
+      </div>
+      <div class="field flex-[.9]">
+        <label class="label" for="hGuests" data-i18n="bar.guests">Guests</label>
+        <select id="hGuests"></select>
+      </div>
+      <button type="submit" class="btn btn-teal !min-h-[60px] !px-8 shrink-0">
+        <span data-i18n="bar.cta">See my rate</span><i data-lucide="arrow-right" class="arrow"></i>
+      </button>
+    </form>
+    <a href="#stay" class="md:hidden glass mt-9 flex items-center justify-between rounded-full pl-6 pr-2 py-2">
+      <span class="flex items-center gap-3 text-[15px]"><i data-lucide="calendar" class="w-[18px] h-[18px] opacity-80"></i><span data-i18n="nav.cta">Check dates</span></span>
+      <span class="btn btn-teal !min-h-[44px] !px-4" aria-hidden="true"><i data-lucide="arrow-right" class="arrow"></i></span>
+    </a>
+
+    <p class="mt-6 text-[13px] md:text-[14px] text-linen/85 flex flex-wrap gap-x-3 gap-y-1 items-center" data-i18n="hero.value">
+      <span><i data-lucide="shield-check" class="inline w-4 h-4 -mt-0.5 mr-1 text-brass"></i>Booking direct: <strong class="font-semibold text-linen">10% below platforms</strong></span><span class="opacity-40">·</span><span>Welcome basket on arrival</span><span class="opacity-40">·</span><span>Free cancellation up to 21 days</span>
+    </p>
+  </div>
+  <div class="relative wrap pb-6 hidden md:flex justify-between items-end text-linen/60">
+    <span class="label" data-i18n="hero.scroll">Scroll</span>
+    <span class="block w-px h-10 bg-linen/40 origin-top animate-pulse"></span>
+  </div>
+</section>
+
+<!-- ═══════════ 02 · STATEMENT ═══════════ -->
+<section id="place" class="section">
+  <div class="wrap grid lg:grid-cols-12 gap-12 lg:gap-8 items-start">
+    <div class="lg:col-span-7">
+      <p class="label text-mist reveal">Log 01 · <span data-i18n="place.label">The place</span></p>
+      <p class="mt-8 font-serif text-[clamp(1.9rem,3.5vw,3.4rem)] leading-[1.12] tracking-[-.01em] reveal" data-d="1" data-i18n="place.statement">Vourvourou is the side of Sithonia people keep quiet about. The pines come all the way down to the water, the sea stays shallow and clear for a long way out, and the islands of Diaporos sit close enough to reach by kayak before breakfast.</p>
+      <p class="mt-8 lede max-w-[52ch] reveal" data-d="2" data-i18n="place.body">Sailor is two suites and nothing more. No reception desk, no crowded pool deck, no one in the next sunbed. Just a terrace, your own water, and a host a message away.</p>
+    </div>
+    <figure class="lg:col-span-4 lg:col-start-9 lg:mt-24 unveil">
+      <div class="aspect-[4/5] overflow-hidden rounded-[4px]">
+        <img loading="lazy" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1694784530121-f23d55bb5dc8?auto=format&fit=crop&w=1000&q=80" alt="A pine leaning over calm turquoise water">
+      </div>
+      <figcaption class="label text-mist mt-4">Fig. 01 — <span data-i18n="place.fig">Pines to the waterline</span></figcaption>
+    </figure>
+  </div>
+  <div class="wrap mt-20 md:mt-28 reveal">
+    <div class="rule"></div>
+    <div class="grid sm:grid-cols-3">
+      <div class="py-8 sm:pr-8 border-b sm:border-b-0 sm:border-r hair">
+        <p class="font-serif text-[clamp(2.6rem,4vw,3.8rem)] leading-none">900 m</p>
+        <p class="mt-3 text-mist" data-i18n="fact.1">to the water</p>
+      </div>
+      <div class="py-8 sm:px-8 border-b sm:border-b-0 sm:border-r hair">
+        <p class="font-serif text-[clamp(2.6rem,4vw,3.8rem)] leading-none" data-i18n="fact.2a">Private</p>
+        <p class="mt-3 text-mist" data-i18n="fact.2">plunge pools</p>
+      </div>
+      <div class="py-8 sm:pl-8">
+        <p class="font-serif text-[clamp(2.6rem,4vw,3.8rem)] leading-none" data-i18n="fact.3a">Only two</p>
+        <p class="mt-3 text-mist" data-i18n="fact.3">suites</p>
+      </div>
+    </div>
+    <div class="rule"></div>
+  </div>
+</section>
+
+<!-- ═══════════ 03 · SUITES ═══════════ -->
+<section id="suites" class="section !pt-0">
+  <div class="wrap">
+    <div class="grid lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-7">
+        <p class="label text-mist reveal">Log 02 · <span data-i18n="suites.label">The suites</span></p>
+        <h2 class="h2 mt-6 reveal" data-d="1" data-i18n="suites.h">Two suites, each with <em>its own pool.</em></h2>
+      </div>
+      <p class="lg:col-span-4 lg:col-start-9 lede reveal" data-d="2" data-i18n="suites.intro">Pick the one that fits how you travel. Both have the same terrace views, the same linen, and the same quiet.</p>
+    </div>
+
+    <div class="mt-16 md:mt-20 grid md:grid-cols-2 gap-14 md:gap-8 lg:gap-14">
+      <!-- Three -->
+      <article class="reveal">
+        <div class="unveil aspect-[4/5] md:aspect-[5/6] overflow-hidden rounded-[4px] relative">
+          <img loading="lazy" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1596445160941-797eb529e19a?auto=format&fit=crop&w=1200&q=80" alt="Private pool with sea view framed by pines">
+          <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s3.tag">For two</span>
+        </div>
+        <div class="mt-8 flex items-end justify-between gap-6">
+          <h3 class="display text-[clamp(3.5rem,7vw,6.5rem)] leading-[.85]">Three</h3>
+          <p class="text-right tnum pb-2"><span class="label text-mist block" data-i18n="from">from</span><span class="font-serif text-[30px] leading-none">€135</span><span class="text-mist text-[14px]" data-i18n="pernight"> / night</span></p>
+        </div>
+        <p class="mt-5 text-[18px] max-w-[42ch]" data-i18n="s3.line">A sea-view studio for two, with a plunge pool a few steps from the bed.</p>
+        <ul class="mt-6 grid grid-cols-2 border-t hair text-[14px]">
+          <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-mist"></i><span data-i18n="s3.sp1">2 adults</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="square-dashed" class="w-4 h-4 text-mist"></i><span>25 m²</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="bed-double" class="w-4 h-4 text-mist"></i><span data-i18n="s3.sp3">Double bed</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="waves" class="w-4 h-4 text-mist"></i><span data-i18n="sp.pool">Private plunge pool</span></li>
+        </ul>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <button type="button" class="btn btn-ink" data-reserve="three"><span data-i18n="cta.reserve">Reserve this suite</span><i data-lucide="arrow-right" class="arrow"></i></button>
+          <button type="button" class="btn btn-line" data-inside="three" data-i18n="cta.inside">Look inside</button>
+        </div>
+      </article>
+      <!-- Two -->
+      <article class="reveal md:mt-28" data-d="2">
+        <div class="unveil aspect-[4/5] md:aspect-[5/6] overflow-hidden rounded-[4px] relative">
+          <img loading="lazy" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1571666402424-c17d7e0cf0dd?auto=format&fit=crop&w=1200&q=80" alt="Pool on a lawn above the sea">
+          <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s2.tag">For up to three</span>
+        </div>
+        <div class="mt-8 flex items-end justify-between gap-6">
+          <h3 class="display text-[clamp(3.5rem,7vw,6.5rem)] leading-[.85]">Two</h3>
+          <p class="text-right tnum pb-2"><span class="label text-mist block" data-i18n="from">from</span><span class="font-serif text-[30px] leading-none">€160</span><span class="text-mist text-[14px]" data-i18n="pernight"> / night</span></p>
+        </div>
+        <p class="mt-5 text-[18px] max-w-[42ch]" data-i18n="s2.line">A little more room for a friend or a teenager, the same pool and the same sea view.</p>
+        <!-- [confirm] Sailor Two size & beds -->
+        <ul class="mt-6 grid grid-cols-2 border-t hair text-[14px]">
+          <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-mist"></i><span data-i18n="s2.sp1">Up to 3 guests</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="square-dashed" class="w-4 h-4 text-mist"></i><span>35 m²</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="bed-double" class="w-4 h-4 text-mist"></i><span data-i18n="s2.sp3">Double + single</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="waves" class="w-4 h-4 text-mist"></i><span data-i18n="sp.pool">Private plunge pool</span></li>
+        </ul>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <button type="button" class="btn btn-ink" data-reserve="two"><span data-i18n="cta.reserve">Reserve this suite</span><i data-lucide="arrow-right" class="arrow"></i></button>
+          <button type="button" class="btn btn-line" data-inside="two" data-i18n="cta.inside">Look inside</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 04 · GALLERY ═══════════ -->
+<section id="gallery" class="section bg-sand/60 relative">
+  <div class="wrap">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <div>
+        <p class="label text-mist reveal">Log 03 · <span data-i18n="gal.label">The light</span></p>
+        <h2 class="h2 mt-6 max-w-[16ch] reveal" data-d="1" data-i18n="gal.h">Mornings here are <em>blue and green</em> until about ten.</h2>
+      </div>
+      <div class="flex flex-wrap gap-2 reveal" data-d="2" role="group" aria-label="Filter photos" id="chips">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="gal.all">All</button>
+        <button type="button" class="chip" data-filter="two" aria-pressed="false">Sailor Two</button>
+        <button type="button" class="chip" data-filter="three" aria-pressed="false">Sailor Three</button>
+        <button type="button" class="chip" data-filter="shore" aria-pressed="false" data-i18n="gal.shore">The Shore</button>
+      </div>
+    </div>
+    <div id="bento" class="bento mt-12 md:mt-16"></div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" class="fixed inset-0 z-[70] bg-ink/[.97] text-linen flex flex-col" role="dialog" aria-modal="true" aria-label="Photo viewer" data-lenis-prevent>
+  <div class="wrap flex items-center justify-between h-[76px] shrink-0">
+    <span id="lbCount" class="label tnum">01 / 12</span>
+    <button id="lbClose" type="button" class="lb-btn" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  <div id="lbStage" class="relative flex-1 min-h-0 flex items-center justify-center px-4 md:px-28 touch-pan-y">
+    <img id="lbImg" src="" alt="" class="max-h-full max-w-full object-contain rounded-[2px] select-none" draggable="false">
+    <button id="lbPrev" type="button" class="lb-btn absolute left-4 md:left-8 top-1/2 -translate-y-1/2 hidden md:grid" aria-label="Previous photo"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+    <button id="lbNext" type="button" class="lb-btn absolute right-4 md:right-8 top-1/2 -translate-y-1/2 hidden md:grid" aria-label="Next photo"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+  </div>
+  <div class="wrap py-6 md:py-8 shrink-0 flex items-center justify-between gap-6">
+    <p id="lbCap" class="font-serif text-[20px] md:text-[24px] leading-snug max-w-[56ch]"></p>
+    <div class="flex gap-2 md:hidden shrink-0">
+      <button type="button" class="lb-btn" data-lb="-1" aria-label="Previous photo"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+      <button type="button" class="lb-btn" data-lb="1" aria-label="Next photo"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 05 · INSIDE ═══════════ -->
+<section id="inside" class="section">
+  <div class="wrap">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <div>
+        <p class="label text-mist reveal">Log 04 · <span data-i18n="in.label">Inside</span></p>
+        <h2 class="h2 mt-6 max-w-[18ch] reveal" data-d="1" data-i18n="in.h">Small enough to feel <em>private.</em> Fitted for long, slow days.</h2>
+      </div>
+      <div class="seg reveal" data-d="2" role="group" aria-label="Choose suite" id="inSeg">
+        <button type="button" data-suite="two" aria-pressed="false">Sailor Two</button>
+        <button type="button" data-suite="three" aria-pressed="true">Sailor Three</button>
+      </div>
+    </div>
+
+    <div class="mt-12 md:mt-16 relative border-b hair reveal">
+      <div class="flex gap-6 md:gap-12 overflow-x-auto" role="tablist" aria-label="Suite details" id="tabs" style="scrollbar-width:none">
+        <button class="tab whitespace-nowrap" role="tab" data-tab="pool" aria-selected="true" data-i18n="tab.pool">Pool &amp; Terrace</button>
+        <button class="tab whitespace-nowrap" role="tab" data-tab="bed" aria-selected="false" data-i18n="tab.bed">Bed</button>
+        <button class="tab whitespace-nowrap" role="tab" data-tab="kitchen" aria-selected="false" data-i18n="tab.kitchen">Kitchenette</button>
+        <button class="tab whitespace-nowrap" role="tab" data-tab="details" aria-selected="false" data-i18n="tab.details">Details</button>
+      </div>
+      <span id="tabInk" style="left:0"></span>
+    </div>
+
+    <div class="mt-10 md:mt-14 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center" role="tabpanel" id="tabPanel">
+      <div class="lg:col-span-7 xfade aspect-[4/3] reveal" id="tabImgs">
+        <img alt="">
+        <img alt="" class="out">
+      </div>
+      <div class="lg:col-span-5" id="tabText"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 06 · DIRECT ═══════════ -->
+<section id="direct" class="section bg-ink text-linen on-dark relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="wrap relative grid lg:grid-cols-12 gap-14 lg:gap-10 items-start">
+    <div class="lg:col-span-5">
+      <p class="label text-linen/60 reveal">Log 05 · <span data-i18n="dir.label">Direct</span></p>
+      <h2 class="h2 mt-6 reveal" data-d="1" data-i18n="dir.h">Same suite. <em>Better terms.</em></h2>
+      <p class="mt-8 text-linen/70 text-[18px] max-w-[40ch] reveal" data-d="2" data-i18n="dir.intro">Platforms take a cut of every night. When you book with us, that money stays with you.</p>
+      <figure class="mt-12 unveil hidden lg:block">
+        <div class="aspect-[4/3] overflow-hidden rounded-[4px]"><img loading="lazy" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1607460877653-8dce31d9857c?auto=format&fit=crop&w=1000&q=80" alt="A small pine-covered islet in calm water"></div>
+      </figure>
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7 reveal" data-d="2">
+      <p class="label text-brass" data-i18n="dir.th">7 nights · Sailor Three · August</p>
+      <div class="mt-6 text-[15px]">
+        <div class="grid grid-cols-[1.1fr_1fr_1fr] gap-4 pb-4 border-b border-linen/20 label text-linen/60">
+          <span></span><span data-i18n="dir.col1">Platforms</span><span class="text-linen" data-i18n="dir.col2">Direct</span>
+        </div>
+        <div class="grid grid-cols-[1.1fr_1fr_1fr] gap-4 py-5 border-b border-linen/15 items-baseline">
+          <span class="text-linen/60" data-i18n="dir.r1">Price</span>
+          <span class="tnum text-linen/70 line-through decoration-linen/40" data-i18n="dir.r1a">about €2,150</span>
+          <span class="tnum font-serif text-[28px] leading-none">€1,925</span>
+        </div>
+        <div class="grid grid-cols-[1.1fr_1fr_1fr] gap-4 py-5 border-b border-linen/15">
+          <span class="text-linen/60" data-i18n="dir.r2">Cancellation</span>
+          <span class="text-linen/70" data-i18n="dir.r2a">Often non-refundable at the lowest rate</span>
+          <span class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-brass"></i><span data-i18n="dir.r2b">Free up to 21 days</span></span>
+        </div>
+        <div class="grid grid-cols-[1.1fr_1fr_1fr] gap-4 py-5 border-b border-linen/15">
+          <span class="text-linen/60" data-i18n="dir.r3">Welcome basket</span>
+          <span class="text-linen/40">—</span>
+          <span class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-brass"></i><span data-i18n="dir.r3b">Included</span></span>
+        </div>
+        <div class="grid grid-cols-[1.1fr_1fr_1fr] gap-4 py-5 border-b border-linen/15">
+          <span class="text-linen/60" data-i18n="dir.r4">Check-in time</span>
+          <span class="text-linen/70" data-i18n="dir.r4a">Fixed window</span>
+          <span class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-brass"></i><span data-i18n="dir.r4b">Flexible on request</span></span>
+        </div>
+        <div class="grid grid-cols-[1.1fr_1fr_1fr] gap-4 py-5 border-b border-linen/15">
+          <span class="text-linen/60" data-i18n="dir.r5">Who you talk to</span>
+          <span class="text-linen/70" data-i18n="dir.r5a">A call centre</span>
+          <span class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-brass"></i><span data-i18n="dir.r5b">The host, on WhatsApp</span></span>
+        </div>
+      </div>
+      <p class="mt-6 text-[13px] text-linen/50 max-w-[56ch]" data-i18n="dir.foot">Platform price based on published August 2027 rates. Direct rate fixed when you confirm.</p>
+      <a href="#stay" class="btn btn-teal mt-10"><span data-i18n="bar.cta">See my rate</span><i data-lucide="arrow-right" class="arrow"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 07 · STAY ESTIMATOR ═══════════ -->
+<section id="stay" class="section">
+  <div class="wrap">
+    <div class="grid lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-8">
+        <p class="label text-mist reveal">Log 06 · <span data-i18n="stay.label">Plan your stay</span></p>
+        <h2 class="h2 mt-6 max-w-[18ch] reveal" data-d="1" data-i18n="stay.h">Pick your dates. <em>See the full price</em> before you ask.</h2>
+      </div>
+    </div>
+
+    <div class="mt-14 md:mt-16 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <!-- Calendar side -->
+      <div class="lg:col-span-7 reveal" id="calWrap">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="seg" role="group" aria-label="Choose suite" id="staySeg">
+            <button type="button" data-suite="two" aria-pressed="false">Sailor Two</button>
+            <button type="button" data-suite="three" aria-pressed="true">Sailor Three</button>
+          </div>
+          <div class="flex items-center gap-1 border hair rounded-full p-1">
+            <button type="button" id="gMinus" class="w-10 h-10 rounded-full grid place-items-center hover:bg-sand transition" aria-label="Fewer guests"><i data-lucide="minus" class="w-4 h-4"></i></button>
+            <span class="min-w-[92px] text-center text-[14px] tnum" id="gLabel">2 adults</span>
+            <button type="button" id="gPlus" class="w-10 h-10 rounded-full grid place-items-center hover:bg-sand transition" aria-label="More guests"><i data-lucide="plus" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t hair pt-6">
+          <div class="flex items-center justify-between">
+            <p class="text-[14px] text-mist" id="calHint" data-i18n="cal.hint">Tap your arrival, then your departure.</p>
+            <div class="flex gap-2">
+              <button type="button" id="calPrev" class="w-11 h-11 rounded-full border hair grid place-items-center hover:bg-ink hover:text-linen transition" aria-label="Previous month"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <button type="button" id="calNext" class="w-11 h-11 rounded-full border hair grid place-items-center hover:bg-ink hover:text-linen transition" aria-label="Next month"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <div id="cal" class="mt-6 grid md:grid-cols-2 gap-10"></div>
+          <div class="mt-8 pt-5 border-t hair flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-mist">
+            <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-ink/40"></span><span data-i18n="cal.avail">Available</span></span>
+            <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-ink/10"></span><span class="line-through" data-i18n="cal.booked">Booked</span></span>
+            <span class="flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-brass"></span><span data-i18n="cal.high">High season</span></span>
+            <span class="label ml-auto" data-i18n="cal.min">Minimum 3 nights · 5 nights in July &amp; August</span>
+          </div>
+          <button type="button" id="calClear" class="link mt-5 text-[14px]" data-i18n="cal.clear">Clear dates</button>
+        </div>
+      </div>
+
+      <!-- Summary card -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-28 reveal" data-d="2" aria-live="polite">
+        <div class="bg-white/55 border hair rounded-[6px] p-6 md:p-9">
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 class="h3" data-i18n="sum.title">Your stay</h3>
+            <span class="label text-mist" id="sumSuite">Sailor Three</span>
+          </div>
+          <div class="rule is-in mt-6"></div>
+          <div id="sumBody" class="mt-6"></div>
+          <button type="button" id="reqBtn" class="btn btn-teal w-full mt-8 !min-h-[56px]"><i data-lucide="message-circle"></i><span data-i18n="sum.cta">Request on WhatsApp</span></button>
+          <p class="mt-4 text-[13px] text-mist flex items-start gap-2"><i data-lucide="shield-check" class="w-4 h-4 mt-[3px] shrink-0 text-teal"></i><span data-i18n="sum.trust">Free cancellation up to 21 days prior · Reply within 2 hours</span></p>
+          <button type="button" id="reqEmail" class="link mt-5 text-[14px] text-mist hover:text-ink"><i data-lucide="mail" class="w-4 h-4"></i><span data-i18n="sum.email">Prefer email? Send the request by email</span></button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 08 · THE SHORE ═══════════ -->
+<section id="shore" class="section bg-sand/60">
+  <div class="wrap">
+    <div class="grid lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-7">
+        <p class="label text-mist reveal">Log 07 · <span data-i18n="sh.label">The shore</span></p>
+        <h2 class="h2 mt-6 max-w-[16ch] reveal" data-d="1" data-i18n="sh.h">Everything worth doing is <em>within twenty minutes.</em></h2>
+      </div>
+      <p class="lg:col-span-4 lg:col-start-9 lede reveal" data-d="2" data-i18n="sh.intro">The bay of Vourvourou is sheltered by Diaporos and its islets, so the water stays calm most days. Here is how far things are, and what we tell friends.</p>
+    </div>
+
+    <div class="mt-14 md:mt-20 grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+      <!-- Chart -->
+      <figure class="lg:col-span-6 reveal">
+        <div class="relative border hair rounded-[6px] bg-linen overflow-hidden">
+          <svg class="chart w-full h-auto block" viewBox="0 0 600 560" role="img" aria-label="Hand-drawn chart of Vourvourou bay and the Diaporos islets">
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(24,34,29,.06)" stroke-width="1"/></pattern>
+            </defs>
+            <rect width="600" height="560" fill="url(#grid)"/>
+            <!-- contours -->
+            <path class="draw" pathLength="1" d="M168,0 C183,40 158,80 188,110 C218,140 250,150 235,190 C220,230 210,262 230,292 C255,327 300,332 290,372 C280,412 262,442 292,472 C312,497 322,530 328,560" fill="none" stroke="rgba(46,110,106,.35)" stroke-width="1" stroke-dasharray="1"/>
+            <path class="draw" pathLength="1" d="M190,0 C205,40 180,80 210,110 C240,140 272,150 257,190 C242,230 232,262 252,292 C277,327 322,332 312,372 C302,412 284,442 314,472 C334,497 344,530 350,560" fill="none" stroke="rgba(46,110,106,.18)" stroke-width="1"/>
+            <!-- mainland -->
+            <path d="M0,0 L150,0 C165,40 140,80 170,110 C200,140 232,150 217,190 C202,230 192,262 212,292 C237,327 282,332 272,372 C262,412 244,442 274,472 C294,497 304,530 310,560 L0,560 Z" fill="#E6DECF"/>
+            <path class="draw" pathLength="1" d="M150,0 C165,40 140,80 170,110 C200,140 232,150 217,190 C202,230 192,262 212,292 C237,327 282,332 272,372 C262,412 244,442 274,472 C294,497 304,530 310,560" fill="none" stroke="#18221D" stroke-width="1.2"/>
+            <!-- pine texture -->
+            <g fill="rgba(24,34,29,.18)">
+              <circle cx="60" cy="80" r="2"/><circle cx="90" cy="130" r="2"/><circle cx="40" cy="190" r="2"/><circle cx="120" cy="210" r="2"/><circle cx="70" cy="300" r="2"/><circle cx="150" cy="360" r="2"/><circle cx="100" cy="420" r="2"/><circle cx="190" cy="470" r="2"/><circle cx="40" cy="500" r="2"/><circle cx="130" cy="50" r="2"/><circle cx="160" cy="300" r="2"/><circle cx="210" cy="420" r="2"/>
+            </g>
+            <!-- Diaporos -->
+            <path d="M390,150 C430,130 480,140 510,175 C540,210 530,250 505,270 C480,295 490,330 460,340 C425,352 405,320 385,300 C360,275 340,240 355,205 C365,180 370,160 390,150 Z" fill="#E6DECF" stroke="#18221D" stroke-width="1.2"/>
+            <text x="430" y="248" font-family="DM Mono" font-size="11" letter-spacing="2" fill="#5E6B63" text-anchor="middle">DIAPOROS</text>
+            <!-- islets -->
+            <g fill="#E6DECF" stroke="#18221D" stroke-width="1">
+              <ellipse cx="315" cy="120" rx="11" ry="6"/><ellipse cx="335" cy="205" rx="7" ry="5"/><ellipse cx="318" cy="292" rx="13" ry="7"/><ellipse cx="350" cy="392" rx="9" ry="5"/><ellipse cx="550" cy="118" rx="10" ry="6"/><ellipse cx="565" cy="330" rx="7" ry="4"/><ellipse cx="440" cy="410" rx="11" ry="6"/><ellipse cx="375" cy="108" rx="6" ry="4"/>
+            </g>
+            <!-- route -->
+            <path class="draw" pathLength="1" d="M235,250 C290,240 320,250 352,232" fill="none" stroke="#B08D57" stroke-width="1.2" stroke-dasharray="3 5"/>
+            <!-- Sailor -->
+            <g transform="translate(118,250)">
+              <rect x="-9" y="-9" width="18" height="18" fill="#18221D" transform="rotate(45)"/>
+              <text x="0" y="34" font-family="DM Mono" font-size="11" letter-spacing="2" fill="#18221D" text-anchor="middle">SAILOR</text>
+            </g>
+            <!-- pins -->
+            <g class="pin" data-pin="1" transform="translate(210,262)"><circle class="ring" r="15" fill="rgba(176,141,87,.18)"/><circle class="core" r="10" fill="#B08D57"/><text y="3.5" font-family="DM Mono" font-size="9" fill="#F3EEE4" text-anchor="middle">01</text></g>
+            <g class="pin" data-pin="2" transform="translate(100,195)"><circle class="ring" r="15" fill="rgba(176,141,87,.18)"/><circle class="core" r="10" fill="#B08D57"/><text y="3.5" font-family="DM Mono" font-size="9" fill="#F3EEE4" text-anchor="middle">02</text></g>
+            <g class="pin" data-pin="3" transform="translate(262,440)"><circle class="ring" r="15" fill="rgba(176,141,87,.18)"/><circle class="core" r="10" fill="#B08D57"/><text y="3.5" font-family="DM Mono" font-size="9" fill="#F3EEE4" text-anchor="middle">03</text></g>
+            <g class="pin" data-pin="4" transform="translate(225,170)"><circle class="ring" r="15" fill="rgba(176,141,87,.18)"/><circle class="core" r="10" fill="#B08D57"/><text y="3.5" font-family="DM Mono" font-size="9" fill="#F3EEE4" text-anchor="middle">04</text></g>
+            <g class="pin" data-pin="5" transform="translate(355,232)"><circle class="ring" r="15" fill="rgba(176,141,87,.18)"/><circle class="core" r="10" fill="#B08D57"/><text y="3.5" font-family="DM Mono" font-size="9" fill="#F3EEE4" text-anchor="middle">05</text></g>
+            <g class="pin" data-pin="6" transform="translate(150,28)"><circle class="ring" r="15" fill="rgba(176,141,87,.18)"/><circle class="core" r="10" fill="#B08D57"/><text y="3.5" font-family="DM Mono" font-size="9" fill="#F3EEE4" text-anchor="middle">06</text></g>
+            <!-- compass -->
+            <g transform="translate(540,500)" stroke="#18221D" fill="none" stroke-width="1"><circle r="22" stroke="rgba(24,34,29,.3)"/><path d="M0,-30 L5,0 L0,30 L-5,0 Z" fill="#18221D" fill-opacity=".85"/><text y="-36" font-family="DM Mono" font-size="10" fill="#18221D" stroke="none" text-anchor="middle">N</text></g>
+            <text x="28" y="540" font-family="DM Mono" font-size="10" letter-spacing="2" fill="#5E6B63">40.19° N · 23.79° E</text>
+          </svg>
+        </div>
+        <figcaption class="label text-mist mt-4" data-i18n="sh.scale">Vourvourou bay · not to scale</figcaption>
+      </figure>
+
+      <!-- Distances -->
+      <div class="lg:col-span-6">
+        <ol class="border-t hair" id="locList"></ol>
+      </div>
+    </div>
+
+    <!-- Insider cards -->
+    <div class="mt-20 md:mt-28 grid md:grid-cols-3 gap-10 md:gap-8">
+      <article class="reveal">
+        <div class="unveil aspect-[4/3] overflow-hidden rounded-[4px]"><img loading="lazy" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1785054158917-83f04ff69e03?auto=format&fit=crop&w=900&q=80" alt="A small boat on clear turquoise water"></div>
+        <p class="label text-mist mt-6" data-i18n="tip.k">Insider · 01</p>
+        <h3 class="h3 mt-3" data-i18n="tip1.t">Take a boat out yourself</h3>
+        <p class="mt-4 text-mist" data-i18n="tip1.b">Small boats under 30 hp need no license in Greece. Rent one for half a day, head for the far side of Diaporos, and you’ll find coves with no one else in them. Go early; the wind picks up after two.</p>
+      </article>
+      <article class="reveal" data-d="1">
+        <div class="unveil aspect-[4/3] overflow-hidden rounded-[4px]"><img loading="lazy" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1687956737469-7d3216f588f2?auto=format&fit=crop&w=900&q=80" alt="White rocks and turquoise water from above"></div>
+        <p class="label text-mist mt-6" data-i18n="tip.k2">Insider · 02</p>
+        <h3 class="h3 mt-3" data-i18n="tip2.t">Swim Karydi before nine</h3>
+        <p class="mt-4 text-mist" data-i18n="tip2.b">By midday Karydi fills up. At eight in the morning the rocks are warm, the water is glass, and you’ll share it with a few locals and their dogs.</p>
+      </article>
+      <article class="reveal" data-d="2">
+        <div class="unveil aspect-[4/3] overflow-hidden rounded-[4px]"><img loading="lazy" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1768322264423-4b0adf0cf31b?auto=format&fit=crop&w=900&q=80" alt="Grilled fish and octopus with salad"></div>
+        <p class="label text-mist mt-6" data-i18n="tip.k3">Insider · 03</p>
+        <h3 class="h3 mt-3" data-i18n="tip3.t">Eat where the fishing boats tie up</h3>
+        <p class="mt-4 text-mist" data-i18n="tip3.b">The tavernas along the water serve whatever came in that morning. Order the grilled fish of the day, a horiatiki, and a jug of local white. Ask us for this week’s favourite.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 09 · EXTRAS ═══════════ -->
+<section id="extras" class="section overflow-hidden">
+  <div class="wrap">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <div>
+        <p class="label text-mist reveal">Log 08 · <span data-i18n="ex.label">Extras</span></p>
+        <h2 class="h2 mt-6 reveal" data-d="1" data-i18n="ex.h">Add a little <em>more</em> to the week.</h2>
+      </div>
+      <div class="flex items-end gap-6">
+        <p class="lede max-w-[40ch] reveal" data-d="2" data-i18n="ex.intro">Add any of these to your request. We arrange everything before you arrive. Prices are estimates and confirmed with your booking.</p>
+        <div class="hidden md:flex gap-2 shrink-0">
+          <button type="button" id="railPrev" class="w-12 h-12 rounded-full border hair grid place-items-center hover:bg-ink hover:text-linen transition" aria-label="Scroll left"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+          <button type="button" id="railNext" class="w-12 h-12 rounded-full border hair grid place-items-center hover:bg-ink hover:text-linen transition" aria-label="Scroll right"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-12 md:mt-16 wrap !pr-0 md:!pr-[clamp(16px,4vw,56px)]">
+    <div class="rail pr-4 md:pr-0" id="rail"></div>
+  </div>
+</section>
+
+<!-- ═══════════ 10 · HOST NOTE ═══════════ -->
+<section id="host" class="section bg-sand/60">
+  <div class="wrap grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+    <figure class="lg:col-span-5 unveil">
+      <div class="aspect-[4/5] overflow-hidden rounded-[4px]"><img loading="lazy" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1650969888342-2dee40b1a755?auto=format&fit=crop&w=1000&q=80" alt="A quiet bay framed by trees"></div>
+    </figure>
+    <div class="lg:col-span-6 lg:col-start-7">
+      <p class="label text-mist reveal">Log 09 · <span data-i18n="host.label">Notes</span></p>
+      <h2 class="h2 mt-6 reveal" data-d="1" data-i18n="host.h">A note from <em>your host.</em></h2>
+      <blockquote class="mt-10 font-serif text-[clamp(1.45rem,2.2vw,2.05rem)] leading-[1.3] reveal" data-d="2">
+        <span class="text-brass text-[1.6em] leading-none align-[-.35em] mr-1">“</span><span data-i18n="host.body">We built Sailor for the kind of holiday we like ourselves: few people, good water, nobody rushing you. There are only two suites, so we know every guest by name. Message us before you arrive and we’ll have the boat booked, the fridge stocked, and the best table at the taverna held.</span>
+      </blockquote>
+      <!-- [confirm] host name -->
+      <p class="mt-8 flex items-center gap-4 reveal" data-d="3"><span class="w-10 h-px bg-ink/40"></span><span class="label" data-i18n="host.sig">Your hosts · Vourvourou</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 11 · FAQ ═══════════ -->
+<section id="faq" class="section">
+  <div class="wrap grid lg:grid-cols-12 gap-12 lg:gap-10">
+    <div class="lg:col-span-4">
+      <p class="label text-mist reveal">Log 10 · <span data-i18n="faq.label">Before you come</span></p>
+      <h2 class="h2 mt-6 reveal" data-d="1" data-i18n="faq.h">Good to <em>know.</em></h2>
+      <p class="mt-8 text-mist reveal" data-d="2"><span data-i18n="faq.more">Something else?</span> <a href="#" class="link text-ink" data-wa-direct data-i18n="faq.ask">Ask us on WhatsApp</a></p>
+    </div>
+    <div class="lg:col-span-8 border-t hair" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ═══════════ 12 · CLOSING ═══════════ -->
+<section id="closing" class="relative min-h-[88svh] flex items-end text-linen overflow-hidden on-dark">
+  <img loading="lazy" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1754901955730-cdef938e3ca2?auto=format&fit=crop&w=2000&q=80" alt="Calm water between two pine-covered shores at sunset">
+  <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-ink/10"></div>
+  <div class="relative wrap pb-20 md:pb-28 pt-40">
+    <p class="label text-linen/70 reveal">Log 11 · <span data-i18n="cl.label">Departure</span></p>
+    <h2 class="display text-[clamp(3rem,8vw,8.5rem)] mt-6 max-w-[14ch] reveal" data-d="1" data-i18n="cl.h">Two suites. Nine islands. <em>Your dates?</em></h2>
+    <p class="mt-8 text-[18px] text-linen/80 max-w-[44ch] reveal" data-d="2" data-i18n="cl.sub">Summer weeks go first. Send a request now. Nothing is charged until we confirm.</p>
+    <div class="mt-10 flex flex-wrap gap-3 reveal" data-d="3">
+      <a href="#stay" class="btn btn-teal"><span data-i18n="nav.cta">Check dates</span><i data-lucide="arrow-right" class="arrow"></i></a>
+      <a href="#" data-wa-direct class="btn btn-line"><i data-lucide="message-circle"></i><span data-i18n="cl.wa">Message on WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═══════════ 13 · FOOTER ═══════════ -->
+<footer class="bg-ink text-linen on-dark relative overflow-hidden pb-28 md:pb-0">
+  <svg class="absolute right-0 top-0 h-full w-auto opacity-[.07] pointer-events-none" viewBox="0 0 400 560" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0,0 C15,40 -10,80 20,110 C50,140 82,150 67,190 C52,230 42,262 62,292 C87,327 132,332 122,372 C112,412 94,442 124,472 C144,497 154,530 160,560" fill="none" stroke="#F3EEE4"/><path d="M40,0 C55,40 30,80 60,110 C90,140 122,150 107,190 C92,230 82,262 102,292 C127,327 172,332 162,372 C152,412 134,442 164,472 C184,497 194,530 200,560" fill="none" stroke="#F3EEE4"/><path d="M240,150 C280,130 330,140 360,175 C390,210 380,250 355,270 C330,295 340,330 310,340 C275,352 255,320 235,300 C210,275 190,240 205,205 C215,180 220,160 240,150 Z" fill="none" stroke="#F3EEE4"/></svg>
+  <div class="wrap relative pt-20 md:pt-28 pb-10">
+    <div class="grid md:grid-cols-12 gap-12">
+      <div class="md:col-span-5">
+        <p class="font-serif text-[64px] md:text-[88px] leading-none">Sailor</p>
+        <p class="mt-5 text-linen/70 max-w-[32ch]" data-i18n="ft.tag">Two pool suites on the Vourvourou shore.</p>
+      </div>
+      <div class="md:col-span-3 text-[15px]">
+        <p class="label text-linen/50" data-i18n="ft.contact">Talk to us</p>
+        <ul class="mt-5 space-y-3">
+          <li><a href="#" data-wa-direct class="link"><i data-lucide="message-circle" class="w-4 h-4"></i><span id="ftWa">WhatsApp</span></a></li>
+          <li><a href="#" id="ftMail" class="link"><i data-lucide="mail" class="w-4 h-4"></i><span id="ftMailTxt"></span></a></li>
+          <li class="text-linen/70 flex gap-2"><i data-lucide="map-pin" class="w-4 h-4 mt-1 shrink-0"></i><span data-i18n="ft.addr">Vourvourou, 630 78, Sithonia, Halkidiki, Greece</span></li>
+        </ul>
+      </div>
+      <div class="md:col-span-4 text-[15px]">
+        <p class="label text-linen/50" data-i18n="ft.stay">The stay</p>
+        <ul class="mt-5 space-y-3 text-linen/70">
+          <li data-i18n="ft.hours">Check-in 15:00–18:00 · Check-out by 11:00</li>
+          <li data-i18n="ft.season">Open May to October</li>
+          <li class="label !tracking-[.12em] leading-6">Sailor Three · <span data-i18n="ft.lic">MHTE</span> 00003950439<br>Sailor Two · <span data-i18n="ft.lic">MHTE</span> <span id="lic2">—</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule is-in mt-16"></div>
+    <div class="mt-6 flex flex-col sm:flex-row gap-4 justify-between text-[13px] text-linen/50">
+      <span data-i18n="ft.copy">© 2027 Sailor Vourvourou</span>
+      <span class="label">40.19° N · 23.79° E</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile sticky bar -->
+<div id="mbar" class="fixed inset-x-0 bottom-0 z-40 md:hidden px-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+  <div class="bg-ink text-linen rounded-[14px] pl-5 pr-2 py-2 flex items-center justify-between gap-3 shadow-[0_12px_40px_rgba(24,34,29,.35)]">
+    <div class="min-w-0">
+      <p class="text-[14px] font-medium truncate" id="mbTop">Sailor Three</p>
+      <p class="text-[13px] text-linen/65 tnum truncate" id="mbSub">from €135 / night</p>
+    </div>
+    <button type="button" id="mbBtn" class="btn btn-teal !min-h-[48px] !px-5 shrink-0" data-i18n="mb.cta">Check dates</button>
+  </div>
+</div>
+
+<!-- Booking drawer -->
+<div id="drawer" class="fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-labelledby="drTitle">
+  <div id="drawerScrim" class="absolute inset-0 bg-ink/50"></div>
+  <div id="drawerPanel" class="absolute bottom-0 inset-x-0 md:inset-y-0 md:left-auto md:right-0 md:w-[500px] max-h-[92svh] md:max-h-none bg-linen rounded-t-[18px] md:rounded-none flex flex-col" data-lenis-prevent>
+    <div class="flex items-center justify-between px-6 md:px-10 h-[72px] border-b hair shrink-0">
+      <h3 id="drTitle" class="font-serif text-[30px] leading-none" data-i18n="dr.title">Almost there</h3>
+      <button type="button" id="drClose" class="w-11 h-11 rounded-full border hair grid place-items-center hover:bg-ink hover:text-linen transition" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="overflow-y-auto px-6 md:px-10 py-8 flex-1 overscroll-contain">
+      <p class="text-mist text-[15px]" data-i18n="dr.intro">Nothing is charged now. We confirm availability, then send a link for the 30% deposit.</p>
+      <div id="drSum" class="mt-6 border hair rounded-[6px] p-5 bg-white/45 text-[14px]"></div>
+      <form id="drForm" class="mt-8 space-y-4" novalidate>
+        <div><label class="label text-mist" for="fName" data-i18n="dr.name">Full name</label><input id="fName" class="input mt-2" autocomplete="name"></div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="label text-mist" for="fEmail" data-i18n="dr.email">Email</label><input id="fEmail" type="email" class="input mt-2" autocomplete="email"></div>
+          <div><label class="label text-mist" for="fPhone" data-i18n="dr.phone">Phone (with country code)</label><input id="fPhone" type="tel" class="input mt-2" autocomplete="tel"></div>
+        </div>
+        <div><label class="label text-mist" for="fTime" data-i18n="dr.time">Expected arrival time</label><input id="fTime" type="time" class="input mt-2" value="16:00"></div>
+        <div><label class="label text-mist" for="fNote" data-i18n="dr.note">Anything we should know?</label><textarea id="fNote" rows="3" class="input mt-2 resize-none" data-i18n-ph="dr.ph" placeholder="Anniversary, late arrival, a boat day…"></textarea></div>
+        <p id="drErr" class="text-[14px] text-[#A2462E] hidden" data-i18n="dr.err">Please add your name and a way to reach you.</p>
+      </form>
+    </div>
+    <div class="px-6 md:px-10 py-5 border-t hair shrink-0 space-y-3 pb-[max(20px,env(safe-area-inset-bottom))]">
+      <button type="button" id="drWa" class="btn btn-teal w-full !min-h-[54px]"><i data-lucide="message-circle"></i><span data-i18n="dr.wa">Send on WhatsApp</span></button>
+      <button type="button" id="drMail" class="btn btn-line w-full"><i data-lucide="mail"></i><span data-i18n="dr.mail">Send by email</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+/* ════════════════════════════════════════════════════════════
+   CONFIG — confirm these with the client before launch
+   ════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  whatsapp: '306900000000',               // [confirm] international format, digits only
+  email: 'stay@sailor-vourvourou.gr',      // [confirm]
+  licenseTwo: '—',                         // [confirm] Sailor Two MHTE number
+  deposit: 0.30,
+  platformFactor: 1 / 0.9,                 // direct is 10% below platforms
+  // Booked ranges per suite: ['YYYY-MM-DD' arrival, 'YYYY-MM-DD' departure). Wire to iCal/PMS later.
+  booked: { three: [], two: [] }
+};
+const SUITES = {
+  three: { name: 'Sailor Three', max: 2, rates: { shoulder: 135, mid: 185, high: 235, peak: 275 } },
+  two:   { name: 'Sailor Two',   max: 3, rates: { shoulder: 160, mid: 215, high: 270, peak: 315 } }   // [confirm]
+};
+const EXTRAS = [
+  { id: 'boat',  price: 90,  per: 'once', img: '1563441770406-7ed86e021641' },
+  { id: 'kayak', price: 35,  per: 'once', img: '1759069418542-ae707c59d2b8' },
+  { id: 'xfer',  price: 130, per: 'once', img: '1522770450359-3de04ff5c9e2' },
+  { id: 'bfast', price: 18,  per: 'day',  img: '1633972767118-9d0b130e025a' },
+  { id: 'late',  price: 40,  per: 'once', img: '1432958820763-f53004484ceb' }
+];
+const IMG = (id, w = 1400) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+/* ════════════════ i18n ════════════════ */
+const EL = {
+  'nav.sub':'Βουρβουρού · Σιθωνία','nav.suites':'Σουίτες','nav.gallery':'Φωτογραφίες','nav.shore':'Η ακτή','nav.stay':'Διαμονή','nav.faq':'Ερωτήσεις','nav.cta':'Δείτε ημερομηνίες','nav.mfoot':'Δύο σουίτες · Βουρβουρού, Χαλκιδική',
+  'hero.arrival':'Άφιξη','hero.eyebrow':'Δύο σουίτες με πισίνα · Βουρβουρού, Σιθωνία',
+  'hero.h1':'Σκιά από πεύκα, αλμύρα, και <em>εννέα μικρά νησιά</em> για πρωινή θέα.',
+  'hero.sub':'Δύο ιδιωτικές σουίτες με δική τους πισίνα, λίγα λεπτά με τα πόδια πάνω από τον πιο ήσυχο κόλπο της Χαλκιδικής.',
+  'hero.value':'<span><i data-lucide="shield-check" class="inline w-4 h-4 -mt-0.5 mr-1 text-brass"></i>Απευθείας κράτηση: <strong class="font-semibold text-linen">10% χαμηλότερα από τις πλατφόρμες</strong></span><span class="opacity-40">·</span><span>Καλάθι καλωσορίσματος</span><span class="opacity-40">·</span><span>Δωρεάν ακύρωση έως 21 ημέρες πριν</span>',
+  'hero.scroll':'Κύλιση',
+  'bar.suite':'Σουίτα','bar.either':'Όποια είναι διαθέσιμη','bar.in':'Άφιξη','bar.out':'Αναχώρηση','bar.guests':'Επισκέπτες','bar.cta':'Δείτε την τιμή σας',
+  'place.label':'Το μέρος',
+  'place.statement':'Η Βουρβουρού είναι η πλευρά της Σιθωνίας που όσοι την ξέρουν δεν τη διαφημίζουν. Τα πεύκα φτάνουν ως το νερό, η θάλασσα μένει ρηχή και διάφανη για πολλά μέτρα, και τα νησιά του Διάπορου είναι τόσο κοντά που φτάνεις με καγιάκ πριν το πρωινό.',
+  'place.body':'Το Sailor είναι δύο σουίτες και τίποτα περισσότερο. Χωρίς ρεσεψιόν, χωρίς γεμάτη πισίνα, χωρίς ξαπλώστρα δίπλα στη δική σας. Μόνο μια βεράντα, το δικό σας νερό, και ένας οικοδεσπότης ένα μήνυμα μακριά.',
+  'place.fig':'Πεύκα ως την ακτή',
+  'fact.1':'από τη θάλασσα','fact.2a':'Ιδιωτικές','fact.2':'πισίνες','fact.3a':'Μόνο δύο','fact.3':'σουίτες',
+  'suites.label':'Οι σουίτες','suites.h':'Δύο σουίτες, η καθεμία με <em>τη δική της πισίνα.</em>','suites.intro':'Διαλέξτε αυτή που ταιριάζει στο ταξίδι σας. Ίδια θέα, ίδια λευκά είδη, ίδια ησυχία.',
+  's3.tag':'Για δύο','s2.tag':'Έως τρία άτομα','from':'από','pernight':' / βράδυ',
+  's3.line':'Στούντιο με θέα θάλασσα για δύο, με πισίνα λίγα βήματα από το κρεβάτι.',
+  's2.line':'Λίγο περισσότερος χώρος για έναν τρίτο, με την ίδια πισίνα και την ίδια θέα.',
+  's3.sp1':'2 ενήλικες','s3.sp3':'Διπλό κρεβάτι','s2.sp1':'Έως 3 άτομα','s2.sp3':'Διπλό + μονό','sp.pool':'Ιδιωτική πισίνα',
+  'cta.reserve':'Κράτηση','cta.inside':'Δείτε το εσωτερικό',
+  'gal.label':'Το φως','gal.h':'Τα πρωινά εδώ είναι <em>μπλε και πράσινα</em> μέχρι τις δέκα.','gal.all':'Όλες','gal.shore':'Η ακτή',
+  'in.label':'Μέσα','in.h':'Αρκετά μικρό για να νιώθεις <em>μόνος.</em> Φτιαγμένο για αργές, μεγάλες μέρες.',
+  'tab.pool':'Πισίνα &amp; Βεράντα','tab.bed':'Κρεβάτι','tab.kitchen':'Κουζινούλα','tab.details':'Λεπτομέρειες',
+  'dir.label':'Απευθείας','dir.h':'Ίδια σουίτα. <em>Καλύτεροι όροι.</em>','dir.intro':'Οι πλατφόρμες κρατούν ποσοστό από κάθε βράδυ. Όταν κλείνετε σε εμάς, αυτό το ποσό μένει σε εσάς.',
+  'dir.th':'7 βράδια · Sailor Three · Αύγουστος','dir.col1':'Πλατφόρμες','dir.col2':'Απευθείας','dir.r1':'Τιμή','dir.r1a':'περίπου €2.150','dir.r2':'Ακύρωση','dir.r2a':'Συχνά χωρίς επιστροφή στη χαμηλότερη τιμή','dir.r2b':'Δωρεάν έως 21 ημέρες','dir.r3':'Καλάθι καλωσορίσματος','dir.r3b':'Περιλαμβάνεται','dir.r4':'Ώρα check-in','dir.r4a':'Σταθερό ωράριο','dir.r4b':'Ευέλικτο κατόπιν αιτήματος','dir.r5':'Με ποιον μιλάτε','dir.r5a':'Τηλεφωνικό κέντρο','dir.r5b':'Ο οικοδεσπότης, στο WhatsApp',
+  'dir.foot':'Η τιμή πλατφόρμας βασίζεται σε δημοσιευμένες τιμές Αυγούστου 2027. Η απευθείας τιμή κλειδώνει με την επιβεβαίωση.',
+  'stay.label':'Σχεδιάστε τη διαμονή','stay.h':'Διαλέξτε ημερομηνίες. <em>Δείτε όλη την τιμή</em> πριν ρωτήσετε.',
+  'cal.hint':'Πατήστε την άφιξη και μετά την αναχώρηση.','cal.avail':'Διαθέσιμο','cal.booked':'Κλεισμένο','cal.high':'Υψηλή περίοδος','cal.min':'Ελάχιστο 3 βράδια · 5 βράδια Ιούλιο &amp; Αύγουστο','cal.clear':'Καθαρισμός',
+  'sum.title':'Η διαμονή σας','sum.cta':'Αίτημα στο WhatsApp','sum.trust':'Δωρεάν ακύρωση έως 21 ημέρες πριν · Απάντηση εντός 2 ωρών','sum.email':'Προτιμάτε email; Αποστολή με email',
+  'sh.label':'Η ακτή','sh.h':'Ό,τι αξίζει είναι <em>σε απόσταση είκοσι λεπτών.</em>','sh.intro':'Ο κόλπος της Βουρβουρού προστατεύεται από τον Διάπορο και τα νησάκια του, γι’ αυτό η θάλασσα είναι ήρεμη τις περισσότερες μέρες. Αυτές είναι οι αποστάσεις, και όσα λέμε στους φίλους μας.','sh.scale':'Κόλπος Βουρβουρού · όχι υπό κλίμακα',
+  'tip.k':'Συμβουλή · 01','tip.k2':'Συμβουλή · 02','tip.k3':'Συμβουλή · 03',
+  'tip1.t':'Πάρτε μόνοι σας μια βάρκα','tip1.b':'Τα μικρά σκάφη κάτω από 30 ίππους δεν χρειάζονται δίπλωμα. Νοικιάστε ένα για μισή μέρα, πηγαίνετε στην πίσω πλευρά του Διάπορου, και θα βρείτε κολπίσκους χωρίς κανέναν. Ξεκινήστε νωρίς· ο αέρας δυναμώνει μετά τις δύο.',
+  'tip2.t':'Κολύμπι στο Καρύδι πριν τις εννιά','tip2.b':'Μέχρι το μεσημέρι το Καρύδι γεμίζει. Στις οχτώ το πρωί οι βράχοι είναι ζεστοί, το νερό γυαλί, και το μοιράζεστε με λίγους ντόπιους και τα σκυλιά τους.',
+  'tip3.t':'Φάτε εκεί που δένουν οι ψαρόβαρκες','tip3.b':'Οι ταβέρνες δίπλα στο νερό σερβίρουν ό,τι ψάρεψαν το πρωί. Ψάρι ημέρας στα κάρβουνα, μια χωριάτικη, και ένα κανάτι τοπικό λευκό. Ρωτήστε μας ποια προτιμάμε αυτή την εβδομάδα.',
+  'ex.label':'Επιπλέον','ex.h':'Προσθέστε κάτι <em>ακόμα</em> στην εβδομάδα.','ex.intro':'Προσθέστε ό,τι θέλετε στο αίτημα. Τα οργανώνουμε όλα πριν φτάσετε. Οι τιμές είναι ενδεικτικές και επιβεβαιώνονται με την κράτηση.',
+  'host.label':'Σημειώσεις','host.h':'Ένα σημείωμα από <em>τον οικοδεσπότη σας.</em>',
+  'host.body':'Φτιάξαμε το Sailor για τις διακοπές που αγαπάμε κι εμείς: λίγος κόσμος, καθαρή θάλασσα, κανείς να μη σας βιάζει. Είναι μόνο δύο σουίτες, οπότε ξέρουμε κάθε επισκέπτη με το όνομά του. Στείλτε μας πριν έρθετε και θα έχουμε κλείσει τη βάρκα, γεμίσει το ψυγείο και κρατήσει το καλύτερο τραπέζι στην ταβέρνα.',
+  'host.sig':'Οι οικοδεσπότες σας · Βουρβουρού',
+  'faq.label':'Πριν έρθετε','faq.h':'Καλό να <em>ξέρετε.</em>','faq.more':'Κάτι άλλο;','faq.ask':'Ρωτήστε μας στο WhatsApp',
+  'cl.label':'Αναχώρηση','cl.h':'Δύο σουίτες. Εννέα νησιά. <em>Οι δικές σας ημερομηνίες;</em>','cl.sub':'Οι καλοκαιρινές εβδομάδες κλείνουν πρώτες. Στείλτε αίτημα τώρα. Δεν χρεώνεστε πριν επιβεβαιώσουμε.','cl.wa':'Μήνυμα στο WhatsApp',
+  'ft.tag':'Δύο σουίτες με πισίνα στην ακτή της Βουρβουρού.','ft.contact':'Επικοινωνία','ft.addr':'Βουρβουρού, 630 78, Σιθωνία, Χαλκιδική','ft.stay':'Η διαμονή','ft.hours':'Check-in 15:00–18:00 · Check-out έως 11:00','ft.season':'Ανοιχτά Μάιο–Οκτώβριο','ft.lic':'ΜΗΤΕ','ft.copy':'© 2027 Sailor Βουρβουρού',
+  'mb.cta':'Ημερομηνίες',
+  'dr.title':'Σχεδόν έτοιμο','dr.intro':'Δεν χρεώνεστε τίποτα τώρα. Επιβεβαιώνουμε διαθεσιμότητα και σας στέλνουμε σύνδεσμο για την προκαταβολή 30%.','dr.name':'Ονοματεπώνυμο','dr.email':'Email','dr.phone':'Τηλέφωνο (με κωδικό χώρας)','dr.time':'Ώρα άφιξης','dr.note':'Κάτι που πρέπει να γνωρίζουμε;','dr.ph':'Επέτειος, αργή άφιξη, μια μέρα με βάρκα…','dr.err':'Συμπληρώστε όνομα και ένα στοιχείο επικοινωνίας.','dr.wa':'Αποστολή στο WhatsApp','dr.mail':'Αποστολή με email'
+};
+
+// Strings used by scripts
+const S = {
+  en: {
+    adults: n => n === 1 ? '1 adult' : `${n} adults`, guests: n => n === 1 ? '1 guest' : `${n} guests`,
+    from: 'from', night: 'night', nights: n => n === 1 ? '1 night' : `${n} nights`,
+    empty: 'Choose dates to see your total.', minErr: n => `This period needs at least ${n} nights.`, closed: 'Closed for the season. We reopen in May.',
+    extras: 'Extras', save: 'You save vs. platforms', total: 'Total', deposit: 'Deposit today (30%)', balance: 'Balance on arrival',
+    tax: 'Includes all taxes. No cleaning or booking fees.', arrive: 'Arrive', depart: 'Depart', perDay: '/ day', added: 'Added', add: 'Add to request',
+    chooseFirst: 'Choose your dates first.', mbSub: (n, t) => `${n} · ${t}`, mbReq: 'Request', none: 'none',
+    msg: d => `Hello Sailor! I'd like to request ${d.suite} from ${d.a} to ${d.b} (${d.n} nights) for ${d.g} guests. Estimated total: ${d.total}. Extras: ${d.extras}. Expected arrival: ${d.time}. Name: ${d.name}. Phone: ${d.phone}. Email: ${d.email}. Note: ${d.note}`,
+    subject: d => `Stay request — ${d.suite}, ${d.a}–${d.b}`
+  },
+  el: {
+    adults: n => n === 1 ? '1 ενήλικας' : `${n} ενήλικες`, guests: n => n === 1 ? '1 άτομο' : `${n} άτομα`,
+    from: 'από', night: 'βράδυ', nights: n => n === 1 ? '1 βράδυ' : `${n} βράδια`,
+    empty: 'Επιλέξτε ημερομηνίες για να δείτε το σύνολο.', minErr: n => `Αυτή η περίοδος θέλει τουλάχιστον ${n} βράδια.`, closed: 'Κλειστά για τη σεζόν. Ανοίγουμε ξανά τον Μάιο.',
+    extras: 'Επιπλέον', save: 'Κερδίζετε σε σχέση με τις πλατφόρμες', total: 'Σύνολο', deposit: 'Προκαταβολή σήμερα (30%)', balance: 'Υπόλοιπο στην άφιξη',
+    tax: 'Περιλαμβάνει όλους τους φόρους. Χωρίς χρεώσεις καθαρισμού ή κράτησης.', arrive: 'Άφιξη', depart: 'Αναχώρηση', perDay: '/ ημέρα', added: 'Προστέθηκε', add: 'Προσθήκη',
+    chooseFirst: 'Επιλέξτε πρώτα ημερομηνίες.', mbSub: (n, t) => `${n} · ${t}`, mbReq: 'Αίτημα', none: 'κανένα',
+    msg: d => `Γεια σας! Θα ήθελα να κλείσω το ${d.suite} από ${d.a} έως ${d.b} (${d.n} βράδια) για ${d.g} άτομα. Εκτιμώμενο σύνολο: ${d.total}. Επιπλέον: ${d.extras}. Ώρα άφιξης: ${d.time}. Όνομα: ${d.name}. Τηλέφωνο: ${d.phone}. Email: ${d.email}. Σημείωση: ${d.note}`,
+    subject: d => `Αίτημα κράτησης — ${d.suite}, ${d.a}–${d.b}`
+  }
+};
+
+const GALLERY = [
+  { id: '1596445160941-797eb529e19a', cat: 'three', en: 'The plunge pool at 8 a.m., before anyone else is up.', el: 'Η πισίνα στις 8 το πρωί, πριν ξυπνήσει κανείς.' },
+  { id: '1653481158578-61278df0f836', cat: 'three', en: 'Terrace, sea, and the first islands of Diaporos.', el: 'Βεράντα, θάλασσα, και τα πρώτα νησιά του Διάπορου.' },
+  { id: '1606796913825-2b02883605e9', cat: 'three', en: 'Linen sheets, cool tiles, shutters half-closed for the afternoon.', el: 'Λινά σεντόνια, δροσερά πλακάκια, παντζούρια μισόκλειστα για το απόγευμα.' },
+  { id: '1633972767118-9d0b130e025a', cat: 'three', en: 'Figs from the village, coffee on the balcony.', el: 'Σύκα από το χωριό, καφές στο μπαλκόνι.' },
+  { id: '1680337017099-0dcdcc838b5f', cat: 'shore', en: 'Shallow water off Vourvourou beach, 900 m down the road.', el: 'Ρηχά νερά στην παραλία της Βουρβουρού, 900 μ. πιο κάτω.' },
+  { id: '1562826772-f2ec827c17e3', cat: 'shore', en: 'Boats moored under the pines. No license needed for the smaller ones.', el: 'Βάρκες δεμένες κάτω από τα πεύκα. Για τα μικρά δεν χρειάζεται δίπλωμα.' },
+  { id: '1723257130312-a8034128542d', cat: 'two', en: 'The kitchenette: enough for breakfast and a late plate of figs and cheese.', el: 'Η κουζινούλα: αρκετή για πρωινό και ένα πιάτο σύκα με τυρί το βράδυ.' },
+  { id: '1766245456897-5c86726d084d', cat: 'two', en: 'Sailor Two: room for three.', el: 'Sailor Two: χώρος για τρεις.' },
+  { id: '1544984243-ec57ea16fe25', cat: 'two', en: 'The pool at dusk, still warm from the day.', el: 'Η πισίνα το σούρουπο, ζεστή ακόμη από τη μέρα.' },
+  { id: '1728217499182-3a2a5f76557e', cat: 'shore', en: 'Karydi, six minutes away: smooth white rock and pale sand.', el: 'Το Καρύδι, έξι λεπτά μακριά: λευκοί βράχοι και ανοιχτόχρωμη άμμος.' },
+  { id: '1571666402424-c17d7e0cf0dd', cat: 'two', en: 'Sailor Two’s pool, the garden, and the sea beyond.', el: 'Η πισίνα του Sailor Two, ο κήπος, και η θάλασσα πιο πέρα.' },
+  { id: '1526420420164-b4ae06c5f886', cat: 'shore', en: 'The bay after sunset.', el: 'Ο κόλπος μετά τη δύση.' }
+];
+
+const TABS = {
+  pool: {
+    img: { three: '1432958820763-f53004484ceb', two: '1571666402424-c17d7e0cf0dd' },
+    en: { t: 'Pool & Terrace', b: 'Your pool is yours alone: a short plunge, cool in the morning and warm by late afternoon. The terrace looks over the garden toward the sea, with two loungers and a table for long breakfasts.', s: ['Private plunge pool (May–October)', 'Sea & garden view', 'Two sun loungers', 'Outdoor dining table'] },
+    el: { t: 'Πισίνα & Βεράντα', b: 'Η πισίνα είναι μόνο δική σας: μικρή, δροσερή το πρωί, ζεστή αργά το απόγευμα. Η βεράντα βλέπει τον κήπο και τη θάλασσα, με δύο ξαπλώστρες και τραπέζι για μεγάλα πρωινά.', s: ['Ιδιωτική πισίνα (Μάιος–Οκτώβριος)', 'Θέα θάλασσα & κήπο', 'Δύο ξαπλώστρες', 'Τραπέζι εξωτερικού χώρου'] }
+  },
+  bed: {
+    img: { three: '1698746044395-85beb2b04522', two: '1766245456897-5c86726d084d' },
+    en: { t: 'Bed', b: 'Crisp cotton, blackout shutters for afternoon sleeps, and soundproofed walls so the only thing you hear is cicadas.', s: { three: ['Double bed', 'Linen & towels included', 'Air-conditioning', 'Soundproofed'], two: ['Double + single bed', 'Linen & towels included', 'Air-conditioning', 'Soundproofed'] } },
+    el: { t: 'Κρεβάτι', b: 'Βαμβακερά σεντόνια, σκουρόχρωμα παντζούρια για τον μεσημεριανό ύπνο, και ηχομόνωση ώστε να ακούτε μόνο τα τζιτζίκια.', s: { three: ['Διπλό κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός', 'Ηχομόνωση'], two: ['Διπλό + μονό κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός', 'Ηχομόνωση'] } }
+  },
+  kitchen: {
+    img: { three: '1723257130312-a8034128542d', two: '1723257130312-a8034128542d' },
+    en: { t: 'Kitchenette', b: 'Everything for breakfast on the terrace and an easy dinner in: coffee machine, kettle, fridge, and the basics. The village bakery opens early.', s: ['Coffee machine', 'Kettle', 'Fridge', 'Cookware & tableware'] },
+    el: { t: 'Κουζινούλα', b: 'Ό,τι χρειάζεστε για πρωινό στη βεράντα και ένα απλό βραδινό: καφετιέρα, βραστήρας, ψυγείο και τα βασικά. Ο φούρνος του χωριού ανοίγει νωρίς.', s: ['Καφετιέρα', 'Βραστήρας', 'Ψυγείο', 'Σκεύη & πιάτα'] }
+  },
+  details: {
+    img: { three: '1653481158578-61278df0f836', two: '1544984243-ec57ea16fe25' },
+    en: { t: 'Details', b: 'The small things that make a week easy.', s: ['Free private parking', 'Fast Wi-Fi', 'Flat-screen TV', 'Non-smoking', 'Check-in 15:00–18:00', 'Check-out by 11:00'] },
+    el: { t: 'Λεπτομέρειες', b: 'Τα μικρά που κάνουν μια εβδομάδα εύκολη.', s: ['Δωρεάν ιδιωτικό πάρκινγκ', 'Γρήγορο Wi-Fi', 'Τηλεόραση', 'Μη καπνιστές', 'Check-in 15:00–18:00', 'Check-out έως 11:00'] }
+  }
+};
+
+const LOCS = [
+  { pin: 1, en: ['Vourvourou beach', '900 m · 12 min walk'], el: ['Παραλία Βουρβουρού', '900 μ. · 12΄ με τα πόδια'] },
+  { pin: 2, en: ['Village bakery & mini-market', '3 min drive'], el: ['Φούρνος & μίνι μάρκετ', '3΄ με το αυτοκίνητο'] },
+  { pin: 3, en: ['Karydi beach', '6 min drive'], el: ['Παραλία Καρύδι', '6΄ με το αυτοκίνητο'] },
+  { pin: 4, en: ['Boat & kayak hire', '4 min drive'], el: ['Ενοικίαση σκαφών & καγιάκ', '4΄ με το αυτοκίνητο'] },
+  { pin: 5, en: ['Diaporos islets', '10 min by boat'], el: ['Νησάκια Διάπορου', '10΄ με βάρκα'] },
+  { pin: 6, en: ['Ormos Panagias · Mount Athos cruises', '15 min'], el: ['Όρμος Παναγιάς · κρουαζιέρες Αγίου Όρους', '15΄'] },
+  { pin: 7, en: ['Nikiti', '25 min'], el: ['Νικήτη', '25΄'] },
+  { pin: 8, en: ['Neos Marmaras', '40 min'], el: ['Νέος Μαρμαράς', '40΄'] },
+  { pin: 9, en: ['Thessaloniki airport', '1 h 20 min'], el: ['Αεροδρόμιο Θεσσαλονίκης', '1 ώρα 20΄'] }
+];
+
+const XTXT = {
+  boat:  { en: ['Half-day boat to Diaporos', 'A license-free boat for four hours, with a hand-drawn map of our favourite coves.'], el: ['Μισή μέρα με βάρκα στον Διάπορο', 'Σκάφος χωρίς δίπλωμα για τέσσερις ώρες, με χάρτη των αγαπημένων μας κολπίσκων.'] },
+  kayak: { en: ['Kayak for the day', 'Two-seat sea kayak delivered to the beach.'], el: ['Καγιάκ για όλη τη μέρα', 'Διθέσιο καγιάκ παραδοτέο στην παραλία.'] },
+  xfer:  { en: ['Airport transfer', 'Private car from Thessaloniki, waiting at arrivals. One way.'], el: ['Μεταφορά από το αεροδρόμιο', 'Ιδιωτικό αυτοκίνητο από τη Θεσσαλονίκη, σας περιμένει στις αφίξεις. Μία διαδρομή.'] },
+  bfast: { en: ['Breakfast basket', 'Local yoghurt, honey, figs, bread from the village oven, delivered each morning.'], el: ['Καλάθι πρωινού', 'Τοπικό γιαούρτι, μέλι, σύκα, ψωμί από τον φούρνο του χωριού, κάθε πρωί.'] },
+  late:  { en: ['Late check-out', 'Keep the suite (and the pool) until 3 p.m. Subject to availability.'], el: ['Αργό check-out', 'Κρατήστε τη σουίτα (και την πισίνα) έως τις 15:00. Ανάλογα με τη διαθεσιμότητα.'] }
+};
+
+const FAQ = [
+  { en: ['What time is check-in and check-out?', 'Check-in is between 15:00 and 18:00, check-out by 11:00. Arriving later? Tell us your time and we’ll arrange a self check-in.'], el: ['Τι ώρα είναι το check-in και το check-out;', 'Check-in από 15:00 έως 18:00, check-out έως 11:00. Αργείτε; Πείτε μας την ώρα και θα κανονίσουμε αυτόνομο check-in.'] },
+  { en: ['How does payment work?', 'Once we confirm your dates, we send a secure link for a 30% deposit. The balance is paid on arrival, by card or cash.'], el: ['Πώς γίνεται η πληρωμή;', 'Μόλις επιβεβαιώσουμε τις ημερομηνίες, σας στέλνουμε ασφαλή σύνδεσμο για προκαταβολή 30%. Το υπόλοιπο πληρώνεται στην άφιξη, με κάρτα ή μετρητά.'] },
+  { en: ['What is the cancellation policy?', 'Cancel up to 21 days before arrival and the deposit is refunded in full. After that, the deposit is kept, but we’re happy to move your dates if the suite is free.'], el: ['Ποια είναι η πολιτική ακύρωσης;', 'Ακύρωση έως 21 ημέρες πριν την άφιξη: πλήρης επιστροφή προκαταβολής. Μετά, η προκαταβολή παρακρατείται, αλλά μπορούμε να αλλάξουμε ημερομηνίες αν η σουίτα είναι διαθέσιμη.'] },
+  { en: ['Is there a security deposit?', 'No. We ask guests to treat the suites as their own, and they do.'], el: ['Υπάρχει εγγύηση;', 'Όχι. Ζητάμε από τους επισκέπτες να φροντίζουν τις σουίτες σαν δικές τους, και το κάνουν.'] },
+  { en: ['Is parking included?', 'Yes. Free private parking on site, one space per suite.'], el: ['Υπάρχει πάρκινγκ;', 'Ναι. Δωρεάν ιδιωτικό πάρκινγκ, μία θέση ανά σουίτα.'] },
+  { en: ['When is the pool open?', 'The plunge pools run from May to October, which is our full season.'], el: ['Πότε λειτουργεί η πισίνα;', 'Οι πισίνες λειτουργούν από Μάιο έως Οκτώβριο, όλη τη σεζόν μας.'] },
+  { en: ['Do I need a car?', 'We recommend one. The beach is walkable, but Karydi, the boat hire and the villages around Sithonia are easiest by car. We can arrange a rental at the airport.'], el: ['Χρειάζομαι αυτοκίνητο;', 'Το συνιστούμε. Η παραλία είναι κοντά με τα πόδια, αλλά το Καρύδι, οι βάρκες και τα χωριά της Σιθωνίας θέλουν αυτοκίνητο. Μπορούμε να κανονίσουμε ενοικίαση από το αεροδρόμιο.'] },
+  { en: ['Can we bring children?', 'Sailor Three is for two adults and isn’t set up for children. Sailor Two sleeps up to three; ask us about older children.'], el: ['Δεχόμαστε παιδιά;', 'Το Sailor Three είναι για δύο ενήλικες και δεν είναι οργανωμένο για παιδιά. Το Sailor Two φιλοξενεί έως τρία άτομα· ρωτήστε μας για μεγαλύτερα παιδιά.'] },
+  { en: ['Are pets allowed?', 'We’re sorry, no pets.'], el: ['Επιτρέπονται κατοικίδια;', 'Λυπούμαστε, δεν επιτρέπονται κατοικίδια.'] },
+  { en: ['Is there a minimum stay?', '3 nights most of the season, 5 nights in July and August.'], el: ['Υπάρχει ελάχιστη διαμονή;', '3 βράδια το μεγαλύτερο μέρος της σεζόν, 5 βράδια Ιούλιο και Αύγουστο.'] },
+  { en: ['House rules?', 'No smoking indoors, no parties or events. Quiet hours are 23:00–08:00 so everyone sleeps well.'], el: ['Κανόνες;', 'Απαγορεύεται το κάπνισμα σε εσωτερικούς χώρους, όπως και τα πάρτι. Ησυχία 23:00–08:00 ώστε να ξεκουράζονται όλοι.'] },
+  { en: ['Is there Wi-Fi and air-conditioning?', 'Both, in every suite, free.'], el: ['Υπάρχει Wi-Fi και κλιματισμός;', 'Και τα δύο, σε κάθε σουίτα, δωρεάν.'] }
+];
+
+/* ════════════════ STATE ════════════════ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+const state = {
+  lang: store.get('sailor.lang') === 'el' ? 'el' : 'en',
+  suite: 'three', guests: 2, start: null, end: null, hover: null,
+  extras: new Set(), filter: 'all', tab: 'pool', tabSuite: 'three',
+  view: null // first month shown in calendar
+};
+const T = () => S[state.lang];
+const locale = () => state.lang === 'el' ? 'el-GR' : 'en-GB';
+const money = n => '€' + Math.round(n).toLocaleString(locale());
+
+/* ════════════════ DATES ════════════════ */
+const today = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const parseISO = s => { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const same = (a, b) => a && b && a.getTime() === b.getTime();
+const nightsBetween = (a, b) => Math.round((b - a) / 864e5);
+const season = d => { const m = d.getMonth() + 1; return (m === 5 || m === 10) ? 'shoulder' : (m === 6 || m === 9) ? 'mid' : m === 7 ? 'high' : m === 8 ? 'peak' : null; };
+const isBooked = (d, suite) => (CONFIG.booked[suite] || []).some(([a, b]) => d >= parseISO(a) && d < parseISO(b));
+const nightOpen = (d, suite) => d >= today && season(d) && !isBooked(d, suite);
+const minStay = d => (['high', 'peak'].includes(season(d)) ? 5 : 3);
+const fmtDate = (d, opts = { day: 'numeric', month: 'short', year: 'numeric' }) => d.toLocaleDateString(locale(), opts);
+
+function firstOpenMonth() {
+  let d = new Date(today.getFullYear(), today.getMonth(), 1);
+  for (let i = 0; i < 24; i++) { const last = new Date(d.getFullYear(), d.getMonth() + 1, 0); if (season(d) && last >= today) return d; d = new Date(d.getFullYear(), d.getMonth() + 1, 1); }
+  return d;
+}
+function rangeValid(a, b, suite) { for (let d = new Date(a); d < b; d = addDays(d, 1)) if (!nightOpen(d, suite)) return false; return true; }
+
+function quote() {
+  const { start, end, suite } = state;
+  if (!start || !end) return null;
+  const n = nightsBetween(start, end);
+  const lines = {}; let acc = 0;
+  for (let d = new Date(start); d < end; d = addDays(d, 1)) { const r = SUITES[suite].rates[season(d)]; lines[r] = (lines[r] || 0) + 1; acc += r; }
+  const min = minStay(start);
+  const ex = EXTRAS.filter(e => state.extras.has(e.id)).map(e => ({ ...e, cost: e.per === 'day' ? e.price * n : e.price }));
+  const extrasTotal = ex.reduce((s, e) => s + e.cost, 0);
+  const total = acc + extrasTotal;
+  return { n, lines, acc, ex, extrasTotal, total, save: acc * CONFIG.platformFactor - acc, deposit: total * CONFIG.deposit, balance: total * (1 - CONFIG.deposit), min, short: n < min };
+}
+
+/* ════════════════ I18N APPLY ════════════════ */
+const EN = {};
+function applyLang() {
+  document.documentElement.lang = state.lang;
+  $$('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (!(k in EN)) EN[k] = el.innerHTML;
+    const v = state.lang === 'el' && EL[k] ? EL[k] : EN[k];
+    if (el.tagName === 'OPTION') el.textContent = v.replace(/&amp;/g, '&'); else el.innerHTML = v;
+  });
+  $$('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (!EN['ph:' + k]) EN['ph:' + k] = el.placeholder; el.placeholder = state.lang === 'el' ? EL[k] : EN['ph:' + k]; });
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
+  renderGallery(false); renderTab(false); renderLocs(); renderRail(); renderFaq(); renderGuests(); renderCal(); renderSummary(); syncMobileBar();
+  icons();
+}
+function icons() { if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5 } }); }
+
+/* ════════════════ SMOOTH SCROLL ════════════════ */
+let lenis = null;
+if (!reduced && window.Lenis && matchMedia('(pointer:fine)').matches) {
+  lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1 });
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+}
+function scrollToEl(el, offset = -72) {
+  if (!el) return;
+  if (lenis) lenis.scrollTo(el, { offset, duration: 1.6 });
+  else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + offset, behavior: reduced ? 'auto' : 'smooth' });
+}
+function lockScroll(on) { document.documentElement.style.overflow = on ? 'hidden' : ''; if (lenis) on ? lenis.stop() : lenis.start(); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href'); if (id === '#' ) return;
+  const el = id === '#top' ? document.body : $(id); if (!el) return;
+  e.preventDefault(); closeMenu(); scrollToEl(el, id === '#top' ? 0 : -72);
+});
+
+/* ════════════════ NAV ════════════════ */
+const nav = $('#nav');
+const onScroll = () => { if (!$('#mmenu').classList.contains('open')) nav.classList.toggle('solid', scrollY > window.innerHeight - 90); };
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const mmenu = $('#mmenu'), menuBtn = $('#menuBtn');
+function closeMenu() { if (!mmenu.classList.contains('open')) return; mmenu.classList.remove('open'); mmenu.setAttribute('aria-hidden', 'true'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>'; nav.style.color = ''; lockScroll(false); icons(); }
+menuBtn.addEventListener('click', () => {
+  if (mmenu.classList.contains('open')) return closeMenu();
+  mmenu.classList.add('open'); mmenu.setAttribute('aria-hidden', 'false'); menuBtn.setAttribute('aria-expanded', 'true');
+  menuBtn.innerHTML = '<i data-lucide="x" class="w-6 h-6"></i>'; nav.classList.remove('solid'); nav.style.color = '#F3EEE4'; lockScroll(true); icons();
+});
+$$('.lang button').forEach(b => b.addEventListener('click', () => { state.lang = b.dataset.lang; store.set('sailor.lang', state.lang); applyLang(); }));
+
+/* ════════════════ REVEAL ════════════════ */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+function observe(root = document) { $$('.reveal, .unveil, .chart, .rule:not(.is-in)', root).forEach(el => io.observe(el)); }
+
+/* ════════════════ HERO BAR ════════════════ */
+const hSuite = $('#hSuite'), hIn = $('#hIn'), hOut = $('#hOut'), hGuests = $('#hGuests');
+function renderGuests() {
+  const max = hSuite.value === 'either' ? 3 : SUITES[hSuite.value].max;
+  const cur = Math.min(state.guests, max);
+  hGuests.innerHTML = Array.from({ length: max }, (_, i) => `<option value="${i + 1}" ${i + 1 === cur ? 'selected' : ''}>${T().adults(i + 1)}</option>`).join('');
+  $('#gLabel').textContent = T().guests(state.guests);
+}
+function syncHero() {
+  hSuite.value = hSuite.value === 'either' ? 'either' : state.suite;
+  hIn.value = state.start ? iso(state.start) : ''; hOut.value = state.end ? iso(state.end) : '';
+  hOut.min = state.start ? iso(addDays(state.start, 1)) : iso(addDays(today, 1));
+  renderGuests();
+}
+hIn.min = iso(today); hOut.min = iso(addDays(today, 1));
+hSuite.addEventListener('change', () => { if (hSuite.value !== 'either') setSuite(hSuite.value); renderGuests(); });
+hGuests.addEventListener('change', () => { state.guests = +hGuests.value; if (hSuite.value === 'either') setSuite(state.guests > 2 ? 'two' : 'three'); else updateAll(); });
+function heroInvalid(input, msg) { input.setCustomValidity(msg); input.reportValidity(); setTimeout(() => input.setCustomValidity(''), 2500); }
+hIn.addEventListener('change', () => {
+  const d = parseISO(hIn.value);
+  if (d && !nightOpen(d, state.suite)) { heroInvalid(hIn, T().closed); state.start = null; state.end = null; return updateAll(); }
+  state.start = d; if (state.end && d && (state.end <= d || !rangeValid(d, state.end, state.suite))) state.end = null;
+  if (d) state.view = new Date(d.getFullYear(), d.getMonth(), 1); updateAll();
+});
+hOut.addEventListener('change', () => {
+  const d = parseISO(hOut.value);
+  if (d && state.start && d > state.start && !rangeValid(state.start, d, state.suite)) { heroInvalid(hOut, T().closed); state.end = null; return updateAll(); }
+  state.end = d && state.start && d > state.start ? d : null; updateAll();
+});
+$('#heroBar').addEventListener('submit', e => { e.preventDefault(); if (hSuite.value === 'either') setSuite(state.guests > 2 ? 'two' : 'three'); scrollToEl($('#stay')); });
+
+/* ════════════════ SUITE ════════════════ */
+function setSuite(s) {
+  state.suite = s; if (state.guests > SUITES[s].max) state.guests = SUITES[s].max;
+  if (state.start && state.end && !rangeValid(state.start, state.end, s)) { state.start = null; state.end = null; }
+  $$('#staySeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.suite === s)));
+  updateAll();
+}
+$$('#staySeg button').forEach(b => b.addEventListener('click', () => setSuite(b.dataset.suite)));
+$$('[data-reserve]').forEach(b => b.addEventListener('click', () => { setSuite(b.dataset.reserve); scrollToEl($('#stay')); }));
+$$('[data-inside]').forEach(b => b.addEventListener('click', () => { setTabSuite(b.dataset.inside); scrollToEl($('#inside')); }));
+$('#gMinus').addEventListener('click', () => { if (state.guests > 1) { state.guests--; updateAll(); } });
+$('#gPlus').addEventListener('click', () => {
+  if (state.guests < SUITES[state.suite].max) { state.guests++; updateAll(); }
+  else if (state.suite === 'three') { state.guests = 3; setSuite('two'); }
+});
+
+function updateAll() { syncHero(); renderCal(); renderSummary(); syncMobileBar(); $('#gMinus').disabled = state.guests <= 1; saveStay(); }
+// Remember the stay so it survives the trip to WhatsApp and back (mobile browsers often reload the tab)
+function saveStay() {
+  store.set('sailor.stay', JSON.stringify({ suite: state.suite, guests: state.guests, start: state.start ? iso(state.start) : null, end: state.end ? iso(state.end) : null, extras: [...state.extras],
+    form: ['fName', 'fEmail', 'fPhone', 'fTime', 'fNote'].reduce((o, id) => (o[id] = $('#' + id).value, o), {}) }));
+}
+function restoreStay() {
+  let s; try { s = JSON.parse(store.get('sailor.stay') || 'null'); } catch (e) { s = null; }
+  if (!s) return;
+  if (SUITES[s.suite]) state.suite = s.suite;
+  state.guests = Math.min(Math.max(1, +s.guests || 2), SUITES[state.suite].max);
+  (s.extras || []).forEach(x => EXTRAS.some(e => e.id === x) && state.extras.add(x));
+  const a = parseISO(s.start), b = parseISO(s.end);
+  if (a && nightOpen(a, state.suite)) { state.start = a; state.view = new Date(a.getFullYear(), a.getMonth(), 1); if (b && b > a && rangeValid(a, b, state.suite)) state.end = b; }
+  Object.entries(s.form || {}).forEach(([id, v]) => { const el = $('#' + id); if (el && v) el.value = v; });
+  $$('#staySeg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.suite === state.suite)));
+}
+
+/* ════════════════ CALENDAR ════════════════ */
+function renderCal() {
+  if (!state.view) state.view = firstOpenMonth();
+  const months = [state.view, new Date(state.view.getFullYear(), state.view.getMonth() + 1, 1)];
+  const wk = Array.from({ length: 7 }, (_, i) => new Date(2024, 0, 1 + i).toLocaleDateString(locale(), { weekday: 'narrow' }));
+  const selectingEnd = state.start && !state.end;
+  $('#cal').innerHTML = months.map((m, mi) => {
+    const first = new Date(m.getFullYear(), m.getMonth(), 1);
+    const offset = (first.getDay() + 6) % 7;
+    const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+    const closedMonth = !season(first);
+    let cells = '';
+    for (let i = 0; i < offset; i++) cells += '<span></span>';
+    for (let d = 1; d <= days; d++) {
+      const date = new Date(m.getFullYear(), m.getMonth(), d);
+      let ok;
+      if (selectingEnd && date > state.start) ok = rangeValid(state.start, date, state.suite);
+      else ok = nightOpen(date, state.suite);
+      const booked = isBooked(date, state.suite);
+      const s = season(date);
+      const cls = ['day'];
+      if (booked) cls.push('booked');
+      const label = fmtDate(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      cells += `<button type="button" class="${cls.join(' ')}" data-date="${iso(date)}" ${ok ? '' : 'disabled'} aria-label="${label}" aria-pressed="${same(date, state.start) || same(date, state.end)}">${d}${(s === 'high' || s === 'peak') && ok ? '<span class="dot"></span>' : ''}</button>`;
+    }
+    return `<div class="${mi === 1 ? 'hidden md:block' : ''}">
+      <p class="font-serif text-[26px] leading-none capitalize">${fmtDate(first, { month: 'long', year: 'numeric' })}</p>
+      ${closedMonth ? `<p class="label text-mist mt-2">${T().closed}</p>` : '<p class="label mt-2 opacity-0">.</p>'}
+      <div class="cal-grid mt-5 label text-mist text-center">${wk.map(w => `<span class="py-2">${w}</span>`).join('')}</div>
+      <div class="cal-grid">${cells}</div></div>`;
+  }).join('');
+  const min = new Date(today.getFullYear(), today.getMonth(), 1);
+  $('#calPrev').disabled = state.view <= min; $('#calPrev').style.opacity = state.view <= min ? .3 : 1;
+  paintRange();
+}
+// Updates selection classes on the existing buttons (never rebuilds the DOM, so taps are never lost)
+function paintRange() {
+  const previewEnd = state.start && !state.end && state.hover && state.hover > state.start ? state.hover : null;
+  const endRef = state.end || previewEnd;
+  $$('#cal .day').forEach(b => {
+    const d = parseISO(b.dataset.date);
+    b.classList.toggle('start', same(d, state.start));
+    b.classList.toggle('end', same(d, endRef));
+    b.classList.toggle('in-range', !!(state.start && endRef && d > state.start && d < endRef));
+    b.setAttribute('aria-pressed', String(same(d, state.start) || same(d, state.end)));
+  });
+}
+$('#cal').addEventListener('click', e => {
+  const b = e.target.closest('.day'); if (!b || b.disabled) return;
+  const d = parseISO(b.dataset.date);
+  if (!state.start || state.end || d <= state.start) { state.start = d; state.end = null; }
+  else state.end = d;
+  state.hover = null; updateAll();
+});
+const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+$('#cal').addEventListener('mouseover', e => {
+  if (!canHover || !state.start || state.end) return;
+  const b = e.target.closest('.day'); const d = b && !b.disabled ? parseISO(b.dataset.date) : null;
+  if (!same(d, state.hover)) { state.hover = d; paintRange(); }
+});
+$('#cal').addEventListener('mouseleave', () => { if (state.hover) { state.hover = null; paintRange(); } });
+$('#calPrev').addEventListener('click', () => { state.view = new Date(state.view.getFullYear(), state.view.getMonth() - 1, 1); renderCal(); });
+$('#calNext').addEventListener('click', () => { state.view = new Date(state.view.getFullYear(), state.view.getMonth() + 1, 1); renderCal(); });
+$('#calClear').addEventListener('click', () => { state.start = state.end = null; updateAll(); });
+
+/* ════════════════ SUMMARY ════════════════ */
+let shownTotal = 0;
+function renderSummary() {
+  $('#sumSuite').textContent = SUITES[state.suite].name + ' · ' + T().guests(state.guests);
+  const q = quote(), t = T(), body = $('#sumBody');
+  if (!q) {
+    const r = SUITES[state.suite].rates;
+    body.innerHTML = `<p class="text-mist">${t.empty}</p>
+      <p class="mt-6 font-serif text-[40px] leading-none tnum">${t.from} ${money(r.shoulder)}<span class="text-[16px] font-sans text-mist"> / ${t.night}</span></p>
+      ${state.start ? `<p class="mt-5 text-[14px] flex gap-3"><span class="label text-mist pt-[3px]">${t.arrive}</span> ${fmtDate(state.start)}</p>` : ''}`;
+    shownTotal = 0; return;
+  }
+  const lines = Object.entries(q.lines).sort((a, b) => b[0] - a[0]).map(([rate, n]) => `<div class="flex justify-between py-1.5"><span class="text-mist">${t.nights(n)} × ${money(+rate)}</span><span class="tnum">${money(rate * n)}</span></div>`).join('');
+  const extras = q.ex.map(e => `<div class="flex justify-between py-1.5"><span class="text-mist">${XTXT[e.id][state.lang][0]}</span><span class="tnum">${money(e.cost)}</span></div>`).join('');
+  body.innerHTML = `
+    <div class="grid grid-cols-2 gap-4 pb-5 border-b hair">
+      <div><p class="label text-mist">${t.arrive}</p><p class="mt-1.5 font-medium">${fmtDate(state.start)}</p></div>
+      <div><p class="label text-mist">${t.depart}</p><p class="mt-1.5 font-medium">${fmtDate(state.end)}</p></div>
+    </div>
+    ${q.short ? `<p class="mt-5 text-[14px] text-[#A2462E] flex gap-2"><i data-lucide="info" class="w-4 h-4 mt-[3px] shrink-0"></i>${t.minErr(q.min)}</p>` : ''}
+    <div class="py-4 text-[15px] border-b hair">${lines}${extras ? `<p class="label text-mist mt-3 mb-1">${t.extras}</p>${extras}` : ''}</div>
+    <div class="flex justify-between py-4 text-[15px] text-teal border-b hair"><span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i>${t.save}</span><span class="tnum font-medium">− ${money(q.save)}</span></div>
+    <div class="flex justify-between items-end pt-5">
+      <span class="text-[15px]">${t.total} · ${t.nights(q.n)}</span>
+      <span class="font-serif text-[44px] leading-none tnum"><span class="count" id="totalNum">${money(shownTotal || q.total)}</span></span>
+    </div>
+    <div class="mt-4 text-[14px] text-mist space-y-1">
+      <div class="flex justify-between"><span>${t.deposit}</span><span class="tnum text-ink">${money(q.deposit)}</span></div>
+      <div class="flex justify-between"><span>${t.balance}</span><span class="tnum">${money(q.balance)}</span></div>
+    </div>
+    <p class="mt-4 text-[12px] text-mist">${t.tax}</p>`;
+  animateTotal(q.total); icons();
+}
+function animateTotal(to) {
+  const el = $('#totalNum'); if (!el) return;
+  const from = shownTotal || to; shownTotal = to;
+  if (reduced || from === to) { el.textContent = money(to); return; }
+  const t0 = performance.now(), dur = 700;
+  const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = money(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* ════════════════ REQUEST / DRAWER ════════════════ */
+function needDates() {
+  scrollToEl($('#calWrap'), -100);
+  const h = $('#calHint'); h.textContent = T().chooseFirst; h.classList.remove('shake'); void h.offsetWidth; h.classList.add('shake'); h.style.color = '#A2462E';
+  setTimeout(() => { h.style.color = ''; applyHint(); }, 2600);
+}
+function applyHint() { const h = $('#calHint'); h.innerHTML = state.lang === 'el' ? EL['cal.hint'] : EN['cal.hint'] || 'Tap your arrival, then your departure.'; }
+const drawer = $('#drawer'); let lastFocus = null;
+function openDrawer() {
+  const q = quote();
+  if (!q) return needDates();
+  if (q.short) { const c = $('#sumBody'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); return; }
+  const t = T();
+  $('#drSum').innerHTML = `<div class="flex justify-between gap-4"><span class="font-medium">${SUITES[state.suite].name}</span><span class="text-mist">${t.guests(state.guests)}</span></div>
+    <div class="mt-2 text-mist">${fmtDate(state.start)} → ${fmtDate(state.end)} · ${t.nights(q.n)}</div>
+    ${q.ex.length ? `<div class="mt-2 text-mist">${t.extras}: ${q.ex.map(e => XTXT[e.id][state.lang][0]).join(', ')}</div>` : ''}
+    <div class="mt-4 pt-4 border-t hair flex justify-between items-baseline"><span>${t.total}</span><span class="font-serif text-[28px] leading-none tnum">${money(q.total)}</span></div>
+    <div class="flex justify-between text-mist mt-1"><span>${t.deposit}</span><span class="tnum">${money(q.deposit)}</span></div>`;
+  lastFocus = document.activeElement;
+  drawer.classList.add('open'); lockScroll(true);
+  setTimeout(() => $('#fName').focus({ preventScroll: true }), 400);
+}
+function closeDrawer() { drawer.classList.remove('open'); lockScroll(false); $('#drErr').classList.add('hidden'); lastFocus && lastFocus.focus({ preventScroll: true }); }
+$('#reqBtn').addEventListener('click', openDrawer);
+$('#reqEmail').addEventListener('click', openDrawer);
+$('#drClose').addEventListener('click', closeDrawer);
+$('#drawerScrim').addEventListener('click', closeDrawer);
+function buildMsg() {
+  const q = quote(), t = T();
+  const name = $('#fName').value.trim(), email = $('#fEmail').value.trim(), phone = $('#fPhone').value.trim();
+  ['fName', 'fEmail', 'fPhone'].forEach(id => $('#' + id).classList.remove('err'));
+  if (!name || (!email && !phone)) {
+    if (!name) $('#fName').classList.add('err');
+    if (!email && !phone) { $('#fEmail').classList.add('err'); $('#fPhone').classList.add('err'); }
+    $('#drErr').classList.remove('hidden'); return null;
+  }
+  $('#drErr').classList.add('hidden');
+  const d = { suite: SUITES[state.suite].name, a: fmtDate(state.start), b: fmtDate(state.end), n: q.n, g: state.guests, total: money(q.total),
+    extras: q.ex.length ? q.ex.map(e => XTXT[e.id][state.lang][0]).join(', ') : t.none, time: $('#fTime').value || '—', name, phone: phone || '—', email: email || '—', note: $('#fNote').value.trim() || '—' };
+  return { text: t.msg(d), subject: t.subject(d) };
+}
+function openExternal(url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+$('#drWa').addEventListener('click', () => { const m = buildMsg(); if (m) { saveStay(); openExternal(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m.text)}`); } });
+$('#drForm').addEventListener('input', saveStay);
+$('#drMail').addEventListener('click', () => { const m = buildMsg(); if (m) location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.text)}`; });
+$$('[data-wa-direct]').forEach(a => { a.href = `https://wa.me/${CONFIG.whatsapp}`; a.target = '_blank'; a.rel = 'noopener'; });
+$('#ftMail').href = `mailto:${CONFIG.email}`; $('#ftMailTxt').textContent = CONFIG.email;
+$('#ftWa').textContent = '+' + CONFIG.whatsapp.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/, '$1 $2 $3 $4');
+$('#lic2').textContent = CONFIG.licenseTwo;
+
+/* ════════════════ MOBILE BAR ════════════════ */
+const mbar = $('#mbar');
+function syncMobileBar() {
+  const q = quote(), t = T();
+  $('#mbTop').textContent = SUITES[state.suite].name;
+  if (q && !q.short) { $('#mbSub').textContent = t.mbSub(t.nights(q.n), money(q.total)); $('#mbBtn').textContent = t.mbReq; }
+  else { $('#mbSub').textContent = `${t.from} ${money(SUITES[state.suite].rates.shoulder)} / ${t.night}`; $('#mbBtn').textContent = state.lang === 'el' ? EL['mb.cta'] : 'Check dates'; }
+}
+$('#mbBtn').addEventListener('click', () => { const q = quote(); if (q && !q.short) openDrawer(); else scrollToEl($('#calWrap'), -90); });
+let pastHero = false, stayVisible = false, footVisible = false;
+const mbUpdate = () => mbar.classList.toggle('show', pastHero && !stayVisible && !footVisible);
+new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; mbUpdate(); }).observe($('main > section'));
+new IntersectionObserver(([e]) => { stayVisible = e.isIntersecting; mbUpdate(); }, { threshold: 0.15 }).observe($('#stay'));
+new IntersectionObserver(([e]) => { footVisible = e.isIntersecting; mbUpdate(); }).observe($('footer'));
+
+/* ════════════════ GALLERY + LIGHTBOX ════════════════ */
+const PATTERN_A = ['col-span-2 row-span-2', 'col-span-2', '', ''];
+const PATTERN_B = ['col-span-2', 'col-span-2 row-span-2', '', ''];
+const galItems = () => state.filter === 'all' ? GALLERY : GALLERY.filter(g => g.cat === state.filter);
+function renderGallery(animate = true) {
+  const items = galItems();
+  $('#bento').innerHTML = items.map((g, i) => {
+    const block = Math.floor(i / 4), cls = (block % 2 ? PATTERN_B : PATTERN_A)[i % 4];
+    const w = cls.includes('row-span-2') ? 1400 : cls ? 1100 : 700;
+    return `<button type="button" class="tile ${cls} ${animate ? 'enter' : ''}" style="animation-delay:${i * 50}ms" data-i="${i}" aria-label="${g[state.lang]}">
+      <img loading="lazy" src="${IMG(g.id, w)}" alt="${g[state.lang]}">
+      <span class="cap text-left text-[14px] leading-snug">${g[state.lang]}</span></button>`;
+  }).join('');
+}
+$('#chips').addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  state.filter = c.dataset.filter; $$('#chips .chip').forEach(x => x.setAttribute('aria-pressed', String(x === c))); renderGallery(true);
+});
+const lb = $('#lightbox'), lbImg = $('#lbImg'); let lbIndex = 0, lbOpener = null;
+function lbShow(i, instant) {
+  const items = galItems(); lbIndex = (i + items.length) % items.length; const g = items[lbIndex];
+  const set = () => { lbImg.src = IMG(g.id, 2200); lbImg.alt = g[state.lang]; $('#lbCap').textContent = g[state.lang]; $('#lbCount').textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`; };
+  if (instant) return set();
+  lbImg.classList.add('swap'); setTimeout(() => { set(); const done = () => lbImg.classList.remove('swap'); lbImg.complete ? done() : (lbImg.onload = done); }, 220);
+  const nx = items[(lbIndex + 1) % items.length]; new Image().src = IMG(nx.id, 2200);
+}
+function lbOpen(i) { lbOpener = document.activeElement; lbShow(i, true); lb.classList.add('open'); lockScroll(true); setTimeout(() => $('#lbClose').focus(), 50); }
+function lbClose() { lb.classList.remove('open'); lockScroll(false); lbOpener && lbOpener.focus({ preventScroll: true }); }
+$('#bento').addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) lbOpen(+t.dataset.i); });
+$('#lbClose').addEventListener('click', lbClose);
+$('#lbPrev').addEventListener('click', () => lbShow(lbIndex - 1));
+$('#lbNext').addEventListener('click', () => lbShow(lbIndex + 1));
+$$('[data-lb]').forEach(b => b.addEventListener('click', () => lbShow(lbIndex + +b.dataset.lb)));
+$('#lbStage').addEventListener('click', e => { if (e.target.id === 'lbStage') lbClose(); });
+let tx = 0, ty = 0;
+$('#lbStage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+$('#lbStage').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) lbShow(lbIndex + (dx < 0 ? 1 : -1)); else if (dy > 90) lbClose(); });
+
+document.addEventListener('keydown', e => {
+  if (lb.classList.contains('open')) {
+    if (e.key === 'ArrowRight') lbShow(lbIndex + 1); else if (e.key === 'ArrowLeft') lbShow(lbIndex - 1); else if (e.key === 'Escape') lbClose();
+    else if (e.key === 'Tab') trap(e, lb);
+  } else if (drawer.classList.contains('open')) { if (e.key === 'Escape') closeDrawer(); else if (e.key === 'Tab') trap(e, $('#drawerPanel')); }
+  else if (mmenu.classList.contains('open') && e.key === 'Escape') closeMenu();
+});
+function trap(e, root) {
+  const f = $$('button:not([disabled]), a[href], input, textarea, select', root).filter(x => x.offsetParent !== null);
+  if (!f.length) return; const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
+/* ════════════════ TABS ════════════════ */
+let tabFront = 0;
+function setTabSuite(s) { state.tabSuite = s; $$('#inSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.suite === s))); renderTab(true); }
+$$('#inSeg button').forEach(b => b.addEventListener('click', () => setTabSuite(b.dataset.suite)));
+$('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (!t) return; state.tab = t.dataset.tab; renderTab(true); });
+$('#tabs').addEventListener('keydown', e => {
+  if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+  const tabs = $$('#tabs .tab'), i = tabs.findIndex(t => t.dataset.tab === state.tab), n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+  state.tab = n.dataset.tab; renderTab(true); n.focus();
+});
+function moveInk() { const a = $(`#tabs .tab[data-tab="${state.tab}"]`); if (!a) return; const ink = $('#tabInk'); ink.style.width = a.offsetWidth + 'px'; ink.style.transform = `translateX(${a.offsetLeft - $('#tabs').scrollLeft}px)`; }
+function renderTab(animate) {
+  const d = TABS[state.tab], c = d[state.lang], s = state.tabSuite;
+  $$('#tabs .tab').forEach(t => { const on = t.dataset.tab === state.tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+  moveInk();
+  const specs = Array.isArray(c.s) ? c.s : c.s[s];
+  $('#tabText').innerHTML = `<div class="${animate ? 'panel-in' : ''}">
+    <p class="label text-mist">${s === 'three' ? 'Sailor Three' : 'Sailor Two'}</p>
+    <h3 class="h3 mt-4">${c.t}</h3>
+    <p class="mt-5 lede">${c.b}</p>
+    <ul class="mt-8 border-t hair">${specs.map(x => `<li class="py-3.5 border-b hair flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span>${x}</li>`).join('')}</ul>
+    <button type="button" class="btn btn-ink mt-9" data-reserve-tab><span>${state.lang === 'el' ? EL['cta.reserve'] : 'Reserve this suite'}</span><i data-lucide="arrow-right" class="arrow"></i></button></div>`;
+  $('[data-reserve-tab]').addEventListener('click', () => { setSuite(s); scrollToEl($('#stay')); });
+  const imgs = $$('#tabImgs img'), src = IMG(d.img[s], 1600), front = imgs[tabFront];
+  if (front.getAttribute('src') === src) return icons();
+  const back = imgs[1 - tabFront];
+  back.alt = c.t; back.src = src;
+  const swap = () => { back.classList.remove('out'); front.classList.add('out'); tabFront = 1 - tabFront; };
+  if (!animate || !front.getAttribute('src')) { back.classList.remove('out'); front.classList.add('out'); tabFront = 1 - tabFront; }
+  else back.complete ? swap() : (back.onload = swap);
+  icons();
+}
+addEventListener('resize', moveInk); $('#tabs').addEventListener('scroll', moveInk, { passive: true });
+
+/* ════════════════ SHORE ════════════════ */
+function renderLocs() {
+  $('#locList').innerHTML = LOCS.map(l => `<li class="loc-row border-b hair py-4 flex items-baseline gap-5 cursor-default" data-pin="${l.pin}">
+    <span class="label text-brass w-6 shrink-0">${String(l.pin).padStart(2, '0')}</span>
+    <span class="flex-1 text-[17px]">${l[state.lang][0]}</span>
+    <span class="label text-mist text-right">${l[state.lang][1]}</span></li>`).join('');
+}
+function hot(pin, on) { $$(`.pin[data-pin="${pin}"], .loc-row[data-pin="${pin}"]`).forEach(x => x.classList.toggle('hot', on)); }
+$('#locList').addEventListener('mouseover', e => { const r = e.target.closest('.loc-row'); $$('.hot').forEach(x => x.classList.remove('hot')); if (r) hot(r.dataset.pin, true); });
+$('#locList').addEventListener('mouseleave', () => $$('.hot').forEach(x => x.classList.remove('hot')));
+$$('.pin').forEach(p => { p.style.cursor = 'pointer'; p.addEventListener('mouseenter', () => hot(p.dataset.pin, true)); p.addEventListener('mouseleave', () => hot(p.dataset.pin, false)); });
+
+/* ════════════════ EXTRAS ════════════════ */
+function renderRail() {
+  const t = T();
+  $('#rail').innerHTML = EXTRAS.map(e => {
+    const on = state.extras.has(e.id), x = XTXT[e.id][state.lang];
+    return `<article class="w-[78vw] sm:w-[340px] lg:w-[calc((100%-48px)/4)] min-w-[260px] bg-white/45 border hair rounded-[6px] overflow-hidden flex flex-col">
+      <div class="aspect-[4/3] overflow-hidden"><img loading="lazy" class="w-full h-full object-cover" src="${IMG(e.img, 800)}" alt=""></div>
+      <div class="p-6 flex flex-col flex-1">
+        <h3 class="font-serif text-[26px] leading-[1.1]">${x[0]}</h3>
+        <p class="mt-3 text-[15px] text-mist flex-1">${x[1]}</p>
+        <div class="mt-6 flex items-center justify-between gap-3">
+          <span class="tnum"><span class="font-serif text-[24px]">${money(e.price)}</span>${e.per === 'day' ? `<span class="text-mist text-[13px]"> ${t.perDay}</span>` : ''}</span>
+          <button type="button" class="xtra btn btn-line !min-h-[44px] !px-4 text-[14px]" data-x="${e.id}" aria-pressed="${on}">
+            <i data-lucide="${on ? 'check' : 'plus'}" class="w-4 h-4"></i><span>${on ? t.added : t.add}</span></button>
+        </div>
+      </div></article>`;
+  }).join('');
+}
+$('#rail').addEventListener('click', e => {
+  const b = e.target.closest('.xtra'); if (!b) return;
+  const id = b.dataset.x; state.extras.has(id) ? state.extras.delete(id) : state.extras.add(id);
+  renderRail(); renderSummary(); syncMobileBar(); saveStay(); icons();
+});
+const railStep = () => ($('#rail').firstElementChild?.offsetWidth || 300) + 16;
+$('#railPrev').addEventListener('click', () => $('#rail').scrollBy({ left: -railStep(), behavior: 'smooth' }));
+$('#railNext').addEventListener('click', () => $('#rail').scrollBy({ left: railStep(), behavior: 'smooth' }));
+
+/* ════════════════ FAQ ════════════════ */
+function renderFaq() {
+  const open = $$('#faqList .acc[data-open="true"]').map(a => a.dataset.i);
+  $('#faqList').innerHTML = FAQ.map((f, i) => `<div class="acc border-b hair" data-i="${i}" data-open="${open.includes(String(i))}">
+    <h3><button type="button" class="w-full flex items-center justify-between gap-6 py-6 text-left min-h-[64px] group" aria-expanded="${open.includes(String(i))}" aria-controls="faq-${i}">
+      <span class="text-[18px] md:text-[20px] font-medium group-hover:text-teal transition-colors">${f[state.lang][0]}</span>
+      <span class="acc-icon w-10 h-10 rounded-full border hair grid place-items-center shrink-0"><i data-lucide="plus" class="w-4 h-4"></i></span></button></h3>
+    <div class="acc-body" id="faq-${i}" role="region"><div><p class="pb-7 pr-14 text-mist max-w-[62ch]">${f[state.lang][1]}</p></div></div></div>`).join('');
+}
+$('#faqList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const acc = b.closest('.acc'), on = acc.dataset.open !== 'true';
+  acc.dataset.open = String(on); b.setAttribute('aria-expanded', String(on));
+});
+
+/* ════════════════ INIT ════════════════ */
+state.view = firstOpenMonth();
+restoreStay();
+applyLang();
+syncHero();
+$('#gMinus').disabled = state.guests <= 1;
+renderTab(false);
+observe();
+requestAnimationFrame(moveInk);
+addEventListener('load', moveInk);
+})();
+</script>
+</body>
+</html>
