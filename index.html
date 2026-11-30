@@ -114,7 +114,10 @@
   .bento{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:10px;grid-auto-flow:dense}
   @media(min-width:768px){.bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(180px,17vw,250px);gap:14px}}
   .tile{position:relative;overflow:hidden;border-radius:4px;cursor:zoom-in;background:var(--sand)}
-  .tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),opacity .6s}
+  .tile img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:transform 1.4s var(--ease),opacity 1s var(--ease)}
+  .tile img.ld{opacity:1;transform:none}
+  .tile:hover img.ld{transform:scale(1.04)}
+  .xfade img:not(.out){opacity:1}
   .tile:hover img{transform:scale(1.04)}
   .tile .cap{position:absolute;inset:auto 0 0 0;padding:14px 16px;color:var(--linen);background:linear-gradient(0deg,rgba(24,34,29,.6),transparent);opacity:0;transform:translateY(8px);transition:.6s var(--ease)}
   .tile:hover .cap,.tile:focus-visible .cap{opacity:1;transform:none}
@@ -1101,7 +1104,21 @@ menuBtn.addEventListener('click', () => {
 $$('.lang button').forEach(b => b.addEventListener('click', () => { state.lang = b.dataset.lang; store.set('sailor.lang', state.lang); applyLang(); }));
 
 /* ════════════════ REVEAL ════════════════ */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+// Image reveals wait for their photo to finish loading, so the animation plays on the real image instead of an empty frame
+function whenLoaded(img, fn) {
+  if (!img || (img.complete && img.naturalWidth)) return fn();
+  let done = false; const go = () => { if (!done) { done = true; fn(); } };
+  img.addEventListener('load', go, { once: true }); img.addEventListener('error', go, { once: true });
+  setTimeout(go, 6000); // never leave a photo hidden on a very slow connection
+}
+function reveal(el) {
+  if (el.classList.contains('unveil')) { const img = el.querySelector('img'); if (img) img.loading = 'eager'; whenLoaded(img, () => requestAnimationFrame(() => el.classList.add('is-in'))); }
+  else el.classList.add('is-in');
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+// Start fetching unveil photos well before they scroll into view
+const preIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const img = e.target.querySelector('img'); if (img) img.loading = 'eager'; preIo.unobserve(e.target); } }), { rootMargin: '1200px 0px' });
+$$('.unveil').forEach(el => preIo.observe(el));
 function observe(root = document) { $$('.reveal, .unveil, .chart, .rule:not(.is-in)', root).forEach(el => io.observe(el)); }
 
 /* ════════════════ HERO BAR ════════════════ */
@@ -1351,7 +1368,7 @@ function renderGallery(animate = true) {
     const block = Math.floor(i / 4), cls = (block % 2 ? PATTERN_B : PATTERN_A)[i % 4];
     const w = cls.includes('row-span-2') ? 1400 : cls ? 1100 : 700;
     return `<button type="button" class="tile ${cls} ${animate ? 'enter' : ''}" style="animation-delay:${i * 50}ms" data-i="${i}" aria-label="${g[state.lang]}">
-      <img loading="lazy" src="${IMG(g.id, w)}" alt="${g[state.lang]}">
+      <img loading="lazy" src="${IMG(g.id, w)}" alt="${g[state.lang]}" onload="this.classList.add('ld')" onerror="this.classList.add('ld')">
       <span class="cap text-left text-[14px] leading-snug">${g[state.lang]}</span></button>`;
   }).join('');
 }
