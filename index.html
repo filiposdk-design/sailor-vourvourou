@@ -164,14 +164,6 @@
   .shake{animation:shake .5s var(--ease)}
   @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 
-  /* Drawer */
-  #drawer{visibility:hidden;transition:visibility 0s .7s}
-  #drawer.open{visibility:visible;transition:none}
-  #drawerScrim{opacity:0;transition:opacity .6s var(--ease)}
-  #drawer.open #drawerScrim{opacity:1}
-  #drawerPanel{transform:translateY(100%);transition:transform .7s var(--ease)}
-  @media(min-width:768px){#drawerPanel{transform:translateX(100%)}}
-  #drawer.open #drawerPanel{transform:none}
   .input{width:100%;min-height:52px;padding:.85rem 1rem;border:1px solid var(--hair);border-radius:4px;background:rgba(255,255,255,.45);font-size:16px;transition:border-color .3s,background .3s}
   .input:focus{outline:0;border-color:var(--teal);background:#fff}
   .input.err{border-color:#A2462E}
@@ -307,7 +299,7 @@
         <select id="hGuests"></select>
       </div>
       <button type="submit" class="btn btn-teal !min-h-[60px] !px-8 shrink-0">
-        <span data-i18n="bar.cta">See my rate</span><i data-lucide="arrow-right" class="arrow"></i>
+        <span data-i18n="bar.cta">Check availability</span><i data-lucide="arrow-right" class="arrow"></i>
       </button>
     </form>
     <a href="#stay" class="md:hidden glass mt-9 flex items-center justify-between rounded-full pl-6 pr-2 py-2">
@@ -379,7 +371,6 @@
           <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s1.tag">For up to four</span>
         </div>
         <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap">Sailor One</h3>
-        <p class="mt-3 tnum"><span class="label text-mist" data-i18n="from">from</span> <span class="font-serif text-[28px] leading-none">€190</span><span class="text-mist text-[14px]" data-i18n="pernight"> / night</span></p>
         <p class="mt-5 text-[17px] max-w-[42ch]" data-i18n="s1.line">Two bedrooms, a living room with a full kitchen, and a sea-view terrace above the pool. Room for the whole family.</p>
         <ul class="mt-6 grid grid-cols-2 border-t hair text-[14px]">
           <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s1.sp1">Up to 4 guests</span></li>
@@ -399,7 +390,6 @@
           <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s2.tag">For two</span>
         </div>
         <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap">Sailor Two</h3>
-        <p class="mt-3 tnum"><span class="label text-mist" data-i18n="from">from</span> <span class="font-serif text-[28px] leading-none">€135</span><span class="text-mist text-[14px]" data-i18n="pernight"> / night</span></p>
         <p class="mt-5 text-[17px] max-w-[42ch]" data-i18n="s2.line">A bright studio for two, with a balcony over the pool and a strip of sea beyond the olives.</p>
         <ul class="mt-6 grid grid-cols-2 border-t hair text-[14px]">
           <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s2.sp1">2 adults</span></li>
@@ -419,7 +409,6 @@
           <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s3.tag">For up to three</span>
         </div>
         <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap">Sailor Three</h3>
-        <p class="mt-3 tnum"><span class="label text-mist" data-i18n="from">from</span> <span class="font-serif text-[28px] leading-none">€160</span><span class="text-mist text-[14px]" data-i18n="pernight"> / night</span></p>
         <p class="mt-5 text-[17px] max-w-[42ch]" data-i18n="s3.line">A little more room, with a sofa bed for a third guest, a balcony over the pool and the bay on the horizon.</p>
         <ul class="mt-6 grid grid-cols-2 border-t hair text-[14px]">
           <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s3.sp1">Up to 3 guests</span></li>
@@ -524,15 +513,15 @@
       </figure>
     </div>
     <div class="lg:col-span-6 lg:col-start-7 reveal" data-d="2">
-      <p class="label text-brass" data-i18n="dir.th">7 nights · Sailor Two · August</p>
+      <p class="label text-brass" data-i18n="dir.th">Booking direct vs. platforms</p>
       <div class="mt-6 text-[15px]">
         <div class="grid grid-cols-[1.1fr_1fr_1fr] gap-4 pb-4 border-b border-linen/20 label text-linen/60">
           <span></span><span data-i18n="dir.col1">Platforms</span><span class="text-linen" data-i18n="dir.col2">Direct</span>
         </div>
         <div class="grid grid-cols-[1.1fr_1fr_1fr] gap-4 py-5 border-b border-linen/15 items-baseline">
           <span class="text-linen/60" data-i18n="dir.r1">Price</span>
-          <span class="tnum text-linen/70 line-through decoration-linen/40" data-i18n="dir.r1a">about €2,150</span>
-          <span class="tnum font-serif text-[28px] leading-none">€1,925</span>
+          <span class="text-linen/70" data-i18n="dir.r1a">Platform price plus service fees</span>
+          <span class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-brass"></i><span data-i18n="dir.r1b">10% lower, straight from the owners</span></span>
         </div>
         <div class="grid grid-cols-[1.1fr_1fr_1fr] gap-4 py-5 border-b border-linen/15">
           <span class="text-linen/60" data-i18n="dir.r2">Cancellation</span>
@@ -555,8 +544,8 @@
           <span class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-brass"></i><span data-i18n="dir.r5b">The host, on WhatsApp</span></span>
         </div>
       </div>
-      <p class="mt-6 text-[13px] text-linen/50 max-w-[56ch]" data-i18n="dir.foot">Platform price based on published August 2027 rates. Direct rate fixed when you confirm.</p>
-      <a href="#stay" class="btn btn-teal mt-10"><span data-i18n="bar.cta">See my rate</span><i data-lucide="arrow-right" class="arrow"></i></a>
+      <p class="mt-6 text-[13px] text-linen/50 max-w-[56ch]" data-i18n="dir.foot">Call or message us and we’ll give you the exact rate for your dates.</p>
+      <a href="#stay" class="btn btn-teal mt-10"><span data-i18n="bar.cta">Check availability</span><i data-lucide="arrow-right" class="arrow"></i></a>
     </div>
   </div>
 </section>
@@ -567,7 +556,7 @@
     <div class="grid lg:grid-cols-12 gap-8 items-end">
       <div class="lg:col-span-8">
         <p class="label text-mist reveal">Log 06 · <span data-i18n="stay.label">Plan your stay</span></p>
-        <h2 class="h2 mt-6 max-w-[18ch] reveal" data-d="1" data-i18n="stay.h">Pick your dates. <em>See the full price</em> before you ask.</h2>
+        <h2 class="h2 mt-6 max-w-[18ch] reveal" data-d="1" data-i18n="stay.h">Pick your dates, <em>then talk to us</em> directly.</h2>
       </div>
     </div>
 
@@ -607,7 +596,7 @@
       </div>
 
       <!-- Summary card -->
-      <aside class="lg:col-span-5 lg:sticky lg:top-28 reveal" data-d="2" aria-live="polite">
+      <aside id="sumCard" class="lg:col-span-5 lg:sticky lg:top-28 reveal" data-d="2" aria-live="polite">
         <div class="bg-white/55 border hair rounded-[6px] p-6 md:p-9">
           <div class="flex items-baseline justify-between gap-4">
             <h3 class="h3" data-i18n="sum.title">Your stay</h3>
@@ -615,9 +604,11 @@
           </div>
           <div class="rule is-in mt-6"></div>
           <div id="sumBody" class="mt-6"></div>
-          <button type="button" id="reqBtn" class="btn btn-teal w-full mt-8 !min-h-[56px]"><i data-lucide="message-circle"></i><span data-i18n="sum.cta">Request on WhatsApp</span></button>
+          <button type="button" id="reqBtn" class="btn btn-teal w-full mt-8 !min-h-[56px]"><i data-lucide="message-circle"></i><span data-i18n="sum.cta">Ask on WhatsApp</span></button>
           <p class="mt-4 text-[13px] text-mist flex items-start gap-2"><i data-lucide="shield-check" class="w-4 h-4 mt-[3px] shrink-0 text-teal"></i><span data-i18n="sum.trust">Free cancellation up to 21 days prior · Reply within 2 hours</span></p>
-          <button type="button" id="reqEmail" class="link mt-5 text-[14px] text-mist hover:text-ink"><i data-lucide="mail" class="w-4 h-4"></i><span data-i18n="sum.email">Prefer email? Send the request by email</span></button>
+          <p class="label text-mist mt-8" data-i18n="sum.owners">Or talk to the owners</p>
+          <div id="sumContact" class="mt-2 border-t hair"></div>
+          <button type="button" id="reqEmail" class="link mt-5 text-[14px] text-mist hover:text-ink"><i data-lucide="mail" class="w-4 h-4"></i><span data-i18n="sum.email">Prefer email? Send your dates by email</span></button>
         </div>
       </aside>
     </div>
@@ -759,7 +750,7 @@
     <div class="lg:col-span-4">
       <p class="label text-mist reveal">Log 10 · <span data-i18n="faq.label">Before you come</span></p>
       <h2 class="h2 mt-6 reveal" data-d="1" data-i18n="faq.h">Good to <em>know.</em></h2>
-      <p class="mt-8 text-mist reveal" data-d="2"><span data-i18n="faq.more">Something else?</span> <a href="#" class="link text-ink" data-wa-direct data-i18n="faq.ask">Ask us on WhatsApp</a></p>
+      <p class="mt-8 text-mist reveal" data-d="2"><span data-i18n="faq.more">Something else?</span> <a href="#" class="link text-ink" data-wa-direct data-i18n="faq.ask">Call, WhatsApp or Viber</a></p>
     </div>
     <div class="lg:col-span-8 border-t hair" id="faqList"></div>
   </div>
@@ -772,10 +763,12 @@
   <div class="relative wrap pb-20 md:pb-28 pt-40">
     <p class="label text-linen/70 reveal">Log 11 · <span data-i18n="cl.label">Departure</span></p>
     <h2 class="display text-[clamp(3rem,8vw,8.5rem)] mt-6 max-w-[14ch] reveal" data-d="1" data-i18n="cl.h">Three suites. Nine islands. <em>Your dates?</em></h2>
-    <p class="mt-8 text-[18px] text-linen/80 max-w-[44ch] reveal" data-d="2" data-i18n="cl.sub">Summer weeks go first. Send a request now. Nothing is charged until we confirm.</p>
+    <p class="mt-8 text-[18px] text-linen/80 max-w-[44ch] reveal" data-d="2" data-i18n="cl.sub">Summer weeks go first. Call or message us with your dates. Nothing is charged until we confirm.</p>
     <div class="mt-10 flex flex-wrap gap-3 reveal" data-d="3">
       <a href="#stay" class="btn btn-teal"><span data-i18n="nav.cta">Check dates</span><i data-lucide="arrow-right" class="arrow"></i></a>
-      <a href="#" data-wa-direct class="btn btn-line"><i data-lucide="message-circle"></i><span data-i18n="cl.wa">Message on WhatsApp</span></a>
+      <a href="#" data-wa-direct class="btn btn-line"><i data-lucide="message-circle"></i><span>WhatsApp</span></a>
+      <a href="#" data-viber-direct class="btn btn-line"><i data-lucide="phone-call"></i><span>Viber</span></a>
+      <a href="#" data-tel-direct class="btn btn-line"><i data-lucide="phone"></i><span data-i18n="ct.call">Call us</span></a>
     </div>
   </div>
 </section>
@@ -795,6 +788,7 @@
         <ul class="mt-5 space-y-3">
           <li id="ftPhones" class="flex flex-col items-start gap-3"></li>
           <li><a href="#" data-wa-direct class="link"><i data-lucide="message-circle" class="w-4 h-4"></i><span>WhatsApp</span></a></li>
+          <li><a href="#" data-viber-direct class="link"><i data-lucide="phone-call" class="w-4 h-4"></i><span>Viber</span></a></li>
           <li><a href="#" id="ftMail" class="link"><i data-lucide="mail" class="w-4 h-4"></i><span id="ftMailTxt"></span></a></li>
           <li class="text-linen/70 flex gap-2"><i data-lucide="map-pin" class="w-4 h-4 mt-1 shrink-0"></i><span data-i18n="ft.addr">Vourvourou, 630 78, Sithonia, Halkidiki, Greece</span></li>
         </ul>
@@ -821,38 +815,9 @@
   <div class="bg-ink text-linen rounded-[14px] pl-5 pr-2 py-2 flex items-center justify-between gap-3 shadow-[0_12px_40px_rgba(24,34,29,.35)]">
     <div class="min-w-0">
       <p class="text-[14px] font-medium truncate" id="mbTop">Sailor Two</p>
-      <p class="text-[13px] text-linen/65 tnum truncate" id="mbSub">from €135 / night</p>
+      <p class="text-[13px] text-linen/65 tnum truncate" id="mbSub">Call, WhatsApp or Viber</p>
     </div>
-    <button type="button" id="mbBtn" class="btn btn-teal !min-h-[48px] !px-5 shrink-0" data-i18n="mb.cta">Check dates</button>
-  </div>
-</div>
-
-<!-- Booking drawer -->
-<div id="drawer" class="fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-labelledby="drTitle">
-  <div id="drawerScrim" class="absolute inset-0 bg-ink/50"></div>
-  <div id="drawerPanel" class="absolute bottom-0 inset-x-0 md:inset-y-0 md:left-auto md:right-0 md:w-[500px] max-h-[92svh] md:max-h-none bg-linen rounded-t-[18px] md:rounded-none flex flex-col" data-lenis-prevent>
-    <div class="flex items-center justify-between px-6 md:px-10 h-[72px] border-b hair shrink-0">
-      <h3 id="drTitle" class="font-serif text-[30px] leading-none" data-i18n="dr.title">Almost there</h3>
-      <button type="button" id="drClose" class="w-11 h-11 rounded-full border hair grid place-items-center hover:bg-ink hover:text-linen transition" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
-    </div>
-    <div class="overflow-y-auto px-6 md:px-10 py-8 flex-1 overscroll-contain">
-      <p class="text-mist text-[15px]" data-i18n="dr.intro">Nothing is charged now. We confirm availability, then send a link for the 30% deposit.</p>
-      <div id="drSum" class="mt-6 border hair rounded-[6px] p-5 bg-white/45 text-[14px]"></div>
-      <form id="drForm" class="mt-8 space-y-4" novalidate>
-        <div><label class="label text-mist" for="fName" data-i18n="dr.name">Full name</label><input id="fName" class="input mt-2" autocomplete="name"></div>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div><label class="label text-mist" for="fEmail" data-i18n="dr.email">Email</label><input id="fEmail" type="email" class="input mt-2" autocomplete="email"></div>
-          <div><label class="label text-mist" for="fPhone" data-i18n="dr.phone">Phone (with country code)</label><input id="fPhone" type="tel" class="input mt-2" autocomplete="tel"></div>
-        </div>
-        <div><label class="label text-mist" for="fTime" data-i18n="dr.time">Expected arrival time</label><input id="fTime" type="time" class="input mt-2" value="16:00"></div>
-        <div><label class="label text-mist" for="fNote" data-i18n="dr.note">Anything we should know?</label><textarea id="fNote" rows="3" class="input mt-2 resize-none" data-i18n-ph="dr.ph" placeholder="Anniversary, late arrival, a boat day…"></textarea></div>
-        <p id="drErr" class="text-[14px] text-[#A2462E] hidden" data-i18n="dr.err">Please add your name and a way to reach you.</p>
-      </form>
-    </div>
-    <div class="px-6 md:px-10 py-5 border-t hair shrink-0 space-y-3 pb-[max(20px,env(safe-area-inset-bottom))]">
-      <button type="button" id="drWa" class="btn btn-teal w-full !min-h-[54px]"><i data-lucide="message-circle"></i><span data-i18n="dr.wa">Send on WhatsApp</span></button>
-      <button type="button" id="drMail" class="btn btn-line w-full"><i data-lucide="mail"></i><span data-i18n="dr.mail">Send by email</span></button>
-    </div>
+    <button type="button" id="mbBtn" class="btn btn-teal !min-h-[48px] !px-5 shrink-0" data-i18n="mb.cta">Contact us</button>
   </div>
 </div>
 
@@ -866,22 +831,20 @@ const CONFIG = {
   phones: ['306945188048', '306946456745'],
   email: 'stay@sailor-vourvourou.gr',      // [confirm]
   licenseTwo: '00003950502',               // Sailor Two AMA number
-  deposit: 0.30,
-  platformFactor: 1 / 0.9,                 // direct is 10% below platforms
   // Booked ranges per suite: ['YYYY-MM-DD' arrival, 'YYYY-MM-DD' departure). Wire to iCal/PMS later.
   booked: { one: [], two: [], three: [] }
 };
 const SUITES = {
-  one:   { name: 'Sailor One',   max: 4, rates: { shoulder: 190, mid: 250, high: 320, peak: 370 } },   // [confirm]
-  two:   { name: 'Sailor Two',   max: 2, rates: { shoulder: 135, mid: 185, high: 235, peak: 275 } },
-  three: { name: 'Sailor Three', max: 3, rates: { shoulder: 160, mid: 215, high: 270, peak: 315 } }    // [confirm]
+  one:   { name: 'Sailor One',   max: 4 },
+  two:   { name: 'Sailor Two',   max: 2 },
+  three: { name: 'Sailor Three', max: 3 }
 };
 const EXTRAS = [
-  { id: 'boat',  price: 90,  per: 'once', img: '1563441770406-7ed86e021641' },
-  { id: 'kayak', price: 35,  per: 'once', img: '1759069418542-ae707c59d2b8' },
-  { id: 'xfer',  price: 130, per: 'once', img: '1522770450359-3de04ff5c9e2' },
-  { id: 'bfast', price: 18,  per: 'day',  img: '1633972767118-9d0b130e025a' },
-  { id: 'late',  price: 40,  per: 'once', img: 'images/three/pool.jpg' }
+  { id: 'boat',  img: '1563441770406-7ed86e021641' },
+  { id: 'kayak', img: '1759069418542-ae707c59d2b8' },
+  { id: 'xfer',  img: '1522770450359-3de04ff5c9e2' },
+  { id: 'bfast', img: '1633972767118-9d0b130e025a' },
+  { id: 'late',  img: 'images/three/pool.jpg' }
 ];
 // Local property photos are referenced by path; anything else is an Unsplash photo id (area imagery)
 const IMG = (id, w = 1400) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -894,7 +857,7 @@ const EL = {
   'hero.sub':'Τρεις φωτεινές σουίτες με μπαλκόνι πάνω από μια ήσυχη πισίνα, λίγα λεπτά με τα πόδια πάνω από τον πιο ήρεμο κόλπο της Χαλκιδικής.',
   'hero.value':'<span><i data-lucide="shield-check" class="inline w-4 h-4 -mt-0.5 mr-1 text-brass"></i>Απευθείας κράτηση: <strong class="font-semibold text-linen">10% χαμηλότερα από τις πλατφόρμες</strong></span><span class="opacity-40">·</span><span>Καλάθι καλωσορίσματος</span><span class="opacity-40">·</span><span>Δωρεάν ακύρωση έως 21 ημέρες πριν</span>',
   'hero.scroll':'Κύλιση',
-  'bar.suite':'Σουίτα','bar.either':'Όποια είναι διαθέσιμη','bar.in':'Άφιξη','bar.out':'Αναχώρηση','bar.guests':'Επισκέπτες','bar.cta':'Δείτε την τιμή σας',
+  'bar.suite':'Σουίτα','bar.either':'Όποια είναι διαθέσιμη','bar.in':'Άφιξη','bar.out':'Αναχώρηση','bar.guests':'Επισκέπτες','bar.cta':'Δείτε διαθεσιμότητα',
   'place.label':'Το μέρος',
   'place.statement':'Η Βουρβουρού είναι η πλευρά της Σιθωνίας που όσοι την ξέρουν δεν τη διαφημίζουν. Τα πεύκα φτάνουν ως το νερό, η θάλασσα μένει ρηχή και διάφανη για πολλά μέτρα, και τα νησιά του Διάπορου είναι τόσο κοντά που φτάνεις με καγιάκ πριν το πρωινό.',
   'place.body':'Το Sailor είναι ένας μικρός ξενώνας με τρεις μόνο σουίτες. Χωρίς ρεσεψιόν, χωρίς γεμάτη πισίνα ξενοδοχείου, χωρίς σειρές από ξαπλώστρες. Μόνο ένα μπαλκόνι, μια ήσυχη πισίνα από κάτω, και ένας οικοδεσπότης ένα μήνυμα μακριά.',
@@ -911,11 +874,11 @@ const EL = {
   'in.label':'Μέσα','in.h':'Αρκετά μικρό για να νιώθεις <em>μόνος.</em> Φτιαγμένο για αργές, μεγάλες μέρες.',
   'tab.pool':'Πισίνα &amp; Μπαλκόνι','tab.bed':'Κρεβάτι','tab.kitchen':'Κουζίνα','tab.details':'Λεπτομέρειες',
   'dir.label':'Απευθείας','dir.h':'Ίδια σουίτα. <em>Καλύτεροι όροι.</em>','dir.intro':'Οι πλατφόρμες κρατούν ποσοστό από κάθε βράδυ. Όταν κλείνετε σε εμάς, αυτό το ποσό μένει σε εσάς.',
-  'dir.th':'7 βράδια · Sailor Two · Αύγουστος','dir.col1':'Πλατφόρμες','dir.col2':'Απευθείας','dir.r1':'Τιμή','dir.r1a':'περίπου €2.150','dir.r2':'Ακύρωση','dir.r2a':'Συχνά χωρίς επιστροφή στη χαμηλότερη τιμή','dir.r2b':'Δωρεάν έως 21 ημέρες','dir.r3':'Καλάθι καλωσορίσματος','dir.r3b':'Περιλαμβάνεται','dir.r4':'Ώρα check-in','dir.r4a':'Σταθερό ωράριο','dir.r4b':'Ευέλικτο κατόπιν αιτήματος','dir.r5':'Με ποιον μιλάτε','dir.r5a':'Τηλεφωνικό κέντρο','dir.r5b':'Ο οικοδεσπότης, στο WhatsApp',
-  'dir.foot':'Η τιμή πλατφόρμας βασίζεται σε δημοσιευμένες τιμές Αυγούστου 2027. Η απευθείας τιμή κλειδώνει με την επιβεβαίωση.',
-  'stay.label':'Σχεδιάστε τη διαμονή','stay.h':'Διαλέξτε ημερομηνίες. <em>Δείτε όλη την τιμή</em> πριν ρωτήσετε.',
+  'dir.th':'Απευθείας κράτηση ή πλατφόρμες','dir.col1':'Πλατφόρμες','dir.col2':'Απευθείας','dir.r1':'Τιμή','dir.r1a':'Τιμή πλατφόρμας συν χρεώσεις','dir.r1b':'10% χαμηλότερα, απευθείας από τους ιδιοκτήτες','dir.r2':'Ακύρωση','dir.r2a':'Συχνά χωρίς επιστροφή στη χαμηλότερη τιμή','dir.r2b':'Δωρεάν έως 21 ημέρες','dir.r3':'Καλάθι καλωσορίσματος','dir.r3b':'Περιλαμβάνεται','dir.r4':'Ώρα check-in','dir.r4a':'Σταθερό ωράριο','dir.r4b':'Ευέλικτο κατόπιν αιτήματος','dir.r5':'Με ποιον μιλάτε','dir.r5a':'Τηλεφωνικό κέντρο','dir.r5b':'Ο οικοδεσπότης, στο WhatsApp',
+  'dir.foot':'Καλέστε ή στείλτε μας μήνυμα και θα σας πούμε την ακριβή τιμή για τις ημερομηνίες σας.',
+  'stay.label':'Σχεδιάστε τη διαμονή','stay.h':'Διαλέξτε ημερομηνίες <em>και μιλήστε μαζί μας</em> απευθείας.',
   'cal.hint':'Πατήστε την άφιξη και μετά την αναχώρηση.','cal.avail':'Διαθέσιμο','cal.booked':'Κλεισμένο','cal.high':'Υψηλή περίοδος','cal.min':'Ελάχιστο 3 βράδια · 5 βράδια Ιούλιο &amp; Αύγουστο','cal.clear':'Καθαρισμός',
-  'sum.title':'Η διαμονή σας','sum.cta':'Αίτημα στο WhatsApp','sum.trust':'Δωρεάν ακύρωση έως 21 ημέρες πριν · Απάντηση εντός 2 ωρών','sum.email':'Προτιμάτε email; Αποστολή με email',
+  'sum.title':'Η διαμονή σας','sum.cta':'Ρωτήστε στο WhatsApp','sum.owners':'Ή μιλήστε με τους ιδιοκτήτες','sum.trust':'Δωρεάν ακύρωση έως 21 ημέρες πριν · Απάντηση εντός 2 ωρών','sum.email':'Προτιμάτε email; Στείλτε τις ημερομηνίες με email',
   'sh.label':'Η ακτή','sh.h':'Ό,τι αξίζει είναι <em>σε απόσταση είκοσι λεπτών.</em>','sh.intro':'Ο κόλπος της Βουρβουρού προστατεύεται από τον Διάπορο και τα νησάκια του, γι’ αυτό η θάλασσα είναι ήρεμη τις περισσότερες μέρες. Αυτές είναι οι αποστάσεις, και όσα λέμε στους φίλους μας.','sh.scale':'Κόλπος Βουρβουρού · όχι υπό κλίμακα',
   'tip.k':'Συμβουλή · 01','tip.k2':'Συμβουλή · 02','tip.k3':'Συμβουλή · 03',
   'tip1.t':'Πάρτε μόνοι σας μια βάρκα','tip1.b':'Τα μικρά σκάφη κάτω από 30 ίππους δεν χρειάζονται δίπλωμα. Νοικιάστε ένα για μισή μέρα, πηγαίνετε στην πίσω πλευρά του Διάπορου, και θα βρείτε κολπίσκους χωρίς κανέναν. Ξεκινήστε νωρίς· ο αέρας δυναμώνει μετά τις δύο.',
@@ -925,34 +888,31 @@ const EL = {
   'host.label':'Σημειώσεις','host.h':'Ένα σημείωμα από <em>τον οικοδεσπότη σας.</em>',
   'host.body':'Φτιάξαμε το Sailor για τις διακοπές που αγαπάμε κι εμείς: λίγος κόσμος, καθαρή θάλασσα, κανείς να μη σας βιάζει. Είναι ένας μικρός ξενώνας, οπότε ξέρουμε κάθε επισκέπτη με το όνομά του. Στείλτε μας πριν έρθετε και θα έχουμε κλείσει τη βάρκα, γεμίσει το ψυγείο και κρατήσει το καλύτερο τραπέζι στην ταβέρνα.',
   'host.sig':'Οι οικοδεσπότες σας · Βουρβουρού',
-  'faq.label':'Πριν έρθετε','faq.h':'Καλό να <em>ξέρετε.</em>','faq.more':'Κάτι άλλο;','faq.ask':'Ρωτήστε μας στο WhatsApp',
-  'cl.label':'Αναχώρηση','cl.h':'Τρεις σουίτες. Εννέα νησιά. <em>Οι δικές σας ημερομηνίες;</em>','cl.sub':'Οι καλοκαιρινές εβδομάδες κλείνουν πρώτες. Στείλτε αίτημα τώρα. Δεν χρεώνεστε πριν επιβεβαιώσουμε.','cl.wa':'Μήνυμα στο WhatsApp',
+  'faq.label':'Πριν έρθετε','faq.h':'Καλό να <em>ξέρετε.</em>','faq.more':'Κάτι άλλο;','faq.ask':'Τηλέφωνο, WhatsApp ή Viber',
+  'cl.label':'Αναχώρηση','cl.h':'Τρεις σουίτες. Εννέα νησιά. <em>Οι δικές σας ημερομηνίες;</em>','cl.sub':'Οι καλοκαιρινές εβδομάδες κλείνουν πρώτες. Καλέστε ή στείλτε μας τις ημερομηνίες σας. Δεν χρεώνεστε πριν επιβεβαιώσουμε.','ct.call':'Καλέστε μας',
   'ft.tag':'Τρεις σουίτες δίπλα στην πισίνα, πάνω από την ακτή της Βουρβουρού.','ft.contact':'Επικοινωνία','ft.addr':'Βουρβουρού, 630 78, Σιθωνία, Χαλκιδική','ft.stay':'Η διαμονή','ft.hours':'Check-in 15:00–18:00 · Check-out έως 11:00','ft.season':'Ανοιχτά Μάιο–Οκτώβριο','ft.lic':'ΑΜΑ','ft.copy':'© 2027 Sailor Βουρβουρού',
-  'mb.cta':'Ημερομηνίες',
-  'dr.title':'Σχεδόν έτοιμο','dr.intro':'Δεν χρεώνεστε τίποτα τώρα. Επιβεβαιώνουμε διαθεσιμότητα και σας στέλνουμε σύνδεσμο για την προκαταβολή 30%.','dr.name':'Ονοματεπώνυμο','dr.email':'Email','dr.phone':'Τηλέφωνο (με κωδικό χώρας)','dr.time':'Ώρα άφιξης','dr.note':'Κάτι που πρέπει να γνωρίζουμε;','dr.ph':'Επέτειος, αργή άφιξη, μια μέρα με βάρκα…','dr.err':'Συμπληρώστε όνομα και ένα στοιχείο επικοινωνίας.','dr.wa':'Αποστολή στο WhatsApp','dr.mail':'Αποστολή με email'
+  'mb.cta':'Επικοινωνία',
 };
 
 // Strings used by scripts
 const S = {
   en: {
     adults: n => n === 1 ? '1 adult' : `${n} adults`, guests: n => n === 1 ? '1 guest' : `${n} guests`,
-    from: 'from', night: 'night', nights: n => n === 1 ? '1 night' : `${n} nights`,
-    empty: 'Choose dates to see your total.', minErr: n => `This period needs at least ${n} nights.`, closed: 'Closed for the season. We reopen in May.',
-    extras: 'Extras', save: 'You save vs. platforms', total: 'Total', deposit: 'Deposit today (30%)', balance: 'Balance on arrival',
-    tax: 'Includes all taxes. No cleaning or booking fees.', arrive: 'Arrive', depart: 'Depart', perDay: '/ day', added: 'Added', add: 'Add to request',
-    chooseFirst: 'Choose your dates first.', mbSub: (n, t) => `${n} · ${t}`, mbReq: 'Request', none: 'none',
-    msg: d => `Hello Sailor! I'd like to request ${d.suite} from ${d.a} to ${d.b} (${d.n} nights) for ${d.g} guests. Estimated total: ${d.total}. Extras: ${d.extras}. Expected arrival: ${d.time}. Name: ${d.name}. Phone: ${d.phone}. Email: ${d.email}. Note: ${d.note}`,
-    subject: d => `Stay request — ${d.suite}, ${d.a}–${d.b}`
+    nights: n => n === 1 ? '1 night' : `${n} nights`,
+    empty: 'Choose your dates and send them to us. We’ll reply with availability and your rate.', minErr: n => `This period needs at least ${n} nights.`, closed: 'Closed for the season. We reopen in May.',
+    extras: 'Extras', arrive: 'Arrive', depart: 'Depart', added: 'Added', add: 'Add to request',
+    mbIdle: 'Call, WhatsApp or Viber', call: 'Call',
+    msg: d => d.a ? `Hello! I'd like to ask about ${d.suite} from ${d.a} to ${d.b} (${d.n} nights) for ${d.g} guests.${d.extras ? ` Extras: ${d.extras}.` : ''} Is it available, and what would the rate be?` : `Hello! I'd like to ask about availability at ${d.suite} for ${d.g} guests.`,
+    subject: d => d.a ? `Stay request — ${d.suite}, ${d.a}–${d.b}` : `Stay request — ${d.suite}`
   },
   el: {
     adults: n => n === 1 ? '1 ενήλικας' : `${n} ενήλικες`, guests: n => n === 1 ? '1 άτομο' : `${n} άτομα`,
-    from: 'από', night: 'βράδυ', nights: n => n === 1 ? '1 βράδυ' : `${n} βράδια`,
-    empty: 'Επιλέξτε ημερομηνίες για να δείτε το σύνολο.', minErr: n => `Αυτή η περίοδος θέλει τουλάχιστον ${n} βράδια.`, closed: 'Κλειστά για τη σεζόν. Ανοίγουμε ξανά τον Μάιο.',
-    extras: 'Επιπλέον', save: 'Κερδίζετε σε σχέση με τις πλατφόρμες', total: 'Σύνολο', deposit: 'Προκαταβολή σήμερα (30%)', balance: 'Υπόλοιπο στην άφιξη',
-    tax: 'Περιλαμβάνει όλους τους φόρους. Χωρίς χρεώσεις καθαρισμού ή κράτησης.', arrive: 'Άφιξη', depart: 'Αναχώρηση', perDay: '/ ημέρα', added: 'Προστέθηκε', add: 'Προσθήκη',
-    chooseFirst: 'Επιλέξτε πρώτα ημερομηνίες.', mbSub: (n, t) => `${n} · ${t}`, mbReq: 'Αίτημα', none: 'κανένα',
-    msg: d => `Γεια σας! Θα ήθελα να κλείσω το ${d.suite} από ${d.a} έως ${d.b} (${d.n} βράδια) για ${d.g} άτομα. Εκτιμώμενο σύνολο: ${d.total}. Επιπλέον: ${d.extras}. Ώρα άφιξης: ${d.time}. Όνομα: ${d.name}. Τηλέφωνο: ${d.phone}. Email: ${d.email}. Σημείωση: ${d.note}`,
-    subject: d => `Αίτημα κράτησης — ${d.suite}, ${d.a}–${d.b}`
+    nights: n => n === 1 ? '1 βράδυ' : `${n} βράδια`,
+    empty: 'Διαλέξτε ημερομηνίες και στείλτε τες μας. Θα σας απαντήσουμε για διαθεσιμότητα και τιμή.', minErr: n => `Αυτή η περίοδος θέλει τουλάχιστον ${n} βράδια.`, closed: 'Κλειστά για τη σεζόν. Ανοίγουμε ξανά τον Μάιο.',
+    extras: 'Επιπλέον', arrive: 'Άφιξη', depart: 'Αναχώρηση', added: 'Προστέθηκε', add: 'Προσθήκη',
+    mbIdle: 'Τηλέφωνο, WhatsApp ή Viber', call: 'Κλήση',
+    msg: d => d.a ? `Γεια σας! Θα ήθελα να ρωτήσω για το ${d.suite} από ${d.a} έως ${d.b} (${d.n} βράδια) για ${d.g} άτομα.${d.extras ? ` Επιπλέον: ${d.extras}.` : ''} Είναι διαθέσιμο και ποια είναι η τιμή;` : `Γεια σας! Θα ήθελα να ρωτήσω για διαθεσιμότητα στο ${d.suite} για ${d.g} άτομα.`,
+    subject: d => d.a ? `Αίτημα κράτησης — ${d.suite}, ${d.a}–${d.b}` : `Αίτημα κράτησης — ${d.suite}`
   }
 };
 
@@ -1064,7 +1024,6 @@ const state = {
 };
 const T = () => S[state.lang];
 const locale = () => state.lang === 'el' ? 'el-GR' : 'en-GB';
-const money = n => '€' + Math.round(n).toLocaleString(locale());
 
 /* ════════════════ DATES ════════════════ */
 const today = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
@@ -1087,16 +1046,10 @@ function firstOpenMonth() {
 function rangeValid(a, b, suite) { for (let d = new Date(a); d < b; d = addDays(d, 1)) if (!nightOpen(d, suite)) return false; return true; }
 
 function quote() {
-  const { start, end, suite } = state;
+  const { start, end } = state;
   if (!start || !end) return null;
-  const n = nightsBetween(start, end);
-  const lines = {}; let acc = 0;
-  for (let d = new Date(start); d < end; d = addDays(d, 1)) { const r = SUITES[suite].rates[season(d)]; lines[r] = (lines[r] || 0) + 1; acc += r; }
-  const min = minStay(start);
-  const ex = EXTRAS.filter(e => state.extras.has(e.id)).map(e => ({ ...e, cost: e.per === 'day' ? e.price * n : e.price }));
-  const extrasTotal = ex.reduce((s, e) => s + e.cost, 0);
-  const total = acc + extrasTotal;
-  return { n, lines, acc, ex, extrasTotal, total, save: acc * CONFIG.platformFactor - acc, deposit: total * CONFIG.deposit, balance: total * (1 - CONFIG.deposit), min, short: n < min };
+  const n = nightsBetween(start, end), min = minStay(start);
+  return { n, ex: EXTRAS.filter(e => state.extras.has(e.id)), min, short: n < min };
 }
 
 /* ════════════════ I18N APPLY ════════════════ */
@@ -1219,8 +1172,7 @@ $('#gPlus').addEventListener('click', () => {
 function updateAll() { syncHero(); renderCal(); renderSummary(); syncMobileBar(); $('#gMinus').disabled = state.guests <= 1; saveStay(); }
 // Remember the stay so it survives the trip to WhatsApp and back (mobile browsers often reload the tab)
 function saveStay() {
-  store.set('sailor.stay', JSON.stringify({ suite: state.suite, guests: state.guests, start: state.start ? iso(state.start) : null, end: state.end ? iso(state.end) : null, extras: [...state.extras],
-    form: ['fName', 'fEmail', 'fPhone', 'fTime', 'fNote'].reduce((o, id) => (o[id] = $('#' + id).value, o), {}) }));
+  store.set('sailor.stay', JSON.stringify({ suite: state.suite, guests: state.guests, start: state.start ? iso(state.start) : null, end: state.end ? iso(state.end) : null, extras: [...state.extras] }));
 }
 function restoreStay() {
   let s; try { s = JSON.parse(store.get('sailor.stay') || 'null'); } catch (e) { s = null; }
@@ -1230,7 +1182,6 @@ function restoreStay() {
   (s.extras || []).forEach(x => EXTRAS.some(e => e.id === x) && state.extras.add(x));
   const a = parseISO(s.start), b = parseISO(s.end);
   if (a && nightOpen(a, state.suite)) { state.start = a; state.view = new Date(a.getFullYear(), a.getMonth(), 1); if (b && b > a && rangeValid(a, b, state.suite)) state.end = b; }
-  Object.entries(s.form || {}).forEach(([id, v]) => { const el = $('#' + id); if (el && v) el.value = v; });
   $$('#staySeg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.suite === state.suite)));
 }
 
@@ -1300,95 +1251,55 @@ $('#calNext').addEventListener('click', () => { state.view = new Date(state.view
 $('#calClear').addEventListener('click', () => { state.start = state.end = null; updateAll(); });
 
 /* ════════════════ SUMMARY ════════════════ */
-let shownTotal = 0;
 function renderSummary() {
   $('#sumSuite').textContent = SUITES[state.suite].name + ' · ' + T().guests(state.guests);
   const q = quote(), t = T(), body = $('#sumBody');
   if (!q) {
-    const r = SUITES[state.suite].rates;
     body.innerHTML = `<p class="text-mist">${t.empty}</p>
-      <p class="mt-6 font-serif text-[40px] leading-none tnum">${t.from} ${money(r.shoulder)}<span class="text-[16px] font-sans text-mist"> / ${t.night}</span></p>
       ${state.start ? `<p class="mt-5 text-[14px] flex gap-3"><span class="label text-mist pt-[3px]">${t.arrive}</span> ${fmtDate(state.start)}</p>` : ''}`;
-    shownTotal = 0; return;
+    renderContact(); return;
   }
-  const lines = Object.entries(q.lines).sort((a, b) => b[0] - a[0]).map(([rate, n]) => `<div class="flex justify-between py-1.5"><span class="text-mist">${t.nights(n)} × ${money(+rate)}</span><span class="tnum">${money(rate * n)}</span></div>`).join('');
-  const extras = q.ex.map(e => `<div class="flex justify-between py-1.5"><span class="text-mist">${XTXT[e.id][state.lang][0]}</span><span class="tnum">${money(e.cost)}</span></div>`).join('');
   body.innerHTML = `
     <div class="grid grid-cols-2 gap-4 pb-5 border-b hair">
       <div><p class="label text-mist">${t.arrive}</p><p class="mt-1.5 font-medium">${fmtDate(state.start)}</p></div>
       <div><p class="label text-mist">${t.depart}</p><p class="mt-1.5 font-medium">${fmtDate(state.end)}</p></div>
     </div>
     ${q.short ? `<p class="mt-5 text-[14px] text-[#A2462E] flex gap-2"><i data-lucide="info" class="w-4 h-4 mt-[3px] shrink-0"></i>${t.minErr(q.min)}</p>` : ''}
-    <div class="py-4 text-[15px] border-b hair">${lines}${extras ? `<p class="label text-mist mt-3 mb-1">${t.extras}</p>${extras}` : ''}</div>
-    <div class="flex justify-between py-4 text-[15px] text-teal border-b hair"><span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i>${t.save}</span><span class="tnum font-medium">− ${money(q.save)}</span></div>
-    <div class="flex justify-between items-end pt-5">
-      <span class="text-[15px]">${t.total} · ${t.nights(q.n)}</span>
-      <span class="font-serif text-[44px] leading-none tnum"><span class="count" id="totalNum">${money(shownTotal || q.total)}</span></span>
-    </div>
-    <div class="mt-4 text-[14px] text-mist space-y-1">
-      <div class="flex justify-between"><span>${t.deposit}</span><span class="tnum text-ink">${money(q.deposit)}</span></div>
-      <div class="flex justify-between"><span>${t.balance}</span><span class="tnum">${money(q.balance)}</span></div>
-    </div>
-    <p class="mt-4 text-[12px] text-mist">${t.tax}</p>`;
-  animateTotal(q.total); icons();
-}
-function animateTotal(to) {
-  const el = $('#totalNum'); if (!el) return;
-  const from = shownTotal || to; shownTotal = to;
-  if (reduced || from === to) { el.textContent = money(to); return; }
-  const t0 = performance.now(), dur = 700;
-  const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = money(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
+    <p class="pt-5 font-serif text-[30px] leading-none">${t.nights(q.n)} · ${t.guests(state.guests)}</p>
+    ${q.ex.length ? `<p class="mt-4 text-[14px] text-mist"><span class="label">${t.extras}</span><br>${q.ex.map(e => XTXT[e.id][state.lang][0]).join(' · ')}</p>` : ''}`;
+  renderContact(); icons();
 }
 
-/* ════════════════ REQUEST / DRAWER ════════════════ */
-function needDates() {
-  scrollToEl($('#calWrap'), -100);
-  const h = $('#calHint'); h.textContent = T().chooseFirst; h.classList.remove('shake'); void h.offsetWidth; h.classList.add('shake'); h.style.color = '#A2462E';
-  setTimeout(() => { h.style.color = ''; applyHint(); }, 2600);
-}
-function applyHint() { const h = $('#calHint'); h.innerHTML = state.lang === 'el' ? EL['cal.hint'] : EN['cal.hint'] || 'Tap your arrival, then your departure.'; }
-const drawer = $('#drawer'); let lastFocus = null;
-function openDrawer() {
-  const q = quote();
-  if (!q) return needDates();
-  if (q.short) { const c = $('#sumBody'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); return; }
-  const t = T();
-  $('#drSum').innerHTML = `<div class="flex justify-between gap-4"><span class="font-medium">${SUITES[state.suite].name}</span><span class="text-mist">${t.guests(state.guests)}</span></div>
-    <div class="mt-2 text-mist">${fmtDate(state.start)} → ${fmtDate(state.end)} · ${t.nights(q.n)}</div>
-    ${q.ex.length ? `<div class="mt-2 text-mist">${t.extras}: ${q.ex.map(e => XTXT[e.id][state.lang][0]).join(', ')}</div>` : ''}
-    <div class="mt-4 pt-4 border-t hair flex justify-between items-baseline"><span>${t.total}</span><span class="font-serif text-[28px] leading-none tnum">${money(q.total)}</span></div>
-    <div class="flex justify-between text-mist mt-1"><span>${t.deposit}</span><span class="tnum">${money(q.deposit)}</span></div>`;
-  lastFocus = document.activeElement;
-  drawer.classList.add('open'); lockScroll(true);
-  setTimeout(() => $('#fName').focus({ preventScroll: true }), 400);
-}
-function closeDrawer() { drawer.classList.remove('open'); lockScroll(false); $('#drErr').classList.add('hidden'); lastFocus && lastFocus.focus({ preventScroll: true }); }
-$('#reqBtn').addEventListener('click', openDrawer);
-$('#reqEmail').addEventListener('click', openDrawer);
-$('#drClose').addEventListener('click', closeDrawer);
-$('#drawerScrim').addEventListener('click', closeDrawer);
+/* ════════════════ CONTACT ════════════════ */
+const fmtPhone = p => '+' + p.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/, '$1 $2 $3 $4');
+const waLink = (p, text) => `https://wa.me/${p}${text ? '?text=' + encodeURIComponent(text) : ''}`;
+const viberLink = p => `viber://chat?number=%2B${p}`;
 function buildMsg() {
-  const q = quote(), t = T();
-  const name = $('#fName').value.trim(), email = $('#fEmail').value.trim(), phone = $('#fPhone').value.trim();
-  ['fName', 'fEmail', 'fPhone'].forEach(id => $('#' + id).classList.remove('err'));
-  if (!name || (!email && !phone)) {
-    if (!name) $('#fName').classList.add('err');
-    if (!email && !phone) { $('#fEmail').classList.add('err'); $('#fPhone').classList.add('err'); }
-    $('#drErr').classList.remove('hidden'); return null;
-  }
-  $('#drErr').classList.add('hidden');
-  const d = { suite: SUITES[state.suite].name, a: fmtDate(state.start), b: fmtDate(state.end), n: q.n, g: state.guests, total: money(q.total),
-    extras: q.ex.length ? q.ex.map(e => XTXT[e.id][state.lang][0]).join(', ') : t.none, time: $('#fTime').value || '—', name, phone: phone || '—', email: email || '—', note: $('#fNote').value.trim() || '—' };
+  const q = quote(), t = T(), ok = q && !q.short;
+  const d = { suite: SUITES[state.suite].name, g: state.guests, a: ok ? fmtDate(state.start) : null, b: ok ? fmtDate(state.end) : null, n: ok ? q.n : 0,
+    extras: ok && q.ex.length ? q.ex.map(e => XTXT[e.id][state.lang][0]).join(', ') : '' };
   return { text: t.msg(d), subject: t.subject(d) };
 }
+function renderContact() {
+  const t = T(), m = buildMsg().text;
+  $('#sumContact').innerHTML = CONFIG.phones.map(p => `<div class="py-4 border-b hair flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+    <a href="tel:+${p}" class="tnum font-medium text-[16px]">${fmtPhone(p)}</a>
+    <span class="flex gap-2">
+      <a href="tel:+${p}" class="btn btn-line !min-h-[44px] !px-4 text-[13px]" aria-label="${t.call} ${fmtPhone(p)}"><i data-lucide="phone" class="w-4 h-4"></i><span>${t.call}</span></a>
+      <a href="${waLink(p, m)}" target="_blank" rel="noopener" class="btn btn-line !min-h-[44px] !px-4 text-[13px]" aria-label="WhatsApp ${fmtPhone(p)}">WhatsApp</a>
+      <a href="${viberLink(p)}" class="btn btn-line !min-h-[44px] !px-4 text-[13px]" aria-label="Viber ${fmtPhone(p)}">Viber</a>
+    </span></div>`).join('');
+  icons();
+}
 function openExternal(url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
-$('#drWa').addEventListener('click', () => { const m = buildMsg(); if (m) { saveStay(); openExternal(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m.text)}`); } });
-$('#drForm').addEventListener('input', saveStay);
-$('#drMail').addEventListener('click', () => { const m = buildMsg(); if (m) location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.text)}`; });
-$$('[data-wa-direct]').forEach(a => { a.href = `https://wa.me/${CONFIG.whatsapp}`; a.target = '_blank'; a.rel = 'noopener'; });
+function stayShort() { const q = quote(); if (q && q.short) { const c = $('#sumBody'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); return true; } return false; }
+$('#reqBtn').addEventListener('click', () => { if (stayShort()) return; saveStay(); openExternal(waLink(CONFIG.whatsapp, buildMsg().text)); });
+$('#reqEmail').addEventListener('click', () => { if (stayShort()) return; const m = buildMsg(); location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.text)}`; });
+$$('[data-wa-direct]').forEach(a => { a.href = waLink(CONFIG.whatsapp); a.target = '_blank'; a.rel = 'noopener'; });
+$$('[data-viber-direct]').forEach(a => { a.href = viberLink(CONFIG.whatsapp); });
+$$('[data-tel-direct]').forEach(a => { a.href = 'tel:+' + CONFIG.phones[0]; });
 $('#ftMail').href = `mailto:${CONFIG.email}`; $('#ftMailTxt').textContent = CONFIG.email;
-$('#ftPhones').innerHTML = CONFIG.phones.map(p => `<a href="tel:+${p}" class="link tnum"><i data-lucide="phone" class="w-4 h-4"></i><span>+${p.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/, '$1 $2 $3 $4')}</span></a>`).join('');
+$('#ftPhones').innerHTML = CONFIG.phones.map(p => `<a href="tel:+${p}" class="link tnum"><i data-lucide="phone" class="w-4 h-4"></i><span>${fmtPhone(p)}</span></a>`).join('');
 $('#lic2').textContent = CONFIG.licenseTwo;
 
 /* ════════════════ MOBILE BAR ════════════════ */
@@ -1396,10 +1307,10 @@ const mbar = $('#mbar');
 function syncMobileBar() {
   const q = quote(), t = T();
   $('#mbTop').textContent = SUITES[state.suite].name;
-  if (q && !q.short) { $('#mbSub').textContent = t.mbSub(t.nights(q.n), money(q.total)); $('#mbBtn').textContent = t.mbReq; }
-  else { $('#mbSub').textContent = `${t.from} ${money(SUITES[state.suite].rates.shoulder)} / ${t.night}`; $('#mbBtn').textContent = state.lang === 'el' ? EL['mb.cta'] : 'Check dates'; }
+  $('#mbSub').textContent = q && !q.short ? `${t.nights(q.n)} · ${t.guests(state.guests)}` : t.mbIdle;
+  $('#mbBtn').textContent = state.lang === 'el' ? EL['mb.cta'] : 'Contact us';
 }
-$('#mbBtn').addEventListener('click', () => { const q = quote(); if (q && !q.short) openDrawer(); else scrollToEl($('#calWrap'), -90); });
+$('#mbBtn').addEventListener('click', () => scrollToEl($('#sumCard'), -90));
 let pastHero = false, stayVisible = false, footVisible = false;
 const mbUpdate = () => mbar.classList.toggle('show', pastHero && !stayVisible && !footVisible);
 new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; mbUpdate(); }).observe($('main > section'));
@@ -1448,8 +1359,7 @@ document.addEventListener('keydown', e => {
   if (lb.classList.contains('open')) {
     if (e.key === 'ArrowRight') lbShow(lbIndex + 1); else if (e.key === 'ArrowLeft') lbShow(lbIndex - 1); else if (e.key === 'Escape') lbClose();
     else if (e.key === 'Tab') trap(e, lb);
-  } else if (drawer.classList.contains('open')) { if (e.key === 'Escape') closeDrawer(); else if (e.key === 'Tab') trap(e, $('#drawerPanel')); }
-  else if (mmenu.classList.contains('open') && e.key === 'Escape') closeMenu();
+  } else if (mmenu.classList.contains('open') && e.key === 'Escape') closeMenu();
 });
 function trap(e, root) {
   const f = $$('button:not([disabled]), a[href], input, textarea, select', root).filter(x => x.offsetParent !== null);
@@ -1514,8 +1424,7 @@ function renderRail() {
       <div class="p-6 flex flex-col flex-1">
         <h3 class="font-serif text-[26px] leading-[1.1]">${x[0]}</h3>
         <p class="mt-3 text-[15px] text-mist flex-1">${x[1]}</p>
-        <div class="mt-6 flex items-center justify-between gap-3">
-          <span class="tnum"><span class="font-serif text-[24px]">${money(e.price)}</span>${e.per === 'day' ? `<span class="text-mist text-[13px]"> ${t.perDay}</span>` : ''}</span>
+        <div class="mt-6 flex items-center justify-end gap-3">
           <button type="button" class="xtra btn btn-line !min-h-[44px] !px-4 text-[14px]" data-x="${e.id}" aria-pressed="${on}">
             <i data-lucide="${on ? 'check' : 'plus'}" class="w-4 h-4"></i><span>${on ? t.added : t.add}</span></button>
         </div>
