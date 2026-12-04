@@ -344,7 +344,7 @@
     <div class="rule"></div>
     <div class="grid sm:grid-cols-3">
       <div class="py-8 sm:pr-8 border-b sm:border-b-0 sm:border-r hair">
-        <p class="font-serif text-[clamp(2.6rem,4vw,3.8rem)] leading-none">900 m</p>
+        <p class="font-serif text-[clamp(2.6rem,4vw,3.8rem)] leading-none">500 m</p>
         <p class="mt-3 text-mist" data-i18n="fact.1">to the water</p>
       </div>
       <div class="py-8 sm:px-8 border-b sm:border-b-0 sm:border-r hair">
@@ -962,7 +962,7 @@ const GALLERY = [
   { id: 'images/three/balcony-view.jpg', cat: 'three', en: 'From Sailor Three’s balcony: the pool below, olives, and the bay beyond.', el: 'Από το μπαλκόνι του Sailor Three: η πισίνα από κάτω, ελιές, και ο κόλπος πιο πέρα.' },
   { id: 'images/one/bedroom-one.jpg', cat: 'one', en: 'Sailor One, bedroom one: a double bed and a window onto the olives.', el: 'Sailor One, πρώτο υπνοδωμάτιο: διπλό κρεβάτι και παράθυρο στις ελιές.' },
   { id: 'images/two/bed.jpg', cat: 'two', en: 'Sailor Two: double bed, crisp white linen.', el: 'Sailor Two: διπλό κρεβάτι, λευκά σεντόνια.' },
-  { id: '1680337017099-0dcdcc838b5f', cat: 'shore', en: 'Shallow water off Vourvourou beach, 900 m down the road.', el: 'Ρηχά νερά στην παραλία της Βουρβουρού, 900 μ. πιο κάτω.' },
+  { id: '1680337017099-0dcdcc838b5f', cat: 'shore', en: 'Shallow water off Vourvourou beach, 500 m down the road.', el: 'Ρηχά νερά στην παραλία της Βουρβουρού, 500 μ. πιο κάτω.' },
   { id: 'images/one/terrace.jpg', cat: 'one', en: 'Sailor One’s terrace, set for a long lunch above the bay.', el: 'Η βεράντα του Sailor One, στρωμένη για μεγάλο μεσημεριανό πάνω από τον κόλπο.' },
   { id: 'images/three/bed.jpg', cat: 'three', en: 'Fresh linen and towels, morning light through the balcony doors.', el: 'Φρέσκα σεντόνια και πετσέτες, πρωινό φως από την μπαλκονόπορτα.' },
   { id: 'images/two/sailor-sign.jpg', cat: 'two', pos: 'center 62%', en: 'Sailor Two’s hand-painted sign.', el: 'Η ζωγραφιστή πινακίδα του Sailor Two.' },
@@ -970,6 +970,10 @@ const GALLERY = [
   { id: 'images/one/living.jpg', cat: 'one', en: 'Sailor One’s living room opens onto the terrace and the sea.', el: 'Το σαλόνι του Sailor One ανοίγει στη βεράντα και τη θάλασσα.' },
   { id: 'images/two/balcony-pool.jpg', cat: 'two', en: 'From Sailor Two’s balcony: the pool below and a strip of sea.', el: 'Από το μπαλκόνι του Sailor Two: η πισίνα από κάτω και μια λωρίδα θάλασσα.' },
   { id: 'images/three/sailor-sign.jpg', cat: 'three', pos: 'center 62%', en: 'Sailor Three’s hand-painted sign.', el: 'Η ζωγραφιστή πινακίδα του Sailor Three.' },
+  { id: 'images/two/open-plan.jpg', cat: 'two', en: 'Sailor Two’s open-plan room: kitchen, sofa and the balcony doors.', el: 'Ο ενιαίος χώρος του Sailor Two: κουζίνα, καναπές και η μπαλκονόπορτα.' },
+  { id: 'images/one/terrace-detail.jpg', cat: 'one', en: 'Breakfast on Sailor One’s terrace, the bay over the glass.', el: 'Πρωινό στη βεράντα του Sailor One, με τον κόλπο πέρα από το τζάμι.' },
+  { id: 'images/two/living-area.jpg', cat: 'two', en: 'Sailor Two’s living area opens onto the balcony.', el: 'Το καθιστικό του Sailor Two ανοίγει στο μπαλκόνι.' },
+  { id: 'images/one/lounge.jpg', cat: 'one', en: 'Sailor One’s lounge, with the sea through the terrace doors.', el: 'Το σαλόνι του Sailor One, με τη θάλασσα πίσω από την μπαλκονόπορτα.' },
   { id: 'images/two/sofa-bed.jpg', cat: 'two', en: 'A corner sofa by the balcony doors.', el: 'Γωνιακός καναπές δίπλα στην μπαλκονόπορτα.' },
   { id: '1728217499182-3a2a5f76557e', cat: 'shore', en: 'Karydi, six minutes away: smooth white rock and pale sand.', el: 'Το Καρύδι, έξι λεπτά μακριά: λευκοί βράχοι και ανοιχτόχρωμη άμμος.' },
   { id: 'images/one/kitchen.jpg', cat: 'one', en: 'A full kitchen in Sailor One: oven, fridge-freezer, microwave, coffee.', el: 'Πλήρης κουζίνα στο Sailor One: φούρνος, ψυγειοκαταψύκτης, μικροκύματα, καφές.' },
@@ -1000,19 +1004,19 @@ const TABS = {
     el: { t: 'Κρεβάτι', b: 'Βαμβακερά σεντόνια, σκουρόχρωμα παντζούρια για τον μεσημεριανό ύπνο, και ηχομόνωση ώστε να ακούτε μόνο τα τζιτζίκια.', s: { one: ['Δύο υπνοδωμάτια, το καθένα με διπλό κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός', 'Ηχομόνωση'], two: ['Διπλό κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός', 'Ηχομόνωση'], three: ['Διπλό κρεβάτι + καναπές-κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός', 'Ηχομόνωση'] } }
   },
   kitchen: {
-    img: { one: 'images/one/kitchen.jpg', two: 'images/two/kitchenette.jpg', three: 'images/three/kitchenette.jpg' },
+    img: { one: 'images/one/kitchen.jpg', two: 'images/two/open-plan.jpg', three: 'images/three/kitchenette.jpg' },
     en: { t: 'Kitchen', b: 'Everything for breakfast on the balcony and an easy dinner in: coffee machine, kettle, fridge, and the basics. Sailor One has a full kitchen with an oven. The village bakery opens early.', s: ['Coffee machine', 'Kettle', 'Fridge', 'Cookware & tableware'] },
     el: { t: 'Κουζίνα', b: 'Ό,τι χρειάζεστε για πρωινό στο μπαλκόνι και ένα απλό βραδινό: καφετιέρα, βραστήρας, ψυγείο και τα βασικά. Το Sailor One έχει πλήρη κουζίνα με φούρνο. Ο φούρνος του χωριού ανοίγει νωρίς.', s: ['Καφετιέρα', 'Βραστήρας', 'Ψυγείο', 'Σκεύη & πιάτα'] }
   },
   details: {
-    img: { one: 'images/one/living.jpg', two: 'images/two/living.jpg', three: 'images/three/balcony.jpg' },
+    img: { one: 'images/one/living.jpg', two: 'images/two/living-area.jpg', three: 'images/three/balcony.jpg' },
     en: { t: 'Details', b: 'The small things that make a week easy.', s: ['Free private parking', 'Fast Wi-Fi', 'Flat-screen TV', 'Non-smoking', 'Check-in 15:00–18:00', 'Check-out by 11:00'] },
     el: { t: 'Λεπτομέρειες', b: 'Τα μικρά που κάνουν μια εβδομάδα εύκολη.', s: ['Δωρεάν ιδιωτικό πάρκινγκ', 'Γρήγορο Wi-Fi', 'Τηλεόραση', 'Μη καπνιστές', 'Check-in 15:00–18:00', 'Check-out έως 11:00'] }
   }
 };
 
 const LOCS = [
-  { pin: 1, en: ['Vourvourou beach', '900 m · 12 min walk'], el: ['Παραλία Βουρβουρού', '900 μ. · 12΄ με τα πόδια'] },
+  { pin: 1, en: ['Vourvourou beach', '500 m · 7 min walk'], el: ['Παραλία Βουρβουρού', '500 μ. · 7΄ με τα πόδια'] },
   { pin: 2, en: ['Village bakery & mini-market', '3 min drive'], el: ['Φούρνος & μίνι μάρκετ', '3΄ με το αυτοκίνητο'] },
   { pin: 3, en: ['Karydi beach', '6 min drive'], el: ['Παραλία Καρύδι', '6΄ με το αυτοκίνητο'] },
   { pin: 4, en: ['Boat & kayak hire', '4 min drive'], el: ['Ενοικίαση σκαφών & καγιάκ', '4΄ με το αυτοκίνητο'] },
