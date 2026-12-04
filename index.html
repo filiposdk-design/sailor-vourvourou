@@ -261,7 +261,7 @@
     </nav>
     <div class="mt-auto">
       <a href="#stay" class="btn btn-teal w-full" style="transition-delay:.4s" data-i18n="nav.cta">Check dates</a>
-      <p class="label mt-6 opacity-60" data-i18n="nav.mfoot">Two suites · Vourvourou, Halkidiki</p>
+      <p class="label mt-6 opacity-60" data-i18n="nav.mfoot">Three suites · Vourvourou, Halkidiki</p>
     </div>
   </div>
 </div>
@@ -279,17 +279,18 @@
   </div>
 
   <div class="relative wrap pt-40 pb-8 md:pb-12 hero-in">
-    <p class="label text-linen/80 mb-6" data-i18n="hero.eyebrow">Two suites by the pool · Vourvourou, Sithonia</p>
+    <p class="label text-linen/80 mb-6" data-i18n="hero.eyebrow">A small guesthouse by the pool · Vourvourou, Sithonia</p>
     <h1 class="display h1 max-w-[13ch]" data-i18n="hero.h1">Pine shade, salt water, and <em>nine small islands</em> to wake up to.</h1>
-    <p class="mt-6 md:mt-8 max-w-[44ch] text-[17px] md:text-[19px] text-linen/85 leading-relaxed" data-i18n="hero.sub">Two bright suites with balconies over a quiet pool, a short walk above the calmest bay in Halkidiki.</p>
+    <p class="mt-6 md:mt-8 max-w-[44ch] text-[17px] md:text-[19px] text-linen/85 leading-relaxed" data-i18n="hero.sub">Three bright suites with balconies over a quiet pool, a short walk above the calmest bay in Halkidiki.</p>
 
     <!-- Booking bar -->
     <form id="heroBar" class="glass mt-10 md:mt-14 rounded-[18px] md:rounded-full hidden md:flex items-stretch max-w-[980px] p-2" autocomplete="off">
       <div class="field flex-[1.1] border-r border-linen/15">
         <label class="label" for="hSuite" data-i18n="bar.suite">Suite</label>
         <select id="hSuite">
-          <option value="three">Sailor Three</option>
+          <option value="one">Sailor One</option>
           <option value="two">Sailor Two</option>
+          <option value="three">Sailor Three</option>
           <option value="either" data-i18n="bar.either">Either</option>
         </select>
       </div>
@@ -330,7 +331,7 @@
     <div class="lg:col-span-7">
       <p class="label text-mist reveal">Log 01 · <span data-i18n="place.label">The place</span></p>
       <p class="mt-8 font-serif text-[clamp(1.9rem,3.5vw,3.4rem)] leading-[1.12] tracking-[-.01em] reveal" data-d="1" data-i18n="place.statement">Vourvourou is the side of Sithonia people keep quiet about. The pines come all the way down to the water, the sea stays shallow and clear for a long way out, and the islands of Diaporos sit close enough to reach by kayak before breakfast.</p>
-      <p class="mt-8 lede max-w-[52ch] reveal" data-d="2" data-i18n="place.body">Sailor is a small house of just a few apartments. No reception desk, no crowded hotel pool, no rows of sunbeds. Just a balcony, a quiet pool below it, and a host a message away.</p>
+      <p class="mt-8 lede max-w-[52ch] reveal" data-d="2" data-i18n="place.body">Sailor is a small guesthouse of just three suites. No reception desk, no crowded hotel pool, no rows of sunbeds. Just a balcony, a quiet pool below it, and a host a message away.</p>
     </div>
     <figure class="lg:col-span-4 lg:col-start-9 lg:mt-24 unveil">
       <div class="aspect-[4/5] overflow-hidden rounded-[4px]">
@@ -352,7 +353,7 @@
       </div>
       <div class="py-8 sm:pl-8">
         <p class="font-serif text-[clamp(2.6rem,4vw,3.8rem)] leading-none" data-i18n="fact.3a">Small</p>
-        <p class="mt-3 text-mist" data-i18n="fact.3">house, a handful of guests</p>
+        <p class="mt-3 text-mist" data-i18n="fact.3">guesthouse, a handful of guests</p>
       </div>
     </div>
     <div class="rule"></div>
@@ -365,55 +366,70 @@
     <div class="grid lg:grid-cols-12 gap-8 items-end">
       <div class="lg:col-span-7">
         <p class="label text-mist reveal">Log 02 · <span data-i18n="suites.label">The suites</span></p>
-        <h2 class="h2 mt-6 reveal" data-d="1" data-i18n="suites.h">Two suites, <em>one quiet pool.</em></h2>
+        <h2 class="h2 mt-6 reveal" data-d="1" data-i18n="suites.h">Three suites, <em>one quiet pool.</em></h2>
       </div>
-      <p class="lg:col-span-4 lg:col-start-9 lede reveal" data-d="2" data-i18n="suites.intro">Pick the one that fits how you travel. Both share the pool, the view over the olives to the bay, and the quiet.</p>
+      <p class="lg:col-span-4 lg:col-start-9 lede reveal" data-d="2" data-i18n="suites.intro">Pick the one that fits how you travel. All three share the pool, the view over the olives to the bay, and the quiet.</p>
     </div>
 
-    <div class="mt-16 md:mt-20 grid md:grid-cols-2 gap-14 md:gap-8 lg:gap-14">
-      <!-- Three -->
+    <div class="mt-16 md:mt-20 grid md:grid-cols-2 lg:grid-cols-3 gap-14 md:gap-x-8 lg:gap-x-10">
+      <!-- Sailor One -->
       <article class="reveal">
-        <div class="unveil aspect-[4/5] md:aspect-[5/6] overflow-hidden rounded-[4px] relative">
-          <img loading="lazy" class="w-full h-full object-cover" src="images/three/pool.jpg" alt="Sailor Three: the pool under a large umbrella, olive trees around">
-          <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s3.tag">For two</span>
+        <div class="unveil aspect-[4/5] overflow-hidden rounded-[4px] relative">
+          <img loading="lazy" class="w-full h-full object-cover" src="images/one/pool.jpg" alt="Sailor One: the pool below the stone villa, framed by olive branches">
+          <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s1.tag">For up to four</span>
         </div>
-        <div class="mt-8 flex items-end justify-between gap-6">
-          <h3 class="display text-[clamp(3.5rem,7vw,6.5rem)] leading-[.85]">Three</h3>
-          <p class="text-right tnum pb-2"><span class="label text-mist block" data-i18n="from">from</span><span class="font-serif text-[30px] leading-none">€135</span><span class="text-mist text-[14px]" data-i18n="pernight"> / night</span></p>
-        </div>
-        <p class="mt-5 text-[18px] max-w-[42ch]" data-i18n="s3.line">A bright studio for two, with a balcony over the pool and the bay on the horizon.</p>
+        <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap">Sailor One</h3>
+        <p class="mt-3 tnum"><span class="label text-mist" data-i18n="from">from</span> <span class="font-serif text-[28px] leading-none">€190</span><span class="text-mist text-[14px]" data-i18n="pernight"> / night</span></p>
+        <p class="mt-5 text-[17px] max-w-[42ch]" data-i18n="s1.line">Two bedrooms, a living room with a full kitchen, and a sea-view terrace above the pool. Room for the whole family.</p>
         <ul class="mt-6 grid grid-cols-2 border-t hair text-[14px]">
-          <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-mist"></i><span data-i18n="s3.sp1">2 adults</span></li>
-          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="square-dashed" class="w-4 h-4 text-mist"></i><span>25 m²</span></li>
-          <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="bed-double" class="w-4 h-4 text-mist"></i><span data-i18n="s3.sp3">Double bed</span></li>
-          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="waves" class="w-4 h-4 text-mist"></i><span data-i18n="sp.pool">Outdoor pool</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s1.sp1">Up to 4 guests</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="door-open" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s1.sp2">2 bedrooms</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="bed-double" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s1.sp3">2 double beds</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="waves" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="sp.pool">Outdoor pool</span></li>
         </ul>
         <div class="mt-7 flex flex-wrap gap-3">
-          <button type="button" class="btn btn-ink" data-reserve="three"><span data-i18n="cta.reserve">Reserve this suite</span><i data-lucide="arrow-right" class="arrow"></i></button>
-          <button type="button" class="btn btn-line" data-inside="three" data-i18n="cta.inside">Look inside</button>
+          <button type="button" class="btn btn-ink" data-reserve="one"><span data-i18n="cta.reserve">Reserve</span><i data-lucide="arrow-right" class="arrow"></i></button>
+          <button type="button" class="btn btn-line" data-inside="one" data-i18n="cta.inside">Look inside</button>
         </div>
       </article>
-      <!-- Two -->
-      <article class="reveal md:mt-28" data-d="2">
-        <div class="unveil aspect-[4/5] md:aspect-[5/6] overflow-hidden rounded-[4px] relative">
+      <!-- Sailor Two -->
+      <article class="reveal md:mt-24" data-d="2">
+        <div class="unveil aspect-[4/5] overflow-hidden rounded-[4px] relative">
           <img loading="lazy" class="w-full h-full object-cover" src="images/two/balcony-pool.jpg" alt="Sailor Two: balcony table looking down on the pool and the sea">
-          <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s2.tag">For up to three</span>
+          <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s2.tag">For two</span>
         </div>
-        <div class="mt-8 flex items-end justify-between gap-6">
-          <h3 class="display text-[clamp(3.5rem,7vw,6.5rem)] leading-[.85]">Two</h3>
-          <p class="text-right tnum pb-2"><span class="label text-mist block" data-i18n="from">from</span><span class="font-serif text-[30px] leading-none">€160</span><span class="text-mist text-[14px]" data-i18n="pernight"> / night</span></p>
-        </div>
-        <p class="mt-5 text-[18px] max-w-[42ch]" data-i18n="s2.line">A little more room, with a sofa bed for a third guest and the same view over the pool.</p>
-        <!-- [confirm] Sailor Two size & beds -->
+        <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap">Sailor Two</h3>
+        <p class="mt-3 tnum"><span class="label text-mist" data-i18n="from">from</span> <span class="font-serif text-[28px] leading-none">€135</span><span class="text-mist text-[14px]" data-i18n="pernight"> / night</span></p>
+        <p class="mt-5 text-[17px] max-w-[42ch]" data-i18n="s2.line">A bright studio for two, with a balcony over the pool and a strip of sea beyond the olives.</p>
         <ul class="mt-6 grid grid-cols-2 border-t hair text-[14px]">
-          <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-mist"></i><span data-i18n="s2.sp1">Up to 3 guests</span></li>
-          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="square-dashed" class="w-4 h-4 text-mist"></i><span>35 m²</span></li>
-          <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="bed-double" class="w-4 h-4 text-mist"></i><span data-i18n="s2.sp3">Double + sofa bed</span></li>
-          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="waves" class="w-4 h-4 text-mist"></i><span data-i18n="sp.pool">Outdoor pool</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s2.sp1">2 adults</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="square-dashed" class="w-4 h-4 text-mist shrink-0"></i><span>35 m²</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="bed-double" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s2.sp3">Double bed</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="waves" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="sp.pool">Outdoor pool</span></li>
         </ul>
         <div class="mt-7 flex flex-wrap gap-3">
-          <button type="button" class="btn btn-ink" data-reserve="two"><span data-i18n="cta.reserve">Reserve this suite</span><i data-lucide="arrow-right" class="arrow"></i></button>
+          <button type="button" class="btn btn-ink" data-reserve="two"><span data-i18n="cta.reserve">Reserve</span><i data-lucide="arrow-right" class="arrow"></i></button>
           <button type="button" class="btn btn-line" data-inside="two" data-i18n="cta.inside">Look inside</button>
+        </div>
+      </article>
+      <!-- Sailor Three -->
+      <article class="reveal lg:mt-12" data-d="3">
+        <div class="unveil aspect-[4/5] overflow-hidden rounded-[4px] relative">
+          <img loading="lazy" class="w-full h-full object-cover" src="images/three/balcony-view.jpg" alt="Sailor Three: the view from the balcony over the pool and olives to the bay">
+          <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s3.tag">For up to three</span>
+        </div>
+        <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap">Sailor Three</h3>
+        <p class="mt-3 tnum"><span class="label text-mist" data-i18n="from">from</span> <span class="font-serif text-[28px] leading-none">€160</span><span class="text-mist text-[14px]" data-i18n="pernight"> / night</span></p>
+        <p class="mt-5 text-[17px] max-w-[42ch]" data-i18n="s3.line">A little more room, with a sofa bed for a third guest, a balcony over the pool and the bay on the horizon.</p>
+        <ul class="mt-6 grid grid-cols-2 border-t hair text-[14px]">
+          <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s3.sp1">Up to 3 guests</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="square-dashed" class="w-4 h-4 text-mist shrink-0"></i><span>25 m²</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="bed-double" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s3.sp3">Double + sofa bed</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="waves" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="sp.pool">Outdoor pool</span></li>
+        </ul>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <button type="button" class="btn btn-ink" data-reserve="three"><span data-i18n="cta.reserve">Reserve</span><i data-lucide="arrow-right" class="arrow"></i></button>
+          <button type="button" class="btn btn-line" data-inside="three" data-i18n="cta.inside">Look inside</button>
         </div>
       </article>
     </div>
@@ -430,6 +446,7 @@
       </div>
       <div class="flex flex-wrap gap-2 reveal" data-d="2" role="group" aria-label="Filter photos" id="chips">
         <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="gal.all">All</button>
+        <button type="button" class="chip" data-filter="one" aria-pressed="false">Sailor One</button>
         <button type="button" class="chip" data-filter="two" aria-pressed="false">Sailor Two</button>
         <button type="button" class="chip" data-filter="three" aria-pressed="false">Sailor Three</button>
         <button type="button" class="chip" data-filter="shore" aria-pressed="false" data-i18n="gal.shore">The Shore</button>
@@ -468,8 +485,9 @@
         <h2 class="h2 mt-6 max-w-[18ch] reveal" data-d="1" data-i18n="in.h">Small enough to feel <em>private.</em> Fitted for long, slow days.</h2>
       </div>
       <div class="seg reveal" data-d="2" role="group" aria-label="Choose suite" id="inSeg">
+        <button type="button" data-suite="one" aria-pressed="true">Sailor One</button>
         <button type="button" data-suite="two" aria-pressed="false">Sailor Two</button>
-        <button type="button" data-suite="three" aria-pressed="true">Sailor Three</button>
+        <button type="button" data-suite="three" aria-pressed="false">Sailor Three</button>
       </div>
     </div>
 
@@ -477,7 +495,7 @@
       <div class="flex gap-6 md:gap-12 overflow-x-auto" role="tablist" aria-label="Suite details" id="tabs" style="scrollbar-width:none">
         <button class="tab whitespace-nowrap" role="tab" data-tab="pool" aria-selected="true" data-i18n="tab.pool">Pool &amp; Balcony</button>
         <button class="tab whitespace-nowrap" role="tab" data-tab="bed" aria-selected="false" data-i18n="tab.bed">Bed</button>
-        <button class="tab whitespace-nowrap" role="tab" data-tab="kitchen" aria-selected="false" data-i18n="tab.kitchen">Kitchenette</button>
+        <button class="tab whitespace-nowrap" role="tab" data-tab="kitchen" aria-selected="false" data-i18n="tab.kitchen">Kitchen</button>
         <button class="tab whitespace-nowrap" role="tab" data-tab="details" aria-selected="false" data-i18n="tab.details">Details</button>
       </div>
       <span id="tabInk" style="left:0"></span>
@@ -506,7 +524,7 @@
       </figure>
     </div>
     <div class="lg:col-span-6 lg:col-start-7 reveal" data-d="2">
-      <p class="label text-brass" data-i18n="dir.th">7 nights · Sailor Three · August</p>
+      <p class="label text-brass" data-i18n="dir.th">7 nights · Sailor Two · August</p>
       <div class="mt-6 text-[15px]">
         <div class="grid grid-cols-[1.1fr_1fr_1fr] gap-4 pb-4 border-b border-linen/20 label text-linen/60">
           <span></span><span data-i18n="dir.col1">Platforms</span><span class="text-linen" data-i18n="dir.col2">Direct</span>
@@ -558,8 +576,9 @@
       <div class="lg:col-span-7 reveal" id="calWrap">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div class="seg" role="group" aria-label="Choose suite" id="staySeg">
-            <button type="button" data-suite="two" aria-pressed="false">Sailor Two</button>
-            <button type="button" data-suite="three" aria-pressed="true">Sailor Three</button>
+            <button type="button" data-suite="one" aria-pressed="false">Sailor One</button>
+            <button type="button" data-suite="two" aria-pressed="true">Sailor Two</button>
+            <button type="button" data-suite="three" aria-pressed="false">Sailor Three</button>
           </div>
           <div class="flex items-center gap-1 border hair rounded-full p-1">
             <button type="button" id="gMinus" class="w-10 h-10 rounded-full grid place-items-center hover:bg-sand transition" aria-label="Fewer guests"><i data-lucide="minus" class="w-4 h-4"></i></button>
@@ -592,7 +611,7 @@
         <div class="bg-white/55 border hair rounded-[6px] p-6 md:p-9">
           <div class="flex items-baseline justify-between gap-4">
             <h3 class="h3" data-i18n="sum.title">Your stay</h3>
-            <span class="label text-mist" id="sumSuite">Sailor Three</span>
+            <span class="label text-mist" id="sumSuite">Sailor Two</span>
           </div>
           <div class="rule is-in mt-6"></div>
           <div id="sumBody" class="mt-6"></div>
@@ -726,7 +745,7 @@
       <p class="label text-mist reveal">Log 09 · <span data-i18n="host.label">Notes</span></p>
       <h2 class="h2 mt-6 reveal" data-d="1" data-i18n="host.h">A note from <em>your host.</em></h2>
       <blockquote class="mt-10 font-serif text-[clamp(1.45rem,2.2vw,2.05rem)] leading-[1.3] reveal" data-d="2">
-        <span class="text-brass text-[1.6em] leading-none align-[-.35em] mr-1">“</span><span data-i18n="host.body">We built Sailor for the kind of holiday we like ourselves: few people, good water, nobody rushing you. It’s a small house, so we know every guest by name. Message us before you arrive and we’ll have the boat booked, the fridge stocked, and the best table at the taverna held.</span>
+        <span class="text-brass text-[1.6em] leading-none align-[-.35em] mr-1">“</span><span data-i18n="host.body">We built Sailor for the kind of holiday we like ourselves: few people, good water, nobody rushing you. It’s a small guesthouse, so we know every guest by name. Message us before you arrive and we’ll have the boat booked, the fridge stocked, and the best table at the taverna held.</span>
       </blockquote>
       <!-- [confirm] host name -->
       <p class="mt-8 flex items-center gap-4 reveal" data-d="3"><span class="w-10 h-px bg-ink/40"></span><span class="label" data-i18n="host.sig">Your hosts · Vourvourou</span></p>
@@ -752,7 +771,7 @@
   <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-ink/10"></div>
   <div class="relative wrap pb-20 md:pb-28 pt-40">
     <p class="label text-linen/70 reveal">Log 11 · <span data-i18n="cl.label">Departure</span></p>
-    <h2 class="display text-[clamp(3rem,8vw,8.5rem)] mt-6 max-w-[14ch] reveal" data-d="1" data-i18n="cl.h">Two suites. Nine islands. <em>Your dates?</em></h2>
+    <h2 class="display text-[clamp(3rem,8vw,8.5rem)] mt-6 max-w-[14ch] reveal" data-d="1" data-i18n="cl.h">Three suites. Nine islands. <em>Your dates?</em></h2>
     <p class="mt-8 text-[18px] text-linen/80 max-w-[44ch] reveal" data-d="2" data-i18n="cl.sub">Summer weeks go first. Send a request now. Nothing is charged until we confirm.</p>
     <div class="mt-10 flex flex-wrap gap-3 reveal" data-d="3">
       <a href="#stay" class="btn btn-teal"><span data-i18n="nav.cta">Check dates</span><i data-lucide="arrow-right" class="arrow"></i></a>
@@ -769,12 +788,13 @@
     <div class="grid md:grid-cols-12 gap-12">
       <div class="md:col-span-5">
         <p class="font-serif text-[64px] md:text-[88px] leading-none">Sailor</p>
-        <p class="mt-5 text-linen/70 max-w-[32ch]" data-i18n="ft.tag">Two suites by the pool, above the Vourvourou shore.</p>
+        <p class="mt-5 text-linen/70 max-w-[32ch]" data-i18n="ft.tag">Three suites by the pool, above the Vourvourou shore.</p>
       </div>
       <div class="md:col-span-3 text-[15px]">
         <p class="label text-linen/50" data-i18n="ft.contact">Talk to us</p>
         <ul class="mt-5 space-y-3">
-          <li><a href="#" data-wa-direct class="link"><i data-lucide="message-circle" class="w-4 h-4"></i><span id="ftWa">WhatsApp</span></a></li>
+          <li id="ftPhones" class="flex flex-col items-start gap-3"></li>
+          <li><a href="#" data-wa-direct class="link"><i data-lucide="message-circle" class="w-4 h-4"></i><span>WhatsApp</span></a></li>
           <li><a href="#" id="ftMail" class="link"><i data-lucide="mail" class="w-4 h-4"></i><span id="ftMailTxt"></span></a></li>
           <li class="text-linen/70 flex gap-2"><i data-lucide="map-pin" class="w-4 h-4 mt-1 shrink-0"></i><span data-i18n="ft.addr">Vourvourou, 630 78, Sithonia, Halkidiki, Greece</span></li>
         </ul>
@@ -784,7 +804,7 @@
         <ul class="mt-5 space-y-3 text-linen/70">
           <li data-i18n="ft.hours">Check-in 15:00–18:00 · Check-out by 11:00</li>
           <li data-i18n="ft.season">Open May to October</li>
-          <li class="label !tracking-[.12em] leading-6">Sailor Three · <span data-i18n="ft.lic">MHTE</span> 00003950439<br>Sailor Two · <span data-i18n="ft.lic">MHTE</span> <span id="lic2">—</span></li>
+          <li class="label !tracking-[.12em] leading-6">Sailor One · <span data-i18n="ft.lic">MHTE</span> 00003950384<br>Sailor Two · <span data-i18n="ft.lic">MHTE</span> <span id="lic2">—</span><br>Sailor Three · <span data-i18n="ft.lic">MHTE</span> 00003950439</li>
         </ul>
       </div>
     </div>
@@ -800,7 +820,7 @@
 <div id="mbar" class="fixed inset-x-0 bottom-0 z-40 md:hidden px-3 pb-[max(12px,env(safe-area-inset-bottom))]">
   <div class="bg-ink text-linen rounded-[14px] pl-5 pr-2 py-2 flex items-center justify-between gap-3 shadow-[0_12px_40px_rgba(24,34,29,.35)]">
     <div class="min-w-0">
-      <p class="text-[14px] font-medium truncate" id="mbTop">Sailor Three</p>
+      <p class="text-[14px] font-medium truncate" id="mbTop">Sailor Two</p>
       <p class="text-[13px] text-linen/65 tnum truncate" id="mbSub">from €135 / night</p>
     </div>
     <button type="button" id="mbBtn" class="btn btn-teal !min-h-[48px] !px-5 shrink-0" data-i18n="mb.cta">Check dates</button>
@@ -842,17 +862,19 @@
    CONFIG — confirm these with the client before launch
    ════════════════════════════════════════════════════════════ */
 const CONFIG = {
-  whatsapp: '306900000000',               // [confirm] international format, digits only
+  whatsapp: '306945188048',               // WhatsApp requests go to the first number
+  phones: ['306945188048', '306946456745'],
   email: 'stay@sailor-vourvourou.gr',      // [confirm]
   licenseTwo: '—',                         // [confirm] Sailor Two MHTE number
   deposit: 0.30,
   platformFactor: 1 / 0.9,                 // direct is 10% below platforms
   // Booked ranges per suite: ['YYYY-MM-DD' arrival, 'YYYY-MM-DD' departure). Wire to iCal/PMS later.
-  booked: { three: [], two: [] }
+  booked: { one: [], two: [], three: [] }
 };
 const SUITES = {
-  three: { name: 'Sailor Three', max: 2, rates: { shoulder: 135, mid: 185, high: 235, peak: 275 } },
-  two:   { name: 'Sailor Two',   max: 3, rates: { shoulder: 160, mid: 215, high: 270, peak: 315 } }   // [confirm]
+  one:   { name: 'Sailor One',   max: 4, rates: { shoulder: 190, mid: 250, high: 320, peak: 370 } },   // [confirm]
+  two:   { name: 'Sailor Two',   max: 2, rates: { shoulder: 135, mid: 185, high: 235, peak: 275 } },
+  three: { name: 'Sailor Three', max: 3, rates: { shoulder: 160, mid: 215, high: 270, peak: 315 } }    // [confirm]
 };
 const EXTRAS = [
   { id: 'boat',  price: 90,  per: 'once', img: '1563441770406-7ed86e021641' },
@@ -866,29 +888,30 @@ const IMG = (id, w = 1400) => id.includes('/') ? id : `https://images.unsplash.c
 
 /* ════════════════ i18n ════════════════ */
 const EL = {
-  'nav.sub':'Βουρβουρού · Σιθωνία','nav.suites':'Σουίτες','nav.gallery':'Φωτογραφίες','nav.shore':'Η ακτή','nav.stay':'Διαμονή','nav.faq':'Ερωτήσεις','nav.cta':'Δείτε ημερομηνίες','nav.mfoot':'Δύο σουίτες · Βουρβουρού, Χαλκιδική',
-  'hero.arrival':'Άφιξη','hero.eyebrow':'Δύο σουίτες δίπλα στην πισίνα · Βουρβουρού, Σιθωνία',
+  'nav.sub':'Βουρβουρού · Σιθωνία','nav.suites':'Σουίτες','nav.gallery':'Φωτογραφίες','nav.shore':'Η ακτή','nav.stay':'Διαμονή','nav.faq':'Ερωτήσεις','nav.cta':'Δείτε ημερομηνίες','nav.mfoot':'Τρεις σουίτες · Βουρβουρού, Χαλκιδική',
+  'hero.arrival':'Άφιξη','hero.eyebrow':'Μικρός ξενώνας δίπλα στην πισίνα · Βουρβουρού, Σιθωνία',
   'hero.h1':'Σκιά από πεύκα, αλμύρα, και <em>εννέα μικρά νησιά</em> για πρωινή θέα.',
-  'hero.sub':'Δύο φωτεινές σουίτες με μπαλκόνι πάνω από μια ήσυχη πισίνα, λίγα λεπτά με τα πόδια πάνω από τον πιο ήρεμο κόλπο της Χαλκιδικής.',
+  'hero.sub':'Τρεις φωτεινές σουίτες με μπαλκόνι πάνω από μια ήσυχη πισίνα, λίγα λεπτά με τα πόδια πάνω από τον πιο ήρεμο κόλπο της Χαλκιδικής.',
   'hero.value':'<span><i data-lucide="shield-check" class="inline w-4 h-4 -mt-0.5 mr-1 text-brass"></i>Απευθείας κράτηση: <strong class="font-semibold text-linen">10% χαμηλότερα από τις πλατφόρμες</strong></span><span class="opacity-40">·</span><span>Καλάθι καλωσορίσματος</span><span class="opacity-40">·</span><span>Δωρεάν ακύρωση έως 21 ημέρες πριν</span>',
   'hero.scroll':'Κύλιση',
   'bar.suite':'Σουίτα','bar.either':'Όποια είναι διαθέσιμη','bar.in':'Άφιξη','bar.out':'Αναχώρηση','bar.guests':'Επισκέπτες','bar.cta':'Δείτε την τιμή σας',
   'place.label':'Το μέρος',
   'place.statement':'Η Βουρβουρού είναι η πλευρά της Σιθωνίας που όσοι την ξέρουν δεν τη διαφημίζουν. Τα πεύκα φτάνουν ως το νερό, η θάλασσα μένει ρηχή και διάφανη για πολλά μέτρα, και τα νησιά του Διάπορου είναι τόσο κοντά που φτάνεις με καγιάκ πριν το πρωινό.',
-  'place.body':'Το Sailor είναι ένα μικρό σπίτι με λίγα μόνο διαμερίσματα. Χωρίς ρεσεψιόν, χωρίς γεμάτη πισίνα ξενοδοχείου, χωρίς σειρές από ξαπλώστρες. Μόνο ένα μπαλκόνι, μια ήσυχη πισίνα από κάτω, και ένας οικοδεσπότης ένα μήνυμα μακριά.',
+  'place.body':'Το Sailor είναι ένας μικρός ξενώνας με τρεις μόνο σουίτες. Χωρίς ρεσεψιόν, χωρίς γεμάτη πισίνα ξενοδοχείου, χωρίς σειρές από ξαπλώστρες. Μόνο ένα μπαλκόνι, μια ήσυχη πισίνα από κάτω, και ένας οικοδεσπότης ένα μήνυμα μακριά.',
   'place.fig':'Πεύκα ως την ακτή',
-  'fact.1':'από τη θάλασσα','fact.2a':'Πισίνα','fact.2':'ακριβώς κάτω από το μπαλκόνι','fact.3a':'Μικρό','fact.3':'σπίτι, λίγοι επισκέπτες',
-  'suites.label':'Οι σουίτες','suites.h':'Δύο σουίτες, <em>μία ήσυχη πισίνα.</em>','suites.intro':'Διαλέξτε αυτή που ταιριάζει στο ταξίδι σας. Και οι δύο μοιράζονται την πισίνα, τη θέα πάνω από τις ελιές προς τον κόλπο, και την ησυχία.',
-  's3.tag':'Για δύο','s2.tag':'Έως τρία άτομα','from':'από','pernight':' / βράδυ',
-  's3.line':'Φωτεινό στούντιο για δύο, με μπαλκόνι πάνω από την πισίνα και τον κόλπο στον ορίζοντα.',
-  's2.line':'Λίγο περισσότερος χώρος, με καναπέ-κρεβάτι για τρίτο άτομο και την ίδια θέα στην πισίνα.',
-  's3.sp1':'2 ενήλικες','s3.sp3':'Διπλό κρεβάτι','s2.sp1':'Έως 3 άτομα','s2.sp3':'Διπλό + καναπές-κρεβάτι','sp.pool':'Εξωτερική πισίνα',
+  'fact.1':'από τη θάλασσα','fact.2a':'Πισίνα','fact.2':'ακριβώς κάτω από το μπαλκόνι','fact.3a':'Μικρός','fact.3':'ξενώνας, λίγοι επισκέπτες',
+  'suites.label':'Οι σουίτες','suites.h':'Τρεις σουίτες, <em>μία ήσυχη πισίνα.</em>','suites.intro':'Διαλέξτε αυτή που ταιριάζει στο ταξίδι σας. Και οι τρεις μοιράζονται την πισίνα, τη θέα πάνω από τις ελιές προς τον κόλπο, και την ησυχία.',
+  's1.tag':'Έως τέσσερα άτομα','s2.tag':'Για δύο','s3.tag':'Έως τρία άτομα','from':'από','pernight':' / βράδυ',
+  's1.line':'Δύο υπνοδωμάτια, σαλόνι με πλήρη κουζίνα, και βεράντα με θέα θάλασσα πάνω από την πισίνα. Χώρος για όλη την οικογένεια.',
+  's2.line':'Φωτεινό στούντιο για δύο, με μπαλκόνι πάνω από την πισίνα και μια λωρίδα θάλασσα πέρα από τις ελιές.',
+  's3.line':'Λίγο περισσότερος χώρος, με καναπέ-κρεβάτι για τρίτο άτομο, μπαλκόνι πάνω από την πισίνα και τον κόλπο στον ορίζοντα.',
+  's1.sp1':'Έως 4 άτομα','s1.sp2':'2 υπνοδωμάτια','s1.sp3':'2 διπλά κρεβάτια','s2.sp1':'2 ενήλικες','s2.sp3':'Διπλό κρεβάτι','s3.sp1':'Έως 3 άτομα','s3.sp3':'Διπλό + καναπές-κρεβάτι','sp.pool':'Εξωτερική πισίνα',
   'cta.reserve':'Κράτηση','cta.inside':'Δείτε το εσωτερικό',
   'gal.label':'Το φως','gal.h':'Τα πρωινά εδώ είναι <em>μπλε και πράσινα</em> μέχρι τις δέκα.','gal.all':'Όλες','gal.shore':'Η ακτή',
   'in.label':'Μέσα','in.h':'Αρκετά μικρό για να νιώθεις <em>μόνος.</em> Φτιαγμένο για αργές, μεγάλες μέρες.',
-  'tab.pool':'Πισίνα &amp; Μπαλκόνι','tab.bed':'Κρεβάτι','tab.kitchen':'Κουζινούλα','tab.details':'Λεπτομέρειες',
+  'tab.pool':'Πισίνα &amp; Μπαλκόνι','tab.bed':'Κρεβάτι','tab.kitchen':'Κουζίνα','tab.details':'Λεπτομέρειες',
   'dir.label':'Απευθείας','dir.h':'Ίδια σουίτα. <em>Καλύτεροι όροι.</em>','dir.intro':'Οι πλατφόρμες κρατούν ποσοστό από κάθε βράδυ. Όταν κλείνετε σε εμάς, αυτό το ποσό μένει σε εσάς.',
-  'dir.th':'7 βράδια · Sailor Three · Αύγουστος','dir.col1':'Πλατφόρμες','dir.col2':'Απευθείας','dir.r1':'Τιμή','dir.r1a':'περίπου €2.150','dir.r2':'Ακύρωση','dir.r2a':'Συχνά χωρίς επιστροφή στη χαμηλότερη τιμή','dir.r2b':'Δωρεάν έως 21 ημέρες','dir.r3':'Καλάθι καλωσορίσματος','dir.r3b':'Περιλαμβάνεται','dir.r4':'Ώρα check-in','dir.r4a':'Σταθερό ωράριο','dir.r4b':'Ευέλικτο κατόπιν αιτήματος','dir.r5':'Με ποιον μιλάτε','dir.r5a':'Τηλεφωνικό κέντρο','dir.r5b':'Ο οικοδεσπότης, στο WhatsApp',
+  'dir.th':'7 βράδια · Sailor Two · Αύγουστος','dir.col1':'Πλατφόρμες','dir.col2':'Απευθείας','dir.r1':'Τιμή','dir.r1a':'περίπου €2.150','dir.r2':'Ακύρωση','dir.r2a':'Συχνά χωρίς επιστροφή στη χαμηλότερη τιμή','dir.r2b':'Δωρεάν έως 21 ημέρες','dir.r3':'Καλάθι καλωσορίσματος','dir.r3b':'Περιλαμβάνεται','dir.r4':'Ώρα check-in','dir.r4a':'Σταθερό ωράριο','dir.r4b':'Ευέλικτο κατόπιν αιτήματος','dir.r5':'Με ποιον μιλάτε','dir.r5a':'Τηλεφωνικό κέντρο','dir.r5b':'Ο οικοδεσπότης, στο WhatsApp',
   'dir.foot':'Η τιμή πλατφόρμας βασίζεται σε δημοσιευμένες τιμές Αυγούστου 2027. Η απευθείας τιμή κλειδώνει με την επιβεβαίωση.',
   'stay.label':'Σχεδιάστε τη διαμονή','stay.h':'Διαλέξτε ημερομηνίες. <em>Δείτε όλη την τιμή</em> πριν ρωτήσετε.',
   'cal.hint':'Πατήστε την άφιξη και μετά την αναχώρηση.','cal.avail':'Διαθέσιμο','cal.booked':'Κλεισμένο','cal.high':'Υψηλή περίοδος','cal.min':'Ελάχιστο 3 βράδια · 5 βράδια Ιούλιο &amp; Αύγουστο','cal.clear':'Καθαρισμός',
@@ -900,11 +923,11 @@ const EL = {
   'tip3.t':'Φάτε εκεί που δένουν οι ψαρόβαρκες','tip3.b':'Οι ταβέρνες δίπλα στο νερό σερβίρουν ό,τι ψάρεψαν το πρωί. Ψάρι ημέρας στα κάρβουνα, μια χωριάτικη, και ένα κανάτι τοπικό λευκό. Ρωτήστε μας ποια προτιμάμε αυτή την εβδομάδα.',
   'ex.label':'Επιπλέον','ex.h':'Προσθέστε κάτι <em>ακόμα</em> στην εβδομάδα.','ex.intro':'Προσθέστε ό,τι θέλετε στο αίτημα. Τα οργανώνουμε όλα πριν φτάσετε. Οι τιμές είναι ενδεικτικές και επιβεβαιώνονται με την κράτηση.',
   'host.label':'Σημειώσεις','host.h':'Ένα σημείωμα από <em>τον οικοδεσπότη σας.</em>',
-  'host.body':'Φτιάξαμε το Sailor για τις διακοπές που αγαπάμε κι εμείς: λίγος κόσμος, καθαρή θάλασσα, κανείς να μη σας βιάζει. Είναι ένα μικρό σπίτι, οπότε ξέρουμε κάθε επισκέπτη με το όνομά του. Στείλτε μας πριν έρθετε και θα έχουμε κλείσει τη βάρκα, γεμίσει το ψυγείο και κρατήσει το καλύτερο τραπέζι στην ταβέρνα.',
+  'host.body':'Φτιάξαμε το Sailor για τις διακοπές που αγαπάμε κι εμείς: λίγος κόσμος, καθαρή θάλασσα, κανείς να μη σας βιάζει. Είναι ένας μικρός ξενώνας, οπότε ξέρουμε κάθε επισκέπτη με το όνομά του. Στείλτε μας πριν έρθετε και θα έχουμε κλείσει τη βάρκα, γεμίσει το ψυγείο και κρατήσει το καλύτερο τραπέζι στην ταβέρνα.',
   'host.sig':'Οι οικοδεσπότες σας · Βουρβουρού',
   'faq.label':'Πριν έρθετε','faq.h':'Καλό να <em>ξέρετε.</em>','faq.more':'Κάτι άλλο;','faq.ask':'Ρωτήστε μας στο WhatsApp',
-  'cl.label':'Αναχώρηση','cl.h':'Δύο σουίτες. Εννέα νησιά. <em>Οι δικές σας ημερομηνίες;</em>','cl.sub':'Οι καλοκαιρινές εβδομάδες κλείνουν πρώτες. Στείλτε αίτημα τώρα. Δεν χρεώνεστε πριν επιβεβαιώσουμε.','cl.wa':'Μήνυμα στο WhatsApp',
-  'ft.tag':'Δύο σουίτες δίπλα στην πισίνα, πάνω από την ακτή της Βουρβουρού.','ft.contact':'Επικοινωνία','ft.addr':'Βουρβουρού, 630 78, Σιθωνία, Χαλκιδική','ft.stay':'Η διαμονή','ft.hours':'Check-in 15:00–18:00 · Check-out έως 11:00','ft.season':'Ανοιχτά Μάιο–Οκτώβριο','ft.lic':'ΜΗΤΕ','ft.copy':'© 2027 Sailor Βουρβουρού',
+  'cl.label':'Αναχώρηση','cl.h':'Τρεις σουίτες. Εννέα νησιά. <em>Οι δικές σας ημερομηνίες;</em>','cl.sub':'Οι καλοκαιρινές εβδομάδες κλείνουν πρώτες. Στείλτε αίτημα τώρα. Δεν χρεώνεστε πριν επιβεβαιώσουμε.','cl.wa':'Μήνυμα στο WhatsApp',
+  'ft.tag':'Τρεις σουίτες δίπλα στην πισίνα, πάνω από την ακτή της Βουρβουρού.','ft.contact':'Επικοινωνία','ft.addr':'Βουρβουρού, 630 78, Σιθωνία, Χαλκιδική','ft.stay':'Η διαμονή','ft.hours':'Check-in 15:00–18:00 · Check-out έως 11:00','ft.season':'Ανοιχτά Μάιο–Οκτώβριο','ft.lic':'ΜΗΤΕ','ft.copy':'© 2027 Sailor Βουρβουρού',
   'mb.cta':'Ημερομηνίες',
   'dr.title':'Σχεδόν έτοιμο','dr.intro':'Δεν χρεώνεστε τίποτα τώρα. Επιβεβαιώνουμε διαθεσιμότητα και σας στέλνουμε σύνδεσμο για την προκαταβολή 30%.','dr.name':'Ονοματεπώνυμο','dr.email':'Email','dr.phone':'Τηλέφωνο (με κωδικό χώρας)','dr.time':'Ώρα άφιξης','dr.note':'Κάτι που πρέπει να γνωρίζουμε;','dr.ph':'Επέτειος, αργή άφιξη, μια μέρα με βάρκα…','dr.err':'Συμπληρώστε όνομα και ένα στοιχείο επικοινωνίας.','dr.wa':'Αποστολή στο WhatsApp','dr.mail':'Αποστολή με email'
 };
@@ -935,46 +958,54 @@ const S = {
 
 const GALLERY = [
   // Order matters: the bento layout works in blocks of four, and each filter keeps this relative order.
-  { id: 'images/three/pool.jpg', cat: 'three', en: 'The pool under the umbrella, olive trees all around.', el: 'Η πισίνα κάτω από την ομπρέλα, με ελιές τριγύρω.' },
+  { id: 'images/one/pool.jpg', cat: 'one', en: 'The pool below Sailor One, framed by olive branches.', el: 'Η πισίνα κάτω από το Sailor One, πίσω από κλαδιά ελιάς.' },
   { id: 'images/three/balcony-view.jpg', cat: 'three', en: 'From Sailor Three’s balcony: the pool below, olives, and the bay beyond.', el: 'Από το μπαλκόνι του Sailor Three: η πισίνα από κάτω, ελιές, και ο κόλπος πιο πέρα.' },
-  { id: 'images/three/bed.jpg', cat: 'three', en: 'Fresh linen and towels, morning light through the balcony doors.', el: 'Φρέσκα σεντόνια και πετσέτες, πρωινό φως από την μπαλκονόπορτα.' },
-  { id: 'images/three/bathroom.jpg', cat: 'three', en: 'Stone-grey bathroom with a backlit mirror.', el: 'Μπάνιο σε γκρι της πέτρας με φωτιζόμενο καθρέφτη.' },
-  { id: '1680337017099-0dcdcc838b5f', cat: 'shore', en: 'Shallow water off Vourvourou beach, 900 m down the road.', el: 'Ρηχά νερά στην παραλία της Βουρβουρού, 900 μ. πιο κάτω.' },
-  { id: 'images/two/balcony-pool.jpg', cat: 'two', en: 'From Sailor Two’s balcony: the pool below and a strip of sea.', el: 'Από το μπαλκόνι του Sailor Two: η πισίνα από κάτω και μια λωρίδα θάλασσα.' },
+  { id: 'images/one/bedroom-one.jpg', cat: 'one', en: 'Sailor One, bedroom one: a double bed and a window onto the olives.', el: 'Sailor One, πρώτο υπνοδωμάτιο: διπλό κρεβάτι και παράθυρο στις ελιές.' },
   { id: 'images/two/bed.jpg', cat: 'two', en: 'Sailor Two: double bed, crisp white linen.', el: 'Sailor Two: διπλό κρεβάτι, λευκά σεντόνια.' },
+  { id: '1680337017099-0dcdcc838b5f', cat: 'shore', en: 'Shallow water off Vourvourou beach, 900 m down the road.', el: 'Ρηχά νερά στην παραλία της Βουρβουρού, 900 μ. πιο κάτω.' },
+  { id: 'images/one/terrace.jpg', cat: 'one', en: 'Sailor One’s terrace, set for a long lunch above the bay.', el: 'Η βεράντα του Sailor One, στρωμένη για μεγάλο μεσημεριανό πάνω από τον κόλπο.' },
+  { id: 'images/three/bed.jpg', cat: 'three', en: 'Fresh linen and towels, morning light through the balcony doors.', el: 'Φρέσκα σεντόνια και πετσέτες, πρωινό φως από την μπαλκονόπορτα.' },
   { id: 'images/two/sailor-sign.jpg', cat: 'two', pos: 'center 62%', en: 'Sailor Two’s hand-painted sign.', el: 'Η ζωγραφιστή πινακίδα του Sailor Two.' },
-  { id: 'images/two/sofa-bed.jpg', cat: 'two', en: 'The sofa bed for a third guest, balcony doors open.', el: 'Ο καναπές-κρεβάτι για τον τρίτο επισκέπτη, με την μπαλκονόπορτα ανοιχτή.' },
-  { id: '1728217499182-3a2a5f76557e', cat: 'shore', en: 'Karydi, six minutes away: smooth white rock and pale sand.', el: 'Το Καρύδι, έξι λεπτά μακριά: λευκοί βράχοι και ανοιχτόχρωμη άμμος.' },
-  { id: 'images/three/kitchenette.jpg', cat: 'three', en: 'Sailor Three’s kitchenette: coffee machine, kettle, fridge.', el: 'Η κουζινούλα του Sailor Three: καφετιέρα, βραστήρας, ψυγείο.' },
+  { id: 'images/three/pool.jpg', cat: 'three', en: 'The pool under the umbrella, olive trees all around.', el: 'Η πισίνα κάτω από την ομπρέλα, με ελιές τριγύρω.' },
+  { id: 'images/one/living.jpg', cat: 'one', en: 'Sailor One’s living room opens onto the terrace and the sea.', el: 'Το σαλόνι του Sailor One ανοίγει στη βεράντα και τη θάλασσα.' },
+  { id: 'images/two/balcony-pool.jpg', cat: 'two', en: 'From Sailor Two’s balcony: the pool below and a strip of sea.', el: 'Από το μπαλκόνι του Sailor Two: η πισίνα από κάτω και μια λωρίδα θάλασσα.' },
   { id: 'images/three/sailor-sign.jpg', cat: 'three', pos: 'center 62%', en: 'Sailor Three’s hand-painted sign.', el: 'Η ζωγραφιστή πινακίδα του Sailor Three.' },
+  { id: 'images/two/sofa-bed.jpg', cat: 'two', en: 'A corner sofa by the balcony doors.', el: 'Γωνιακός καναπές δίπλα στην μπαλκονόπορτα.' },
+  { id: '1728217499182-3a2a5f76557e', cat: 'shore', en: 'Karydi, six minutes away: smooth white rock and pale sand.', el: 'Το Καρύδι, έξι λεπτά μακριά: λευκοί βράχοι και ανοιχτόχρωμη άμμος.' },
+  { id: 'images/one/kitchen.jpg', cat: 'one', en: 'A full kitchen in Sailor One: oven, fridge-freezer, microwave, coffee.', el: 'Πλήρης κουζίνα στο Sailor One: φούρνος, ψυγειοκαταψύκτης, μικροκύματα, καφές.' },
+  { id: 'images/three/kitchenette.jpg', cat: 'three', en: 'Sailor Three’s kitchenette: coffee machine, kettle, fridge.', el: 'Η κουζινούλα του Sailor Three: καφετιέρα, βραστήρας, ψυγείο.' },
+  { id: 'images/one/entrance.jpg', cat: 'one', en: 'The stone villa behind the olive-tree gate.', el: 'Η πέτρινη βίλα πίσω από την αυλόπορτα με το δέντρο.' },
   { id: 'images/three/balcony.jpg', cat: 'three', en: 'Two chairs, one table, and the sea on the horizon.', el: 'Δύο καρέκλες, ένα τραπέζι, και η θάλασσα στον ορίζοντα.' },
   { id: '1562826772-f2ec827c17e3', cat: 'shore', en: 'Boats moored under the pines. No license needed for the smaller ones.', el: 'Βάρκες δεμένες κάτω από τα πεύκα. Για τα μικρά δεν χρειάζεται δίπλωμα.' },
   { id: 'images/two/kitchenette.jpg', cat: 'two', en: 'Sailor Two’s kitchenette: two hobs, kettle and coffee.', el: 'Η κουζινούλα του Sailor Two: δύο εστίες, βραστήρας και καφές.' },
+  { id: 'images/one/bedroom-two.jpg', cat: 'one', en: 'Sailor One, bedroom two: fresh linen and towels laid out.', el: 'Sailor One, δεύτερο υπνοδωμάτιο: φρέσκα σεντόνια και πετσέτες.' },
   { id: 'images/three/bed-balcony.jpg', cat: 'three', en: 'The bed faces the balcony doors.', el: 'Το κρεβάτι βλέπει προς την μπαλκονόπορτα.' },
   { id: 'images/two/living.jpg', cat: 'two', en: 'One open room: sofa, kitchen, bed, and light from the balcony.', el: 'Ένας ενιαίος χώρος: καναπές, κουζίνα, κρεβάτι, και φως από το μπαλκόνι.' },
+  { id: 'images/one/bathroom.jpg', cat: 'one', en: 'Marble bathroom with a walk-in shower.', el: 'Μαρμάρινο μπάνιο με ντουζιέρα χωρίς σκαλοπάτι.' },
   { id: '1526420420164-b4ae06c5f886', cat: 'shore', en: 'The bay after sunset.', el: 'Ο κόλπος μετά τη δύση.' },
+  { id: 'images/three/bathroom.jpg', cat: 'three', en: 'Stone-grey bathroom with a backlit mirror.', el: 'Μπάνιο σε γκρι της πέτρας με φωτιζόμενο καθρέφτη.' },
   { id: 'images/two/bathroom.jpg', cat: 'two', en: 'Walk-in shower in grey stone.', el: 'Ντουζιέρα σε γκρι πέτρα, χωρίς σκαλοπάτι.' },
   { id: 'images/two/balcony.jpg', cat: 'two', en: 'Breakfast table above the pool.', el: 'Τραπέζι για πρωινό πάνω από την πισίνα.' }
 ];
 
 const TABS = {
   pool: {
-    img: { three: 'images/three/pool.jpg', two: 'images/two/balcony-pool.jpg' },
+    img: { one: 'images/one/terrace-pool.jpg', two: 'images/two/balcony-pool.jpg', three: 'images/three/pool.jpg' },
     en: { t: 'Pool & Balcony', b: 'The pool sits right below the balconies, ringed by olive trees: cool in the morning, warm by late afternoon, and shared with only a handful of guests. Your balcony has a table and chairs for long breakfasts and a view over the olives to the bay.', s: ['Outdoor pool, shared with a few guests (May–October)', 'Sea & garden view', 'Pool chairs & umbrella', 'Balcony table & chairs'] },
     el: { t: 'Πισίνα & Μπαλκόνι', b: 'Η πισίνα βρίσκεται ακριβώς κάτω από τα μπαλκόνια, ανάμεσα σε ελιές: δροσερή το πρωί, ζεστή αργά το απόγευμα, και τη μοιράζεστε με λίγους μόνο επισκέπτες. Το μπαλκόνι σας έχει τραπέζι και καρέκλες για μεγάλα πρωινά και θέα πάνω από τις ελιές προς τον κόλπο.', s: ['Εξωτερική πισίνα, κοινή με λίγους επισκέπτες (Μάιος–Οκτώβριος)', 'Θέα θάλασσα & κήπο', 'Καθίσματα & ομπρέλα στην πισίνα', 'Τραπέζι & καρέκλες στο μπαλκόνι'] }
   },
   bed: {
-    img: { three: 'images/three/bed.jpg', two: 'images/two/bed.jpg' },
-    en: { t: 'Bed', b: 'Crisp cotton, blackout shutters for afternoon sleeps, and soundproofed walls so the only thing you hear is cicadas.', s: { three: ['Double bed', 'Linen & towels included', 'Air-conditioning', 'Soundproofed'], two: ['Double bed + sofa bed', 'Linen & towels included', 'Air-conditioning', 'Soundproofed'] } },
-    el: { t: 'Κρεβάτι', b: 'Βαμβακερά σεντόνια, σκουρόχρωμα παντζούρια για τον μεσημεριανό ύπνο, και ηχομόνωση ώστε να ακούτε μόνο τα τζιτζίκια.', s: { three: ['Διπλό κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός', 'Ηχομόνωση'], two: ['Διπλό κρεβάτι + καναπές-κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός', 'Ηχομόνωση'] } }
+    img: { one: 'images/one/bedroom-one.jpg', two: 'images/two/bed.jpg', three: 'images/three/bed.jpg' },
+    en: { t: 'Bed', b: 'Crisp cotton, blackout shutters for afternoon sleeps, and soundproofed walls so the only thing you hear is cicadas.', s: { one: ['Two bedrooms, each with a double bed', 'Linen & towels included', 'Air-conditioning', 'Soundproofed'], two: ['Double bed', 'Linen & towels included', 'Air-conditioning', 'Soundproofed'], three: ['Double bed + sofa bed', 'Linen & towels included', 'Air-conditioning', 'Soundproofed'] } },
+    el: { t: 'Κρεβάτι', b: 'Βαμβακερά σεντόνια, σκουρόχρωμα παντζούρια για τον μεσημεριανό ύπνο, και ηχομόνωση ώστε να ακούτε μόνο τα τζιτζίκια.', s: { one: ['Δύο υπνοδωμάτια, το καθένα με διπλό κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός', 'Ηχομόνωση'], two: ['Διπλό κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός', 'Ηχομόνωση'], three: ['Διπλό κρεβάτι + καναπές-κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός', 'Ηχομόνωση'] } }
   },
   kitchen: {
-    img: { three: 'images/three/kitchenette.jpg', two: 'images/two/kitchenette.jpg' },
-    en: { t: 'Kitchenette', b: 'Everything for breakfast on the terrace and an easy dinner in: coffee machine, kettle, fridge, and the basics. The village bakery opens early.', s: ['Coffee machine', 'Kettle', 'Fridge', 'Cookware & tableware'] },
-    el: { t: 'Κουζινούλα', b: 'Ό,τι χρειάζεστε για πρωινό στη βεράντα και ένα απλό βραδινό: καφετιέρα, βραστήρας, ψυγείο και τα βασικά. Ο φούρνος του χωριού ανοίγει νωρίς.', s: ['Καφετιέρα', 'Βραστήρας', 'Ψυγείο', 'Σκεύη & πιάτα'] }
+    img: { one: 'images/one/kitchen.jpg', two: 'images/two/kitchenette.jpg', three: 'images/three/kitchenette.jpg' },
+    en: { t: 'Kitchen', b: 'Everything for breakfast on the balcony and an easy dinner in: coffee machine, kettle, fridge, and the basics. Sailor One has a full kitchen with an oven. The village bakery opens early.', s: ['Coffee machine', 'Kettle', 'Fridge', 'Cookware & tableware'] },
+    el: { t: 'Κουζίνα', b: 'Ό,τι χρειάζεστε για πρωινό στο μπαλκόνι και ένα απλό βραδινό: καφετιέρα, βραστήρας, ψυγείο και τα βασικά. Το Sailor One έχει πλήρη κουζίνα με φούρνο. Ο φούρνος του χωριού ανοίγει νωρίς.', s: ['Καφετιέρα', 'Βραστήρας', 'Ψυγείο', 'Σκεύη & πιάτα'] }
   },
   details: {
-    img: { three: 'images/three/balcony.jpg', two: 'images/two/living.jpg' },
+    img: { one: 'images/one/living.jpg', two: 'images/two/living.jpg', three: 'images/three/balcony.jpg' },
     en: { t: 'Details', b: 'The small things that make a week easy.', s: ['Free private parking', 'Fast Wi-Fi', 'Flat-screen TV', 'Non-smoking', 'Check-in 15:00–18:00', 'Check-out by 11:00'] },
     el: { t: 'Λεπτομέρειες', b: 'Τα μικρά που κάνουν μια εβδομάδα εύκολη.', s: ['Δωρεάν ιδιωτικό πάρκινγκ', 'Γρήγορο Wi-Fi', 'Τηλεόραση', 'Μη καπνιστές', 'Check-in 15:00–18:00', 'Check-out έως 11:00'] }
   }
@@ -1006,9 +1037,9 @@ const FAQ = [
   { en: ['What is the cancellation policy?', 'Cancel up to 21 days before arrival and the deposit is refunded in full. After that, the deposit is kept, but we’re happy to move your dates if the suite is free.'], el: ['Ποια είναι η πολιτική ακύρωσης;', 'Ακύρωση έως 21 ημέρες πριν την άφιξη: πλήρης επιστροφή προκαταβολής. Μετά, η προκαταβολή παρακρατείται, αλλά μπορούμε να αλλάξουμε ημερομηνίες αν η σουίτα είναι διαθέσιμη.'] },
   { en: ['Is there a security deposit?', 'No. We ask guests to treat the suites as their own, and they do.'], el: ['Υπάρχει εγγύηση;', 'Όχι. Ζητάμε από τους επισκέπτες να φροντίζουν τις σουίτες σαν δικές τους, και το κάνουν.'] },
   { en: ['Is parking included?', 'Yes. Free private parking on site, one space per suite.'], el: ['Υπάρχει πάρκινγκ;', 'Ναι. Δωρεάν ιδιωτικό πάρκινγκ, μία θέση ανά σουίτα.'] },
-  { en: ['When is the pool open?', 'The pool is open from May to October, our full season. It’s shared by the few apartments in the house, so it stays quiet.'], el: ['Πότε λειτουργεί η πισίνα;', 'Η πισίνα λειτουργεί από Μάιο έως Οκτώβριο, όλη τη σεζόν μας. Τη μοιράζονται τα λίγα διαμερίσματα του σπιτιού, οπότε παραμένει ήσυχη.'] },
+  { en: ['When is the pool open?', 'The pool is open from May to October, our full season. It’s shared by just the three suites, so it stays quiet.'], el: ['Πότε λειτουργεί η πισίνα;', 'Η πισίνα λειτουργεί από Μάιο έως Οκτώβριο, όλη τη σεζόν μας. Τη μοιράζονται μόνο οι τρεις σουίτες, οπότε παραμένει ήσυχη.'] },
   { en: ['Do I need a car?', 'We recommend one. The beach is walkable, but Karydi, the boat hire and the villages around Sithonia are easiest by car. We can arrange a rental at the airport.'], el: ['Χρειάζομαι αυτοκίνητο;', 'Το συνιστούμε. Η παραλία είναι κοντά με τα πόδια, αλλά το Καρύδι, οι βάρκες και τα χωριά της Σιθωνίας θέλουν αυτοκίνητο. Μπορούμε να κανονίσουμε ενοικίαση από το αεροδρόμιο.'] },
-  { en: ['Can we bring children?', 'Sailor Three is for two adults and isn’t set up for children. Sailor Two sleeps up to three; ask us about older children.'], el: ['Δεχόμαστε παιδιά;', 'Το Sailor Three είναι για δύο ενήλικες και δεν είναι οργανωμένο για παιδιά. Το Sailor Two φιλοξενεί έως τρία άτομα· ρωτήστε μας για μεγαλύτερα παιδιά.'] },
+  { en: ['Can we bring children?', 'Yes. Sailor One has two bedrooms and sleeps up to four, so it suits families best. Sailor Three sleeps up to three. Sailor Two is for two adults.'], el: ['Δεχόμαστε παιδιά;', 'Ναι. Το Sailor One έχει δύο υπνοδωμάτια και φιλοξενεί έως τέσσερα άτομα, οπότε ταιριάζει καλύτερα σε οικογένειες. Το Sailor Three φιλοξενεί έως τρία άτομα. Το Sailor Two είναι για δύο ενήλικες.'] },
   { en: ['Are pets allowed?', 'We’re sorry, no pets.'], el: ['Επιτρέπονται κατοικίδια;', 'Λυπούμαστε, δεν επιτρέπονται κατοικίδια.'] },
   { en: ['Is there a minimum stay?', '3 nights most of the season, 5 nights in July and August.'], el: ['Υπάρχει ελάχιστη διαμονή;', '3 βράδια το μεγαλύτερο μέρος της σεζόν, 5 βράδια Ιούλιο και Αύγουστο.'] },
   { en: ['House rules?', 'No smoking indoors, no parties or events. Quiet hours are 23:00–08:00 so everyone sleeps well.'], el: ['Κανόνες;', 'Απαγορεύεται το κάπνισμα σε εσωτερικούς χώρους, όπως και τα πάρτι. Ησυχία 23:00–08:00 ώστε να ξεκουράζονται όλοι.'] },
@@ -1023,8 +1054,8 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { ret
 
 const state = {
   lang: store.get('sailor.lang') === 'el' ? 'el' : 'en',
-  suite: 'three', guests: 2, start: null, end: null, hover: null,
-  extras: new Set(), filter: 'all', tab: 'pool', tabSuite: 'three',
+  suite: 'two', guests: 2, start: null, end: null, hover: null,
+  extras: new Set(), filter: 'all', tab: 'pool', tabSuite: 'one',
   view: null // first month shown in calendar
 };
 const T = () => S[state.lang];
@@ -1134,7 +1165,7 @@ function observe(root = document) { $$('.reveal, .unveil, .chart, .rule:not(.is-
 /* ════════════════ HERO BAR ════════════════ */
 const hSuite = $('#hSuite'), hIn = $('#hIn'), hOut = $('#hOut'), hGuests = $('#hGuests');
 function renderGuests() {
-  const max = hSuite.value === 'either' ? 3 : SUITES[hSuite.value].max;
+  const max = hSuite.value === 'either' ? 4 : SUITES[hSuite.value].max;
   const cur = Math.min(state.guests, max);
   hGuests.innerHTML = Array.from({ length: max }, (_, i) => `<option value="${i + 1}" ${i + 1 === cur ? 'selected' : ''}>${T().adults(i + 1)}</option>`).join('');
   $('#gLabel').textContent = T().guests(state.guests);
@@ -1147,7 +1178,7 @@ function syncHero() {
 }
 hIn.min = iso(today); hOut.min = iso(addDays(today, 1));
 hSuite.addEventListener('change', () => { if (hSuite.value !== 'either') setSuite(hSuite.value); renderGuests(); });
-hGuests.addEventListener('change', () => { state.guests = +hGuests.value; if (hSuite.value === 'either') setSuite(state.guests > 2 ? 'two' : 'three'); else updateAll(); });
+hGuests.addEventListener('change', () => { state.guests = +hGuests.value; if (hSuite.value === 'either') setSuite(fitSuite()); else updateAll(); });
 function heroInvalid(input, msg) { input.setCustomValidity(msg); input.reportValidity(); setTimeout(() => input.setCustomValidity(''), 2500); }
 hIn.addEventListener('change', () => {
   const d = parseISO(hIn.value);
@@ -1160,7 +1191,9 @@ hOut.addEventListener('change', () => {
   if (d && state.start && d > state.start && !rangeValid(state.start, d, state.suite)) { heroInvalid(hOut, T().closed); state.end = null; return updateAll(); }
   state.end = d && state.start && d > state.start ? d : null; updateAll();
 });
-$('#heroBar').addEventListener('submit', e => { e.preventDefault(); if (hSuite.value === 'either') setSuite(state.guests > 2 ? 'two' : 'three'); scrollToEl($('#stay')); });
+$('#heroBar').addEventListener('submit', e => { e.preventDefault(); if (hSuite.value === 'either') setSuite(fitSuite()); scrollToEl($('#stay')); });
+// Smallest suite that fits the party: Two (2), Three (3), One (4)
+function fitSuite() { return state.guests > 3 ? 'one' : state.guests > 2 ? 'three' : 'two'; }
 
 /* ════════════════ SUITE ════════════════ */
 function setSuite(s) {
@@ -1175,7 +1208,8 @@ $$('[data-inside]').forEach(b => b.addEventListener('click', () => { setTabSuite
 $('#gMinus').addEventListener('click', () => { if (state.guests > 1) { state.guests--; updateAll(); } });
 $('#gPlus').addEventListener('click', () => {
   if (state.guests < SUITES[state.suite].max) { state.guests++; updateAll(); }
-  else if (state.suite === 'three') { state.guests = 3; setSuite('two'); }
+  else if (state.suite === 'two') { state.guests = 3; setSuite('three'); }
+  else if (state.suite === 'three') { state.guests = 4; setSuite('one'); }
 });
 
 function updateAll() { syncHero(); renderCal(); renderSummary(); syncMobileBar(); $('#gMinus').disabled = state.guests <= 1; saveStay(); }
@@ -1350,7 +1384,7 @@ $('#drForm').addEventListener('input', saveStay);
 $('#drMail').addEventListener('click', () => { const m = buildMsg(); if (m) location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.text)}`; });
 $$('[data-wa-direct]').forEach(a => { a.href = `https://wa.me/${CONFIG.whatsapp}`; a.target = '_blank'; a.rel = 'noopener'; });
 $('#ftMail').href = `mailto:${CONFIG.email}`; $('#ftMailTxt').textContent = CONFIG.email;
-$('#ftWa').textContent = '+' + CONFIG.whatsapp.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/, '$1 $2 $3 $4');
+$('#ftPhones').innerHTML = CONFIG.phones.map(p => `<a href="tel:+${p}" class="link tnum"><i data-lucide="phone" class="w-4 h-4"></i><span>+${p.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/, '$1 $2 $3 $4')}</span></a>`).join('');
 $('#lic2').textContent = CONFIG.licenseTwo;
 
 /* ════════════════ MOBILE BAR ════════════════ */
@@ -1437,11 +1471,11 @@ function renderTab(animate) {
   moveInk();
   const specs = Array.isArray(c.s) ? c.s : c.s[s];
   $('#tabText').innerHTML = `<div class="${animate ? 'panel-in' : ''}">
-    <p class="label text-mist">${s === 'three' ? 'Sailor Three' : 'Sailor Two'}</p>
+    <p class="label text-mist">${SUITES[s].name}</p>
     <h3 class="h3 mt-4">${c.t}</h3>
     <p class="mt-5 lede">${c.b}</p>
     <ul class="mt-8 border-t hair">${specs.map(x => `<li class="py-3.5 border-b hair flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span>${x}</li>`).join('')}</ul>
-    <button type="button" class="btn btn-ink mt-9" data-reserve-tab><span>${state.lang === 'el' ? EL['cta.reserve'] : 'Reserve this suite'}</span><i data-lucide="arrow-right" class="arrow"></i></button></div>`;
+    <button type="button" class="btn btn-ink mt-9" data-reserve-tab><span>${state.lang === 'el' ? EL['cta.reserve'] : 'Reserve'}</span><i data-lucide="arrow-right" class="arrow"></i></button></div>`;
   $('[data-reserve-tab]').addEventListener('click', () => { setSuite(s); scrollToEl($('#stay')); });
   const imgs = $$('#tabImgs img'), src = IMG(d.img[s], 1600), front = imgs[tabFront];
   if (front.getAttribute('src') === src) return icons();
