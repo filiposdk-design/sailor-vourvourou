@@ -438,7 +438,7 @@
         <button type="button" class="chip" data-filter="one" aria-pressed="false">Sailor One</button>
         <button type="button" class="chip" data-filter="two" aria-pressed="false">Sailor Two</button>
         <button type="button" class="chip" data-filter="three" aria-pressed="false">Sailor Three</button>
-        <button type="button" class="chip" data-filter="shore" aria-pressed="false" data-i18n="gal.shore">The Shore</button>
+        <button type="button" class="chip" data-filter="shore" aria-pressed="false" data-i18n="gal.shore">Around us</button>
       </div>
     </div>
     <div id="bento" class="bento mt-12 md:mt-16"></div>
@@ -842,7 +842,7 @@ const SUITES = {
 const EXTRAS = [
   { id: 'boat',  img: '1563441770406-7ed86e021641' },
   { id: 'kayak', img: '1759069418542-ae707c59d2b8' },
-  { id: 'ebike', img: '1742972091302-3614f83e9545' },
+  { id: 'ebike', img: 'images/ebike-group.jpg' },
   { id: 'xfer',  img: '1601522957001-b58c4fba9175' },
   { id: 'bfast', img: '1633972767118-9d0b130e025a' },
   { id: 'late',  img: 'images/three/pool.jpg' }
@@ -871,7 +871,7 @@ const EL = {
   's3.line':'Λίγο περισσότερος χώρος, με καναπέ-κρεβάτι για τρίτο άτομο, μπαλκόνι πάνω από την πισίνα και τον κόλπο στον ορίζοντα.',
   's1.sp1':'Έως 5 άτομα','s1.sp2':'2 υπνοδωμάτια','s1.sp3':'2 διπλά κρεβάτια + καναπές-κρεβάτι','s2.sp1':'2 ενήλικες','s2.sp3':'Διπλό κρεβάτι','s3.sp1':'Έως 3 άτομα','s3.sp3':'Διπλό + καναπές-κρεβάτι','sp.pool':'Εξωτερική πισίνα',
   'cta.reserve':'Κράτηση','cta.inside':'Δείτε το εσωτερικό',
-  'gal.label':'Το φως','gal.h':'Τα πρωινά εδώ είναι <em>μπλε και πράσινα</em> μέχρι τις δέκα.','gal.all':'Όλες','gal.shore':'Η ακτή',
+  'gal.label':'Το φως','gal.h':'Τα πρωινά εδώ είναι <em>μπλε και πράσινα</em> μέχρι τις δέκα.','gal.all':'Όλες','gal.shore':'Γύρω μας',
   'in.label':'Μέσα','in.h':'Αρκετά μικρό για να νιώθεις <em>μόνος.</em> Φτιαγμένο για αργές, μεγάλες μέρες.',
   'tab.pool':'Πισίνα &amp; Μπαλκόνι','tab.bed':'Κρεβάτι','tab.kitchen':'Κουζίνα','tab.details':'Λεπτομέρειες',
   'dir.label':'Απευθείας','dir.h':'Ίδια σουίτα. <em>Καλύτεροι όροι.</em>','dir.intro':'Οι πλατφόρμες κρατούν ποσοστό από κάθε βράδυ. Όταν κλείνετε σε εμάς, αυτό το ποσό μένει σε εσάς.',
@@ -954,7 +954,11 @@ const GALLERY = [
   { id: 'images/one/bedroom-balcony.jpg', cat: 'one', en: 'Sailor One: a bedroom that opens straight onto the terrace.', el: 'Sailor One: υπνοδωμάτιο που βγαίνει κατευθείαν στη βεράντα.' },
   { id: 'images/cove.jpg', cat: 'shore', en: 'One of the quiet coves along the Sithonia coast.', el: 'Ένας από τους ήσυχους κολπίσκους στις ακτές της Σιθωνίας.' },
   { id: 'images/one/view.jpg', cat: 'one', en: 'From Sailor One: olive trees, pine-covered hills, and the evening light.', el: 'Από το Sailor One: ελιές, λόφοι με πεύκα και το απογευματινό φως.' },
-  { id: 'images/one/towels.jpg', cat: 'one', en: 'Fresh towels on every bed, the terrace just outside.', el: 'Φρέσκες πετσέτες σε κάθε κρεβάτι, με τη βεράντα ακριβώς έξω.' }
+  { id: 'images/one/towels.jpg', cat: 'one', en: 'Fresh towels on every bed, the terrace just outside.', el: 'Φρέσκες πετσέτες σε κάθε κρεβάτι, με τη βεράντα ακριβώς έξω.' },
+  { id: 'images/gym/inside.jpg', cat: 'shore', en: 'The gym nearby: free weights, racks and machines, open to the garden.', el: 'Το γυμναστήριο κοντά μας: βάρη, πάγκοι και μηχανήματα, ανοιχτά προς τον κήπο.' },
+  { id: 'images/ebike-beach.jpg', cat: 'shore', en: 'An e-bike ride to the beach, Mount Athos on the horizon.', el: 'Με ηλεκτρικό ποδήλατο ως την παραλία, με το Άγιο Όρος στον ορίζοντα.' },
+  { id: 'images/gym/evening.jpg', cat: 'shore', en: 'The gym in the evening, lit up under the pines.', el: 'Το γυμναστήριο το βράδυ, φωτισμένο κάτω από τα πεύκα.' },
+  { id: 'images/gym/garden.jpg', cat: 'shore', en: 'An open-air gym on the grass, with an olive tree for company.', el: 'Γυμναστήριο στο ύπαιθρο, πάνω στο γρασίδι, δίπλα σε μια ελιά.' }
 ];
 
 const TABS = {
