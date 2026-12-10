@@ -931,7 +931,7 @@ const GALLERY = [
   { id: 'images/one/living.jpg', cat: 'one', en: 'Sailor One’s living room opens onto the terrace and the sea.', el: 'Το σαλόνι του Sailor One ανοίγει στη βεράντα και τη θάλασσα.' },
   { id: 'images/two/balcony-pool.jpg', cat: 'two', en: 'From Sailor Two’s balcony: the pool below and a strip of sea.', el: 'Από το μπαλκόνι του Sailor Two: η πισίνα από κάτω και μια λωρίδα θάλασσα.' },
   { id: 'images/three/sailor-sign.jpg', cat: 'three', pos: 'center 62%', en: 'Sailor Three’s hand-painted sign.', el: 'Η ζωγραφιστή πινακίδα του Sailor Three.' },
-  { id: 'images/two/open-plan.jpg', cat: 'two', en: 'Sailor Two’s open-plan room: kitchen, sofa and the balcony doors.', el: 'Ο ενιαίος χώρος του Sailor Two: κουζίνα, καναπές και η μπαλκονόπορτα.' },
+  { id: 'images/two/open-plan.jpg', cat: 'three', en: 'Sailor Three’s open-plan room: kitchen, sofa and the balcony doors.', el: 'Ο ενιαίος χώρος του Sailor Three: κουζίνα, καναπές και η μπαλκονόπορτα.' },
   { id: 'images/one/terrace-detail.jpg', cat: 'one', en: 'Breakfast on Sailor One’s terrace, the bay over the glass.', el: 'Πρωινό στη βεράντα του Sailor One, με τον κόλπο πέρα από το τζάμι.' },
   { id: 'images/two/living-area.jpg', cat: 'two', en: 'Sailor Two’s living area opens onto the balcony.', el: 'Το καθιστικό του Sailor Two ανοίγει στο μπαλκόνι.' },
   { id: 'images/one/lounge.jpg', cat: 'one', en: 'Sailor One’s lounge, with the sea through the terrace doors.', el: 'Το σαλόνι του Sailor One, με τη θάλασσα πίσω από την μπαλκονόπορτα.' },
@@ -949,8 +949,8 @@ const GALLERY = [
   { id: 'images/one/bathroom.jpg', cat: 'one', en: 'Marble bathroom with a walk-in shower.', el: 'Μαρμάρινο μπάνιο με ντουζιέρα χωρίς σκαλοπάτι.' },
   { id: '1526420420164-b4ae06c5f886', cat: 'shore', en: 'The bay after sunset.', el: 'Ο κόλπος μετά τη δύση.' },
   { id: 'images/three/bathroom.jpg', cat: 'three', en: 'Stone-grey bathroom with a backlit mirror.', el: 'Μπάνιο σε γκρι της πέτρας με φωτιζόμενο καθρέφτη.' },
-  { id: 'images/two/bathroom.jpg', cat: 'two', en: 'Walk-in shower in grey stone.', el: 'Ντουζιέρα σε γκρι πέτρα, χωρίς σκαλοπάτι.' },
-  { id: 'images/two/balcony.jpg', cat: 'two', en: 'Breakfast above the pool, olives all around.', el: 'Πρωινό πάνω από την πισίνα, με ελιές τριγύρω.' },
+  { id: 'images/two/bathroom.jpg', cat: 'three', en: 'Sailor Three: walk-in shower in grey stone.', el: 'Sailor Three: ντουζιέρα σε γκρι πέτρα, χωρίς σκαλοπάτι.' },
+  { id: 'images/two/balcony.jpg', cat: 'three', en: 'Sailor Three: breakfast above the pool, olives all around.', el: 'Sailor Three: πρωινό πάνω από την πισίνα, με ελιές τριγύρω.' },
   { id: 'images/one/bedroom-balcony.jpg', cat: 'one', en: 'Sailor One: a bedroom that opens straight onto the terrace.', el: 'Sailor One: υπνοδωμάτιο που βγαίνει κατευθείαν στη βεράντα.' },
   { id: 'images/cove.jpg', cat: 'shore', en: 'One of the quiet coves along the Sithonia coast.', el: 'Ένας από τους ήσυχους κολπίσκους στις ακτές της Σιθωνίας.' },
   { id: 'images/one/view.jpg', cat: 'one', en: 'From Sailor One: olive trees, pine-covered hills, and the evening light.', el: 'Από το Sailor One: ελιές, λόφοι με πεύκα και το απογευματινό φως.' },
@@ -961,7 +961,7 @@ const GALLERY = [
   { id: 'images/gym/inside.jpg', cat: 'shore', en: 'The gym nearby: free weights, racks and machines, open to the garden.', el: 'Το γυμναστήριο κοντά μας: βάρη, πάγκοι και μηχανήματα, ανοιχτά προς τον κήπο.' },
   { id: 'images/ebike-beach.jpg', cat: 'shore', en: 'An e-bike ride to the beach, Mount Athos on the horizon.', el: 'Με ηλεκτρικό ποδήλατο ως την παραλία, με το Άγιο Όρος στον ορίζοντα.' },
   { id: 'images/gym/evening.jpg', cat: 'shore', en: 'The gym in the evening, lit up under the pines.', el: 'Το γυμναστήριο το βράδυ, φωτισμένο κάτω από τα πεύκα.' },
-  { id: 'images/gym/garden.jpg', cat: 'shore', en: 'An open-air gym on the grass, with an olive tree for company.', el: 'Γυμναστήριο στο ύπαιθρο, πάνω στο γρασίδι, δίπλα σε μια ελιά.' }
+  { id: 'images/gym/garden.jpg', cat: 'shore', en: '', el: '', alt: { en: 'The gym from the garden', el: 'Το γυμναστήριο από τον κήπο' } }
 ];
 
 const TABS = {
@@ -976,7 +976,7 @@ const TABS = {
     el: { t: 'Κρεβάτι', b: 'Βαμβακερά σεντόνια, σκουρόχρωμα παντζούρια για τον μεσημεριανό ύπνο, και ηχομόνωση ώστε να ακούτε μόνο τα τζιτζίκια.', s: { one: ['Δύο υπνοδωμάτια, το καθένα με διπλό κρεβάτι, και καναπές-κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός', 'Ηχομόνωση'], two: ['Διπλό κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός', 'Ηχομόνωση'], three: ['Διπλό κρεβάτι + καναπές-κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός', 'Ηχομόνωση'] } }
   },
   kitchen: {
-    img: { one: 'images/one/kitchen.jpg', two: 'images/two/open-plan.jpg', three: 'images/three/kitchenette.jpg' },
+    img: { one: 'images/one/kitchen.jpg', two: 'images/two/kitchenette.jpg', three: 'images/two/open-plan.jpg' },
     en: { t: 'Kitchen', b: 'Everything for breakfast on the balcony and an easy dinner in: coffee machine, kettle, fridge, and the basics. Sailor One has a full kitchen with an oven. The village bakery opens early.', s: ['Coffee machine', 'Kettle', 'Fridge', 'Cookware & tableware'] },
     el: { t: 'Κουζίνα', b: 'Ό,τι χρειάζεστε για πρωινό στο μπαλκόνι και ένα απλό βραδινό: καφετιέρα, βραστήρας, ψυγείο και τα βασικά. Το Sailor One έχει πλήρη κουζίνα με φούρνο. Ο φούρνος του χωριού ανοίγει νωρίς.', s: ['Καφετιέρα', 'Βραστήρας', 'Ψυγείο', 'Σκεύη & πιάτα'] }
   },
@@ -1341,9 +1341,9 @@ function renderGallery(animate = true) {
   $('#bento').innerHTML = items.map((g, i) => {
     const block = Math.floor(i / 4), cls = (block % 2 ? PATTERN_B : PATTERN_A)[i % 4];
     const w = cls.includes('row-span-2') ? 1400 : cls ? 1100 : 700;
-    return `<button type="button" class="tile ${cls} ${animate ? 'enter' : ''}" style="animation-delay:${i * 50}ms" data-i="${i}" aria-label="${g[state.lang]}">
-      <img loading="lazy" src="${IMG(g.id, w)}" alt="${g[state.lang]}" style="object-position:${g.pos || 'center'}" onload="this.classList.add('ld')" onerror="this.classList.add('ld')">
-      <span class="cap text-left text-[14px] leading-snug">${g[state.lang]}</span></button>`;
+    return `<button type="button" class="tile ${cls} ${animate ? 'enter' : ''}" style="animation-delay:${i * 50}ms" data-i="${i}" aria-label="${g[state.lang] || g.alt?.[state.lang] || ''}">
+      <img loading="lazy" src="${IMG(g.id, w)}" alt="${g[state.lang] || g.alt?.[state.lang] || ''}" style="object-position:${g.pos || 'center'}" onload="this.classList.add('ld')" onerror="this.classList.add('ld')">
+      ${g[state.lang] ? `<span class="cap text-left text-[14px] leading-snug">${g[state.lang]}</span>` : ""}</button>`;
   }).join('');
 }
 $('#chips').addEventListener('click', e => {
@@ -1353,7 +1353,7 @@ $('#chips').addEventListener('click', e => {
 const lb = $('#lightbox'), lbImg = $('#lbImg'); let lbIndex = 0, lbOpener = null;
 function lbShow(i, instant) {
   const items = galItems(); lbIndex = (i + items.length) % items.length; const g = items[lbIndex];
-  const set = () => { lbImg.src = IMG(g.id, 2200); lbImg.alt = g[state.lang]; $('#lbCap').textContent = g[state.lang]; $('#lbCount').textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`; };
+  const set = () => { lbImg.src = IMG(g.id, 2200); lbImg.alt = g[state.lang] || g.alt?.[state.lang] || ''; $('#lbCap').textContent = g[state.lang]; $('#lbCount').textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`; };
   if (instant) return set();
   lbImg.classList.add('swap'); setTimeout(() => { set(); const done = () => lbImg.classList.remove('swap'); lbImg.complete ? done() : (lbImg.onload = done); }, 220);
   const nx = items[(lbIndex + 1) % items.length]; new Image().src = IMG(nx.id, 2200);
