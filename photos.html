@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sailor · Ποια φωτογραφία είναι ποια;</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=DM+Mono:wght@400;500&family=GFS+Didot&display=swap" rel="stylesheet">
+<style>
+  :root{--linen:#F3EEE4;--sand:#E6DECF;--ink:#18221D;--mist:#5E6B63;--teal:#2E6E6A;--hair:rgba(24,34,29,.14)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--linen);color:var(--ink);font-family:Commissioner,system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 160px}
+  .label{font-family:"DM Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
+  h1{font-family:"GFS Didot",Georgia,serif;font-weight:400;font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:10px 0 14px}
+  .intro{color:var(--mist);max-width:60ch;margin:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px;margin-top:28px}
+  .card{background:#fff;border:1px solid var(--hair);border-radius:8px;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+  .card.done{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+  .ph{position:relative;aspect-ratio:4/3;background:var(--sand);cursor:zoom-in}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .num{position:absolute;top:10px;left:10px;background:rgba(243,238,228,.92);border-radius:99px;padding:4px 10px;font-family:"DM Mono",monospace;font-size:12px;letter-spacing:.08em}
+  .body{padding:14px}
+  .q{font-size:14px;color:var(--mist);margin:0 0 8px}
+  .opts{display:flex;flex-wrap:wrap;gap:6px}
+  .opts label{flex:1 1 auto;min-width:64px}
+  .opts input{position:absolute;opacity:0;pointer-events:none}
+  .opts span{display:block;text-align:center;border:1px solid var(--hair);border-radius:99px;padding:9px 10px;font-size:14px;cursor:pointer;user-select:none;transition:background .15s,color .15s,border-color .15s}
+  .opts input:checked+span{background:var(--ink);color:var(--linen);border-color:var(--ink)}
+  .opts input:focus-visible+span{outline:2px solid var(--teal);outline-offset:2px}
+  textarea{width:100%;margin-top:12px;border:1px solid var(--hair);border-radius:6px;padding:10px;font:inherit;font-size:15px;resize:vertical;min-height:44px;background:var(--linen)}
+  textarea:focus{outline:2px solid var(--teal);outline-offset:0;border-color:transparent}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--linen);padding:14px 18px calc(14px + env(safe-area-inset-bottom))}
+  .bar .in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+  .count{flex:1 1 200px;font-size:15px}
+  .count b{font-weight:600}
+  .btn{border:0;border-radius:99px;padding:12px 18px;font:inherit;font-size:15px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .wa{background:#25D366;color:#0b2b17}
+  .em{background:var(--linen);color:var(--ink)}
+  .cp{background:transparent;color:var(--linen);border:1px solid rgba(243,238,228,.4)}
+  .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--teal);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.on{opacity:1}
+  .lb{position:fixed;inset:0;background:rgba(24,34,29,.95);display:none;align-items:center;justify-content:center;padding:16px;z-index:10;cursor:zoom-out}
+  .lb.on{display:flex}
+  .lb img{max-width:100%;max-height:100%;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="label">Sailor · Βουρβουρού</p>
+  <h1>Ποια φωτογραφία είναι ποια;</h1>
+  <p class="intro">Για κάθε φωτογραφία, διαλέξτε σε ποιο διαμέρισμα ανήκει. Αν θέλετε, γράψτε και μια σύντομη λεζάντα. Πατήστε μια φωτογραφία για να τη δείτε μεγάλη. Όταν τελειώσετε, πατήστε «Αποστολή» κάτω κάτω. Οι απαντήσεις σας κρατιούνται σε αυτή τη συσκευή, οπότε μπορείτε να συνεχίσετε αργότερα.</p>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="bar">
+  <div class="in">
+    <div class="count" id="count"></div>
+    <a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener">Αποστολή με WhatsApp</a>
+    <a class="btn em" id="sendEm" href="#">Email</a>
+    <button class="btn cp" id="copy" type="button">Αντιγραφή</button>
+  </div>
+</div>
+<div class="toast" id="toast">Αντιγράφηκε</div>
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+(() => {
+  const FILES = [
+    'one/bathroom','one/bed-sea-view','one/bedroom-balcony','one/bedroom-ensuite','one/bedroom-one','one/bedroom-two','one/entrance','one/kitchen','one/living','one/lounge','one/pool','one/shower-room','one/terrace-detail','one/terrace-pool','one/terrace','one/towels','one/view',
+    'two/balcony-pool','two/balcony','two/bathroom','two/bed','two/kitchenette','two/living-area','two/living','two/open-plan','two/sailor-sign','two/sofa-bed',
+    'three/balcony-view','three/balcony','three/bathroom','three/bed-balcony','three/bed','three/kitchenette','three/pool','three/sailor-sign'
+  ];
+  // Shuffle-free but de-grouped order so the folder doesn't hint at an answer
+  const ORDER = FILES.map((f, i) => [f, (i * 13) % FILES.length]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  const OPTS = [['1', 'Sailor 1'], ['2', 'Sailor 2'], ['3', 'Sailor 3'], ['common', 'Κοινόχρηστο'], ['skip', 'Να μη μπει']];
+  const LABEL = Object.fromEntries(OPTS);
+  const KEY = 'sailor-photo-answers-v1';
+  const ans = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const save = () => { localStorage.setItem(KEY, JSON.stringify(ans)); update(); };
+  const pad = n => String(n).padStart(2, '0');
+  const grid = document.getElementById('grid');
+
+  grid.innerHTML = ORDER.map((f, i) => {
+    const id = 'P' + pad(i + 1), a = ans[f] || {};
+    return `<article class="card ${a.s ? 'done' : ''}" data-f="${f}">
+      <div class="ph"><img loading="lazy" src="images/${f}.jpg" alt="Φωτογραφία ${id}"><span class="num">${id}</span></div>
+      <div class="body">
+        <p class="q">Σε ποιο ανήκει;</p>
+        <div class="opts" role="radiogroup" aria-label="${id}">
+          ${OPTS.map(([v, l]) => `<label><input type="radio" name="${f}" value="${v}" ${a.s === v ? 'checked' : ''}><span>${l}</span></label>`).join('')}
+        </div>
+        <textarea rows="1" placeholder="Λεζάντα (προαιρετικά)" aria-label="Λεζάντα για ${id}">${a.c ? a.c.replace(/</g, '&lt;') : ''}</textarea>
+      </div></article>`;
+  }).join('');
+
+  grid.addEventListener('change', e => {
+    if (e.target.type !== 'radio') return;
+    const f = e.target.name; ans[f] = { ...(ans[f] || {}), s: e.target.value };
+    e.target.closest('.card').classList.add('done'); save();
+  });
+  grid.addEventListener('input', e => {
+    if (e.target.tagName !== 'TEXTAREA') return;
+    const f = e.target.closest('.card').dataset.f; ans[f] = { ...(ans[f] || {}), c: e.target.value }; save();
+  });
+  grid.addEventListener('click', e => {
+    const ph = e.target.closest('.ph'); if (!ph) return;
+    const lb = document.getElementById('lb'); lb.querySelector('img').src = ph.querySelector('img').src; lb.classList.add('on');
+  });
+  document.getElementById('lb').addEventListener('click', e => e.currentTarget.classList.remove('on'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lb').classList.remove('on'); });
+
+  function message() {
+    const lines = ORDER.map((f, i) => {
+      const a = ans[f] || {}; if (!a.s && !a.c) return null;
+      const cap = (a.c || '').trim().replace(/\s+/g, ' ');
+      return `P${pad(i + 1)} [${f}] ${a.s ? LABEL[a.s] : '?'}${cap ? ' | ' + cap : ''}`;
+    }).filter(Boolean);
+    return 'Sailor · φωτογραφίες\n\n' + (lines.length ? lines.join('\n') : '(καμία απάντηση)');
+  }
+  function update() {
+    const n = ORDER.filter(f => ans[f] && ans[f].s).length;
+    document.getElementById('count').innerHTML = `<b>${n} / ${ORDER.length}</b> φωτογραφίες απαντήθηκαν`;
+    const m = message();
+    document.getElementById('sendWa').href = 'https://wa.me/?text=' + encodeURIComponent(m);
+    document.getElementById('sendEm').href = 'mailto:?subject=' + encodeURIComponent('Sailor · φωτογραφίες') + '&body=' + encodeURIComponent(m);
+  }
+  document.getElementById('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(message()); }
+    catch { const t = document.createElement('textarea'); t.value = message(); document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    const el = document.getElementById('toast'); el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1600);
+  });
+  update();
+})();
+</script>
+</body>
+</html>
