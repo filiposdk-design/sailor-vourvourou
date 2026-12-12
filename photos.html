@@ -69,15 +69,13 @@
 <script>
 (() => {
   const FILES = [
-    'one/bathroom','one/bed-sea-view','one/bedroom-balcony','one/bedroom-ensuite','one/bedroom-one','one/bedroom-two','one/entrance','one/kitchen','one/living','one/lounge','one/pool','one/shower-room','one/terrace-detail','one/terrace-pool','one/terrace','one/towels','one/view',
-    'two/balcony-pool','two/balcony','two/bathroom','two/bed','two/kitchenette','two/living-area','two/living','two/open-plan','two/sailor-sign','two/sofa-bed',
-    'three/balcony-view','three/balcony','three/bathroom','three/bed-balcony','three/bed','three/kitchenette','three/pool','three/sailor-sign'
+    'common/entrance','common/pool-umbrella','common/pool','common/view','one/balcony','one/bed-sea-view','one/bedroom-balcony','one/bedroom-ensuite','one/bedroom-one','one/bedroom-two','one/kitchen','one/living','one/lounge','one/shower-room','one/terrace-detail','one/terrace-pool','one/terrace','one/towels','three/balcony-pool','three/balcony','three/bathroom','three/bed','three/kitchenette','three/living-area','three/living','three/open-plan','three/sailor-sign','three/shower','three/sofa-bed','two/balcony-view','two/bathroom','two/bed-balcony','two/bed','two/kitchenette','two/sailor-sign'
   ];
   // Shuffle-free but de-grouped order so the folder doesn't hint at an answer
   const ORDER = FILES.map((f, i) => [f, (i * 13) % FILES.length]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
   const OPTS = [['1', 'Sailor 1'], ['2', 'Sailor 2'], ['3', 'Sailor 3'], ['common', 'Κοινόχρηστο'], ['skip', 'Να μη μπει']];
   const LABEL = Object.fromEntries(OPTS);
-  const KEY = 'sailor-photo-answers-v1';
+  const KEY = 'sailor-photo-answers-v2';
   const ans = JSON.parse(localStorage.getItem(KEY) || '{}');
   const save = () => { localStorage.setItem(KEY, JSON.stringify(ans)); update(); };
   const pad = n => String(n).padStart(2, '0');

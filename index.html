@@ -367,7 +367,7 @@
       <!-- Sailor One -->
       <article class="reveal">
         <div class="unveil aspect-[4/5] overflow-hidden rounded-[4px] relative">
-          <img loading="lazy" class="w-full h-full object-cover" src="images/one/pool.jpg" alt="Sailor One: the pool below the stone villa, framed by olive branches">
+          <img loading="lazy" class="w-full h-full object-cover" src="images/one/terrace-pool.jpg" alt="Sailor One: the terrace, with the bay ahead and the pool below">
           <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s1.tag">For up to five</span>
         </div>
         <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap">Sailor One</h3>
@@ -386,7 +386,7 @@
       <!-- Sailor Two -->
       <article class="reveal md:mt-24" data-d="2">
         <div class="unveil aspect-[4/5] overflow-hidden rounded-[4px] relative">
-          <img loading="lazy" class="w-full h-full object-cover" src="images/two/balcony-pool.jpg" alt="Sailor Two: the balcony looking down on the pool and the sea">
+          <img loading="lazy" class="w-full h-full object-cover" src="images/two/balcony-view.jpg" alt="Sailor Two: the balcony looking down on the pool and the sea">
           <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s2.tag">For two</span>
         </div>
         <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap">Sailor Two</h3>
@@ -405,7 +405,7 @@
       <!-- Sailor Three -->
       <article class="reveal lg:mt-12" data-d="3">
         <div class="unveil aspect-[4/5] overflow-hidden rounded-[4px] relative">
-          <img loading="lazy" class="w-full h-full object-cover" src="images/three/balcony-view.jpg" alt="Sailor Three: the view from the balcony over the pool and olives to the bay">
+          <img loading="lazy" class="w-full h-full object-cover" src="images/three/balcony-pool.jpg" alt="Sailor Three: the view from the balcony over the pool and olives to the bay">
           <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s3.tag">For up to three</span>
         </div>
         <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap">Sailor Three</h3>
@@ -845,7 +845,7 @@ const EXTRAS = [
   { id: 'ebike', img: 'images/ebike-group.jpg' },
   { id: 'xfer',  img: '1601522957001-b58c4fba9175' },
   { id: 'bfast', img: '1633972767118-9d0b130e025a' },
-  { id: 'late',  img: 'images/three/pool.jpg' }
+  { id: 'late',  img: 'images/common/pool-umbrella.jpg' }
 ];
 // Local property photos are referenced by path; anything else is an Unsplash photo id (area imagery)
 const IMG = (id, w = 1400) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -919,45 +919,46 @@ const S = {
 
 const GALLERY = [
   // Order matters: the bento layout works in blocks of four, and each filter keeps this relative order.
-  { id: 'images/one/pool.jpg', cat: 'one', en: 'The pool below Sailor One, framed by olive branches.', el: 'Η πισίνα κάτω από το Sailor One, πίσω από κλαδιά ελιάς.' },
-  { id: 'images/three/balcony-view.jpg', cat: 'three', en: 'From Sailor Three’s balcony: the pool below, olives, and the bay beyond.', el: 'Από το μπαλκόνι του Sailor Three: η πισίνα από κάτω, ελιές, και ο κόλπος πιο πέρα.' },
+  { id: 'images/common/pool.jpg', cat: 'shore', en: 'The shared pool, for a cool dip.', el: 'Κοινόχρηστη πισίνα για μια δροσερή βουτιά.' },
+  { id: 'images/two/balcony-view.jpg', cat: 'two', en: 'From Sailor Two’s balcony: the pool below, olives, and the bay beyond.', el: 'Από το μπαλκόνι του Sailor Two: η πισίνα από κάτω, ελιές, και ο κόλπος πιο πέρα.' },
   { id: 'images/one/bedroom-one.jpg', cat: 'one', en: 'Sailor One, bedroom one: a double bed and a window onto the olives.', el: 'Sailor One, πρώτο υπνοδωμάτιο: διπλό κρεβάτι και παράθυρο στις ελιές.' },
-  { id: 'images/two/bed.jpg', cat: 'two', en: 'Sailor Two: double bed, crisp white linen.', el: 'Sailor Two: διπλό κρεβάτι, λευκά σεντόνια.' },
+  { id: 'images/three/bed.jpg', cat: 'three', en: 'Sailor Three: double bed, crisp white linen.', el: 'Sailor Three: διπλό κρεβάτι, λευκά σεντόνια.' },
   { id: '1680337017099-0dcdcc838b5f', cat: 'shore', en: 'Shallow water off Vourvourou beach, 500 m down the road.', el: 'Ρηχά νερά στην παραλία της Βουρβουρού, 500 μ. πιο κάτω.' },
-  { id: 'images/one/terrace.jpg', cat: 'one', en: 'Sailor One’s terrace, set for a long lunch above the bay.', el: 'Η βεράντα του Sailor One, στρωμένη για μεγάλο μεσημεριανό πάνω από τον κόλπο.' },
-  { id: 'images/three/bed.jpg', cat: 'three', en: 'Fresh linen and towels, morning light through the balcony doors.', el: 'Φρέσκα σεντόνια και πετσέτες, πρωινό φως από την μπαλκονόπορτα.' },
+  { id: 'images/one/terrace.jpg', cat: 'one', en: 'Sailor One’s terrace, with a long view over the bay.', el: 'Η βεράντα του Sailor One, με θέα σε όλο τον κόλπο.' },
+  { id: 'images/two/bed.jpg', cat: 'two', en: 'Sailor Two: fresh linen and towels, morning light through the balcony doors.', el: 'Sailor Two: φρέσκα σεντόνια και πετσέτες, πρωινό φως από την μπαλκονόπορτα.' },
   { id: 'images/two/sailor-sign.jpg', cat: 'two', pos: 'center 62%', en: 'Sailor Two’s hand-painted sign.', el: 'Η ζωγραφιστή πινακίδα του Sailor Two.' },
-  { id: 'images/three/pool.jpg', cat: 'three', en: 'The pool under the umbrella, olive trees all around.', el: 'Η πισίνα κάτω από την ομπρέλα, με ελιές τριγύρω.' },
+  { id: 'images/common/pool-umbrella.jpg', cat: 'shore', en: 'The pool: 5.5 × 3 m and 1.5 m deep, with olive trees all around.', el: 'Η πισίνα: 5,5 × 3 μ., βάθος 1,5 μ., με ελιές τριγύρω.' },
   { id: 'images/one/living.jpg', cat: 'one', en: 'Sailor One’s living room opens onto the terrace and the sea.', el: 'Το σαλόνι του Sailor One ανοίγει στη βεράντα και τη θάλασσα.' },
-  { id: 'images/two/balcony-pool.jpg', cat: 'two', en: 'From Sailor Two’s balcony: the pool below and a strip of sea.', el: 'Από το μπαλκόνι του Sailor Two: η πισίνα από κάτω και μια λωρίδα θάλασσα.' },
+  { id: 'images/three/balcony-pool.jpg', cat: 'three', en: 'From Sailor Three’s balcony: the pool below and a strip of sea.', el: 'Από το μπαλκόνι του Sailor Three: η πισίνα από κάτω και μια λωρίδα θάλασσα.' },
   { id: 'images/three/sailor-sign.jpg', cat: 'three', pos: 'center 62%', en: 'Sailor Three’s hand-painted sign.', el: 'Η ζωγραφιστή πινακίδα του Sailor Three.' },
-  { id: 'images/two/open-plan.jpg', cat: 'three', en: 'Sailor Three’s open-plan room: kitchen, sofa and the balcony doors.', el: 'Ο ενιαίος χώρος του Sailor Three: κουζίνα, καναπές και η μπαλκονόπορτα.' },
+  { id: 'images/three/open-plan.jpg', cat: 'three', en: 'Sailor Three’s open-plan room: kitchen, sofa and the balcony doors.', el: 'Ο ενιαίος χώρος του Sailor Three: κουζίνα, καναπές και η μπαλκονόπορτα.' },
   { id: 'images/one/terrace-detail.jpg', cat: 'one', en: 'Breakfast on Sailor One’s terrace, the bay over the glass.', el: 'Πρωινό στη βεράντα του Sailor One, με τον κόλπο πέρα από το τζάμι.' },
-  { id: 'images/two/living-area.jpg', cat: 'two', en: 'Sailor Two’s living area opens onto the balcony.', el: 'Το καθιστικό του Sailor Two ανοίγει στο μπαλκόνι.' },
-  { id: 'images/one/lounge.jpg', cat: 'one', en: 'Sailor One’s lounge, with the sea through the terrace doors.', el: 'Το σαλόνι του Sailor One, με τη θάλασσα πίσω από την μπαλκονόπορτα.' },
-  { id: 'images/two/sofa-bed.jpg', cat: 'two', en: 'A corner sofa by the balcony doors.', el: 'Γωνιακός καναπές δίπλα στην μπαλκονόπορτα.' },
+  { id: 'images/three/living-area.jpg', cat: 'three', en: 'Sailor Three’s living area opens onto the balcony.', el: 'Το καθιστικό του Sailor Three ανοίγει στο μπαλκόνι.' },
+  { id: 'images/one/lounge.jpg', cat: 'one', en: 'Sailor One’s lounge: the sofa opens into a 140 × 200 bed.', el: 'Το σαλόνι του Sailor One: ο καναπές γίνεται κρεβάτι 140×200.' },
+  { id: 'images/three/sofa-bed.jpg', cat: 'three', en: 'Sailor Three: a corner sofa by the balcony doors.', el: 'Sailor Three: γωνιακός καναπές δίπλα στην μπαλκονόπορτα.' },
   { id: 'images/karydi.jpg', cat: 'shore', en: 'Karydi, six minutes away: smooth white rock and pale sand.', el: 'Το Καρύδι, έξι λεπτά μακριά: λευκοί βράχοι και ανοιχτόχρωμη άμμος.' },
-  { id: 'images/one/kitchen.jpg', cat: 'one', en: 'A full kitchen in Sailor One: oven, fridge-freezer, microwave, coffee.', el: 'Πλήρης κουζίνα στο Sailor One: φούρνος, ψυγειοκαταψύκτης, μικροκύματα, καφές.' },
-  { id: 'images/three/kitchenette.jpg', cat: 'three', en: 'Sailor Three’s kitchenette: coffee machine, kettle, fridge.', el: 'Η κουζινούλα του Sailor Three: καφετιέρα, βραστήρας, ψυγείο.' },
-  { id: 'images/one/entrance.jpg', cat: 'one', en: 'The stone villa behind the olive-tree gate.', el: 'Η πέτρινη βίλα πίσω από την αυλόπορτα με το δέντρο.' },
-  { id: 'images/three/balcony.jpg', cat: 'three', en: 'Morning coffee with the sea on the horizon.', el: 'Πρωινός καφές με τη θάλασσα στον ορίζοντα.' },
+  { id: 'images/one/kitchen.jpg', cat: 'one', en: 'Sailor One’s full kitchen: oven, fridge-freezer, microwave, coffee.', el: 'Η πλήρης κουζίνα του Sailor One: φούρνος, ψυγειοκαταψύκτης, μικροκύματα, καφές.' },
+  { id: 'images/two/kitchenette.jpg', cat: 'two', en: 'Sailor Two’s kitchenette: coffee machine, kettle, fridge.', el: 'Η κουζινούλα του Sailor Two: καφετιέρα, βραστήρας, ψυγείο.' },
+  { id: 'images/common/entrance.jpg', cat: 'shore', en: 'Sailor Apartments, Vourvourou.', el: 'Sailor Apartments, Βουρβουρού.' },
+  { id: 'images/one/balcony.jpg', cat: 'one', en: 'Sailor One: morning coffee with the sea on the horizon.', el: 'Sailor One: πρωινός καφές με τη θάλασσα στον ορίζοντα.' },
   { id: 'images/ormos-panagias.jpg', cat: 'shore', en: 'Ormos Panagias from above, 15 minutes away: turquoise water, the harbour, and the boats to Mount Athos.', el: 'Ο Όρμος Παναγιάς από ψηλά, 15 λεπτά μακριά: τιρκουάζ νερά, το λιμανάκι και τα καραβάκια για το Άγιο Όρος.' },
-  { id: 'images/two/kitchenette.jpg', cat: 'two', en: 'Sailor Two’s kitchenette: two hobs, kettle and coffee.', el: 'Η κουζινούλα του Sailor Two: δύο εστίες, βραστήρας και καφές.' },
+  { id: 'images/three/kitchenette.jpg', cat: 'three', en: 'Sailor Three’s kitchenette: two hobs, kettle and coffee.', el: 'Η κουζινούλα του Sailor Three: δύο εστίες, βραστήρας και καφές.' },
   { id: 'images/one/bedroom-two.jpg', cat: 'one', en: 'Sailor One, bedroom two: fresh linen and towels laid out.', el: 'Sailor One, δεύτερο υπνοδωμάτιο: φρέσκα σεντόνια και πετσέτες.' },
-  { id: 'images/three/bed-balcony.jpg', cat: 'three', en: 'The bed faces the balcony doors.', el: 'Το κρεβάτι βλέπει προς την μπαλκονόπορτα.' },
-  { id: 'images/two/living.jpg', cat: 'two', en: 'One open room: sofa, kitchen, bed, and light from the balcony.', el: 'Ένας ενιαίος χώρος: καναπές, κουζίνα, κρεβάτι, και φως από το μπαλκόνι.' },
-  { id: 'images/one/bathroom.jpg', cat: 'one', en: 'Marble bathroom with a walk-in shower.', el: 'Μαρμάρινο μπάνιο με ντουζιέρα χωρίς σκαλοπάτι.' },
+  { id: 'images/two/bed-balcony.jpg', cat: 'two', en: 'Sailor Two: the bed faces the balcony doors.', el: 'Sailor Two: το κρεβάτι βλέπει προς την μπαλκονόπορτα.' },
+  { id: 'images/three/living.jpg', cat: 'three', en: 'Sailor Three: one large open-plan space, with a corner sofa and a 140 × 200 bed.', el: 'Sailor Three: ένας μεγάλος ενιαίος χώρος, με γωνιακό καναπέ και κρεβάτι 140×200.' },
+  { id: 'images/two/bathroom.jpg', cat: 'two', en: 'Sailor Two: marble bathroom with a walk-in shower.', el: 'Sailor Two: μαρμάρινο μπάνιο με ντουζιέρα χωρίς σκαλοπάτι.' },
   { id: '1526420420164-b4ae06c5f886', cat: 'shore', en: 'The bay after sunset.', el: 'Ο κόλπος μετά τη δύση.' },
-  { id: 'images/three/bathroom.jpg', cat: 'three', en: 'Stone-grey bathroom with a backlit mirror.', el: 'Μπάνιο σε γκρι της πέτρας με φωτιζόμενο καθρέφτη.' },
-  { id: 'images/two/bathroom.jpg', cat: 'three', en: 'Sailor Three: walk-in shower in grey stone.', el: 'Sailor Three: ντουζιέρα σε γκρι πέτρα, χωρίς σκαλοπάτι.' },
-  { id: 'images/two/balcony.jpg', cat: 'three', en: 'Sailor Three: breakfast above the pool, olives all around.', el: 'Sailor Three: πρωινό πάνω από την πισίνα, με ελιές τριγύρω.' },
+  { id: 'images/three/bathroom.jpg', cat: 'three', en: 'Sailor Three: stone-grey bathroom with a backlit mirror.', el: 'Sailor Three: μπάνιο σε γκρι της πέτρας με φωτιζόμενο καθρέφτη.' },
+  { id: 'images/three/shower.jpg', cat: 'three', en: 'Sailor Three: walk-in shower in grey stone.', el: 'Sailor Three: ντουζιέρα σε γκρι πέτρα, χωρίς σκαλοπάτι.' },
+  { id: 'images/three/balcony.jpg', cat: 'three', en: 'Sailor Three: breakfast above the pool, olives all around.', el: 'Sailor Three: πρωινό πάνω από την πισίνα, με ελιές τριγύρω.' },
   { id: 'images/one/bedroom-balcony.jpg', cat: 'one', en: 'Sailor One: a bedroom that opens straight onto the terrace.', el: 'Sailor One: υπνοδωμάτιο που βγαίνει κατευθείαν στη βεράντα.' },
   { id: 'images/cove.jpg', cat: 'shore', en: 'One of the quiet coves along the Sithonia coast.', el: 'Ένας από τους ήσυχους κολπίσκους στις ακτές της Σιθωνίας.' },
-  { id: 'images/one/view.jpg', cat: 'one', en: 'From Sailor One: olive trees, pine-covered hills, and the evening light.', el: 'Από το Sailor One: ελιές, λόφοι με πεύκα και το απογευματινό φως.' },
+  { id: 'images/common/view.jpg', cat: 'shore', en: 'The view from just next door.', el: 'Η θέα από δίπλα.' },
   { id: 'images/one/towels.jpg', cat: 'one', en: 'Fresh towels on every bed, the terrace just outside.', el: 'Φρέσκες πετσέτες σε κάθε κρεβάτι, με τη βεράντα ακριβώς έξω.' },
   { id: 'images/one/bed-sea-view.jpg', cat: 'one', en: 'Wake up to the bay: Sailor One’s bed looks straight out to the sea.', el: 'Ξυπνήστε με θέα τον κόλπο: το κρεβάτι του Sailor One βλέπει κατευθείαν στη θάλασσα.' },
   { id: 'images/one/bedroom-ensuite.jpg', cat: 'one', en: 'Sailor One: a calm double bedroom with marble floors and its own bathroom.', el: 'Sailor One: ήρεμο διπλό υπνοδωμάτιο με μαρμάρινο δάπεδο και δικό του μπάνιο.' },
   { id: 'images/one/shower-room.jpg', cat: 'one', en: 'Sailor One’s shower room in grey marble, towels ready.', el: 'Το μπάνιο του Sailor One σε γκρι μάρμαρο, με έτοιμες πετσέτες.' },
+  { id: 'images/one/terrace-pool.jpg', cat: 'one', en: 'Sailor One’s terrace: the bay ahead, the pool just below.', el: 'Η βεράντα του Sailor One: ο κόλπος μπροστά, η πισίνα ακριβώς από κάτω.' },
   { id: 'images/gym/inside.jpg', cat: 'shore', en: 'The gym nearby: free weights, racks and machines, open to the garden.', el: 'Το γυμναστήριο κοντά μας: βάρη, πάγκοι και μηχανήματα, ανοιχτά προς τον κήπο.' },
   { id: 'images/ebike-beach.jpg', cat: 'shore', en: 'An e-bike ride to the beach, Mount Athos on the horizon.', el: 'Με ηλεκτρικό ποδήλατο ως την παραλία, με το Άγιο Όρος στον ορίζοντα.' },
   { id: 'images/gym/evening.jpg', cat: 'shore', en: 'The gym in the evening, lit up under the pines.', el: 'Το γυμναστήριο το βράδυ, φωτισμένο κάτω από τα πεύκα.' },
@@ -966,7 +967,7 @@ const GALLERY = [
 
 const TABS = {
   pool: {
-    img: { one: 'images/one/terrace-pool.jpg', two: 'images/two/balcony-pool.jpg', three: 'images/three/pool.jpg' },
+    img: { one: 'images/one/terrace-pool.jpg', two: 'images/two/balcony-view.jpg', three: 'images/three/balcony-pool.jpg' },
     en: { t: 'Pool & Balcony', b: 'The pool sits right below the balconies, ringed by olive trees: cool in the morning, warm by late afternoon, and shared with only a handful of guests. From your balcony the view runs over the olives to the bay: made for your morning coffee, a long lunch, or a glass of wine as the sun goes down.', s: ['Outdoor pool, shared with a few guests (May–October)', 'Sea & garden view', 'Shade by the pool', 'Balcony with a view of the bay'] },
     el: { t: 'Πισίνα & Μπαλκόνι', b: 'Η πισίνα βρίσκεται ακριβώς κάτω από τα μπαλκόνια, ανάμεσα σε ελιές: δροσερή το πρωί, ζεστή αργά το απόγευμα, και τη μοιράζεστε με λίγους μόνο επισκέπτες. Από το μπαλκόνι σας η θέα απλώνεται πάνω από τις ελιές ως τον κόλπο: ιδανική για τον πρωινό σας καφέ, ένα χαλαρό γεύμα ή ένα ποτήρι κρασί καθώς πέφτει ο ήλιος.', s: ['Εξωτερική πισίνα, κοινή με λίγους επισκέπτες (Μάιος–Οκτώβριος)', 'Θέα θάλασσα & κήπο', 'Σκιά δίπλα στην πισίνα', 'Μπαλκόνι με θέα στον κόλπο'] }
   },
@@ -976,12 +977,12 @@ const TABS = {
     el: { t: 'Κρεβάτι', b: 'Βαμβακερά σεντόνια, σκουρόχρωμα παντζούρια για τον μεσημεριανό ύπνο, και ηχομόνωση ώστε να ακούτε μόνο τα τζιτζίκια.', s: { one: ['Δύο υπνοδωμάτια, το καθένα με διπλό κρεβάτι, και καναπές-κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός & ανεμιστήρας', 'Ηχομόνωση', 'Διαμπερές, με παράθυρα και στις δύο πλευρές'], two: ['Διπλό κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός & ανεμιστήρας', 'Ηχομόνωση'], three: ['Διπλό κρεβάτι + καναπές-κρεβάτι', 'Λευκά είδη & πετσέτες', 'Κλιματισμός & ανεμιστήρας', 'Ηχομόνωση', 'Διαμπερές, με παράθυρα και στις δύο πλευρές'] } }
   },
   kitchen: {
-    img: { one: 'images/one/kitchen.jpg', two: 'images/two/kitchenette.jpg', three: 'images/two/open-plan.jpg' },
+    img: { one: 'images/one/kitchen.jpg', two: 'images/two/kitchenette.jpg', three: 'images/three/open-plan.jpg' },
     en: { t: 'Kitchen', b: 'Everything for breakfast on the balcony and an easy dinner in: coffee machine, kettle, fridge, and the basics. Sailor One has a full kitchen with an oven. The village bakery opens early.', s: ['Coffee machine', 'Kettle', 'Fridge', 'Cookware & tableware'] },
     el: { t: 'Κουζίνα', b: 'Ό,τι χρειάζεστε για πρωινό στο μπαλκόνι και ένα απλό βραδινό: καφετιέρα, βραστήρας, ψυγείο και τα βασικά. Το Sailor One έχει πλήρη κουζίνα με φούρνο. Ο φούρνος του χωριού ανοίγει νωρίς.', s: ['Καφετιέρα', 'Βραστήρας', 'Ψυγείο', 'Σκεύη & πιάτα'] }
   },
   details: {
-    img: { one: 'images/one/living.jpg', two: 'images/two/living-area.jpg', three: 'images/three/balcony.jpg' },
+    img: { one: 'images/one/living.jpg', two: 'images/two/bed-balcony.jpg', three: 'images/three/living-area.jpg' },
     en: { t: 'Details', b: 'The small things that make a week easy.', s: ['Free private parking', 'Fast Wi-Fi', 'Air-conditioning & fan in every room', 'Shared washing machine', 'Gym nearby', 'Flat-screen TV', 'Non-smoking', 'Check-in 15:00–18:00', 'Check-out by 11:00'] },
     el: { t: 'Λεπτομέρειες', b: 'Τα μικρά που κάνουν μια εβδομάδα εύκολη.', s: ['Δωρεάν ιδιωτικό πάρκινγκ', 'Γρήγορο Wi-Fi', 'Κλιματισμός & ανεμιστήρας σε κάθε δωμάτιο', 'Κοινόχρηστο πλυντήριο ρούχων', 'Γυμναστήριο κοντά', 'Τηλεόραση', 'Μη καπνιστές', 'Check-in 15:00–18:00', 'Check-out έως 11:00'] }
   }
