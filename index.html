@@ -308,7 +308,7 @@
     </a>
 
     <p class="mt-6 text-[13px] md:text-[14px] text-linen/85 flex flex-wrap gap-x-3 gap-y-1 items-center" data-i18n="hero.value">
-      <span><i data-lucide="shield-check" class="inline w-4 h-4 -mt-0.5 mr-1 text-brass"></i>Booking direct: <strong class="font-semibold text-linen">10% below platforms</strong></span><span class="opacity-40">·</span><span>Welcome basket on arrival</span><span class="opacity-40">·</span><span>Reply within 2 hours</span>
+      <span><i data-lucide="shield-check" class="inline w-4 h-4 -mt-0.5 mr-1 text-brass"></i><strong class="font-semibold text-linen">Book direct</strong> with the owners</span><span class="opacity-40">·</span><span>Welcome basket on arrival</span><span class="opacity-40">·</span><span>Reply within 2 hours</span>
     </p>
   </div>
   <div class="relative wrap pb-6 hidden md:flex justify-between items-end text-linen/60">
@@ -506,8 +506,8 @@
   <div class="wrap relative grid lg:grid-cols-12 gap-14 lg:gap-10 items-start">
     <div class="lg:col-span-5">
       <p class="label text-linen/60 reveal">Log 05 · <span data-i18n="dir.label">Direct</span></p>
-      <h2 class="h2 mt-6 reveal" data-d="1" data-i18n="dir.h">Same suite. <em>Better terms.</em></h2>
-      <p class="mt-8 text-linen/70 text-[18px] max-w-[40ch] reveal" data-d="2" data-i18n="dir.intro">Platforms take a cut of every night. When you book with us, that money stays with you.</p>
+      <h2 class="h2 mt-6 reveal" data-d="1" data-i18n="dir.h">Same suite. <em>A personal touch.</em></h2>
+      <p class="mt-8 text-linen/70 text-[18px] max-w-[40ch] reveal" data-d="2" data-i18n="dir.intro">Book with us and you deal with the owners directly, from the first message to the day you leave.</p>
       <figure class="mt-12 unveil hidden lg:block">
         <div class="aspect-[4/3] overflow-hidden rounded-[4px]"><img loading="lazy" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1607460877653-8dce31d9857c?auto=format&fit=crop&w=1000&q=80" alt="A small pine-covered islet in calm water"></div>
       </figure>
@@ -517,11 +517,6 @@
       <div class="mt-6 text-[15px]">
         <div class="grid grid-cols-[1.1fr_1fr_1fr] gap-4 pb-4 border-b border-linen/20 label text-linen/60">
           <span></span><span data-i18n="dir.col1">Platforms</span><span class="text-linen" data-i18n="dir.col2">Direct</span>
-        </div>
-        <div class="grid grid-cols-[1.1fr_1fr_1fr] gap-4 py-5 border-b border-linen/15 items-baseline">
-          <span class="text-linen/60" data-i18n="dir.r1">Price</span>
-          <span class="text-linen/70" data-i18n="dir.r1a">Platform price plus service fees</span>
-          <span class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-brass"></i><span data-i18n="dir.r1b">10% lower, straight from the owners</span></span>
         </div>
         <div class="grid grid-cols-[1.1fr_1fr_1fr] gap-4 py-5 border-b border-linen/15">
           <span class="text-linen/60" data-i18n="dir.r2">Changing dates</span>
@@ -856,7 +851,7 @@ const EL = {
   'hero.arrival':'Άφιξη','hero.eyebrow':'Μικρός ξενώνας δίπλα στην πισίνα · Βουρβουρού, Σιθωνία',
   'hero.h1':'Σκιά από πεύκα, αλμύρα, και <em>εννέα μικρά νησιά</em> για πρωινή θέα.',
   'hero.sub':'Τρεις φωτεινές σουίτες με μπαλκόνι πάνω από μια ήσυχη πισίνα, λίγα λεπτά με τα πόδια πάνω από τον πιο ήρεμο κόλπο της Χαλκιδικής.',
-  'hero.value':'<span><i data-lucide="shield-check" class="inline w-4 h-4 -mt-0.5 mr-1 text-brass"></i>Απευθείας κράτηση: <strong class="font-semibold text-linen">10% χαμηλότερα από τις πλατφόρμες</strong></span><span class="opacity-40">·</span><span>Καλάθι καλωσορίσματος</span><span class="opacity-40">·</span><span>Απάντηση εντός 2 ωρών</span>',
+  'hero.value':'<span><i data-lucide="shield-check" class="inline w-4 h-4 -mt-0.5 mr-1 text-brass"></i><strong class="font-semibold text-linen">Απευθείας κράτηση</strong> με τους ιδιοκτήτες</span><span class="opacity-40">·</span><span>Καλάθι καλωσορίσματος</span><span class="opacity-40">·</span><span>Απάντηση εντός 2 ωρών</span>',
   'hero.scroll':'Κύλιση',
   'bar.suite':'Σουίτα','bar.either':'Όποια είναι διαθέσιμη','bar.in':'Άφιξη','bar.out':'Αναχώρηση','bar.guests':'Επισκέπτες','bar.cta':'Δείτε διαθεσιμότητα',
   'place.label':'Το μέρος',
@@ -874,8 +869,8 @@ const EL = {
   'gal.label':'Το φως','gal.h':'Τα πρωινά εδώ είναι <em>μπλε και πράσινα</em> μέχρι τις δέκα.','gal.all':'Όλες','gal.shore':'Γύρω μας',
   'in.label':'Μέσα','in.h':'Αρκετά μικρό για να νιώθεις <em>μόνος.</em> Φτιαγμένο για αργές, μεγάλες μέρες.',
   'tab.pool':'Πισίνα &amp; Μπαλκόνι','tab.bed':'Κρεβάτι','tab.kitchen':'Κουζίνα','tab.details':'Λεπτομέρειες',
-  'dir.label':'Απευθείας','dir.h':'Ίδια σουίτα. <em>Καλύτεροι όροι.</em>','dir.intro':'Οι πλατφόρμες κρατούν ποσοστό από κάθε βράδυ. Όταν κλείνετε σε εμάς, αυτό το ποσό μένει σε εσάς.',
-  'dir.th':'Απευθείας κράτηση ή πλατφόρμες','dir.col1':'Πλατφόρμες','dir.col2':'Απευθείας','dir.r1':'Τιμή','dir.r1a':'Τιμή πλατφόρμας συν χρεώσεις','dir.r1b':'10% χαμηλότερα, απευθείας από τους ιδιοκτήτες','dir.r2':'Αλλαγή ημερομηνιών','dir.r2a':'Εξαρτάται από την τιμή που κλείσατε','dir.r2b':'Κάνουμε ό,τι μπορούμε να μεταφέρουμε τη διαμονή σας','dir.r3':'Καλάθι καλωσορίσματος','dir.r3b':'Περιλαμβάνεται','dir.r4':'Ώρα check-in','dir.r4a':'Σταθερό ωράριο','dir.r4b':'Ευέλικτο κατόπιν αιτήματος','dir.r5':'Με ποιον μιλάτε','dir.r5a':'Τηλεφωνικό κέντρο','dir.r5b':'Ο οικοδεσπότης, στο WhatsApp',
+  'dir.label':'Απευθείας','dir.h':'Ίδια σουίτα. <em>Πιο προσωπικά.</em>','dir.intro':'Κλείνοντας απευθείας, μιλάτε με τους ιδιοκτήτες από το πρώτο μήνυμα μέχρι την ημέρα που φεύγετε.',
+  'dir.th':'Απευθείας κράτηση ή πλατφόρμες','dir.col1':'Πλατφόρμες','dir.col2':'Απευθείας','dir.r2':'Αλλαγή ημερομηνιών','dir.r2a':'Εξαρτάται από την τιμή που κλείσατε','dir.r2b':'Κάνουμε ό,τι μπορούμε να μεταφέρουμε τη διαμονή σας','dir.r3':'Καλάθι καλωσορίσματος','dir.r3b':'Περιλαμβάνεται','dir.r4':'Ώρα check-in','dir.r4a':'Σταθερό ωράριο','dir.r4b':'Ευέλικτο κατόπιν αιτήματος','dir.r5':'Με ποιον μιλάτε','dir.r5a':'Τηλεφωνικό κέντρο','dir.r5b':'Ο οικοδεσπότης, στο WhatsApp',
   'dir.foot':'Καλέστε ή στείλτε μας μήνυμα και θα σας πούμε την ακριβή τιμή για τις ημερομηνίες σας.',
   'stay.label':'Σχεδιάστε τη διαμονή','stay.h':'Διαλέξτε ημερομηνίες <em>και μιλήστε μαζί μας</em> απευθείας.',
   'cal.hint':'Πατήστε την άφιξη και μετά την αναχώρηση.','cal.avail':'Διαθέσιμο','cal.booked':'Κλεισμένο','cal.high':'Υψηλή περίοδος','cal.min':'Ελάχιστη διαμονή 3 βράδια','cal.clear':'Καθαρισμός',
@@ -935,7 +930,7 @@ const GALLERY = [
   { id: 'images/one/terrace-detail.jpg', cat: 'one', en: 'Breakfast on Sailor One’s terrace, the bay over the glass.', el: 'Πρωινό στη βεράντα του Sailor One, με τον κόλπο πέρα από το τζάμι.' },
   { id: 'images/three/living-area.jpg', cat: 'three', en: 'Sailor Three’s living area opens onto the balcony.', el: 'Το καθιστικό του Sailor Three ανοίγει στο μπαλκόνι.' },
   { id: 'images/one/lounge.jpg', cat: 'one', en: 'Sailor One’s lounge: the sofa opens into a 140 × 200 bed.', el: 'Το σαλόνι του Sailor One: ο καναπές γίνεται κρεβάτι 140×200.' },
-  { id: 'images/three/sofa-bed.jpg', cat: 'three', en: 'Sailor Three: a corner sofa by the balcony doors.', el: 'Sailor Three: γωνιακός καναπές δίπλα στην μπαλκονόπορτα.' },
+  { id: 'images/three/sofa-bed.jpg', cat: 'three', en: 'Sailor Three.', el: 'Sailor Three.' },
   { id: 'images/karydi.jpg', cat: 'shore', en: 'Karydi, six minutes away: smooth white rock and pale sand.', el: 'Το Καρύδι, έξι λεπτά μακριά: λευκοί βράχοι και ανοιχτόχρωμη άμμος.' },
   { id: 'images/one/kitchen.jpg', cat: 'one', en: 'Sailor One’s full kitchen: oven, fridge-freezer, microwave, coffee.', el: 'Η πλήρης κουζίνα του Sailor One: φούρνος, ψυγειοκαταψύκτης, μικροκύματα, καφές.' },
   { id: 'images/two/kitchenette.jpg', cat: 'two', en: 'Sailor Two’s kitchenette: coffee machine, kettle, fridge.', el: 'Η κουζινούλα του Sailor Two: καφετιέρα, βραστήρας, ψυγείο.' },
@@ -944,20 +939,20 @@ const GALLERY = [
   { id: 'images/ormos-panagias.jpg', cat: 'shore', en: 'Ormos Panagias from above, 15 minutes away: turquoise water, the harbour, and the boats to Mount Athos.', el: 'Ο Όρμος Παναγιάς από ψηλά, 15 λεπτά μακριά: τιρκουάζ νερά, το λιμανάκι και τα καραβάκια για το Άγιο Όρος.' },
   { id: 'images/three/kitchenette.jpg', cat: 'three', en: 'Sailor Three’s kitchenette: two hobs, kettle and coffee.', el: 'Η κουζινούλα του Sailor Three: δύο εστίες, βραστήρας και καφές.' },
   { id: 'images/one/bedroom-two.jpg', cat: 'one', en: 'Sailor One, bedroom two: fresh linen and towels laid out.', el: 'Sailor One, δεύτερο υπνοδωμάτιο: φρέσκα σεντόνια και πετσέτες.' },
-  { id: 'images/two/bed-balcony.jpg', cat: 'two', en: 'Sailor Two: the bed faces the balcony doors.', el: 'Sailor Two: το κρεβάτι βλέπει προς την μπαλκονόπορτα.' },
+  { id: 'images/two/bed-balcony.jpg', cat: 'two', en: 'Sailor Two.', el: 'Sailor Two.' },
   { id: 'images/three/living.jpg', cat: 'three', en: 'Sailor Three: one large open-plan space, with a corner sofa and a 140 × 200 bed.', el: 'Sailor Three: ένας μεγάλος ενιαίος χώρος, με γωνιακό καναπέ και κρεβάτι 140×200.' },
-  { id: 'images/two/bathroom.jpg', cat: 'two', en: 'Sailor Two: marble bathroom with a walk-in shower.', el: 'Sailor Two: μαρμάρινο μπάνιο με ντουζιέρα χωρίς σκαλοπάτι.' },
+  { id: 'images/two/bathroom.jpg', cat: 'two', en: 'Sailor Two.', el: 'Sailor Two.' },
   { id: '1526420420164-b4ae06c5f886', cat: 'shore', en: 'The bay after sunset.', el: 'Ο κόλπος μετά τη δύση.' },
-  { id: 'images/three/bathroom.jpg', cat: 'three', en: 'Sailor Three: stone-grey bathroom with a backlit mirror.', el: 'Sailor Three: μπάνιο σε γκρι της πέτρας με φωτιζόμενο καθρέφτη.' },
-  { id: 'images/three/shower.jpg', cat: 'three', en: 'Sailor Three: walk-in shower in grey stone.', el: 'Sailor Three: ντουζιέρα σε γκρι πέτρα, χωρίς σκαλοπάτι.' },
+  { id: 'images/three/bathroom.jpg', cat: 'three', en: 'Sailor Three.', el: 'Sailor Three.' },
+  { id: 'images/three/shower.jpg', cat: 'three', en: 'Sailor Three.', el: 'Sailor Three.' },
   { id: 'images/three/balcony.jpg', cat: 'three', en: 'Sailor Three: breakfast above the pool, olives all around.', el: 'Sailor Three: πρωινό πάνω από την πισίνα, με ελιές τριγύρω.' },
   { id: 'images/one/bedroom-balcony.jpg', cat: 'one', en: 'Sailor One: a bedroom that opens straight onto the terrace.', el: 'Sailor One: υπνοδωμάτιο που βγαίνει κατευθείαν στη βεράντα.' },
   { id: 'images/cove.jpg', cat: 'shore', en: 'One of the quiet coves along the Sithonia coast.', el: 'Ένας από τους ήσυχους κολπίσκους στις ακτές της Σιθωνίας.' },
   { id: 'images/common/view.jpg', cat: 'shore', en: 'The view from just next door.', el: 'Η θέα από δίπλα.' },
   { id: 'images/one/towels.jpg', cat: 'one', en: 'Fresh towels on every bed, the terrace just outside.', el: 'Φρέσκες πετσέτες σε κάθε κρεβάτι, με τη βεράντα ακριβώς έξω.' },
   { id: 'images/one/bed-sea-view.jpg', cat: 'one', en: 'Wake up to the bay: Sailor One’s bed looks straight out to the sea.', el: 'Ξυπνήστε με θέα τον κόλπο: το κρεβάτι του Sailor One βλέπει κατευθείαν στη θάλασσα.' },
-  { id: 'images/one/bedroom-ensuite.jpg', cat: 'one', en: 'Sailor One: a calm double bedroom with marble floors and its own bathroom.', el: 'Sailor One: ήρεμο διπλό υπνοδωμάτιο με μαρμάρινο δάπεδο και δικό του μπάνιο.' },
-  { id: 'images/one/shower-room.jpg', cat: 'one', en: 'Sailor One’s shower room in grey marble, towels ready.', el: 'Το μπάνιο του Sailor One σε γκρι μάρμαρο, με έτοιμες πετσέτες.' },
+  { id: 'images/one/bedroom-ensuite.jpg', cat: 'one', en: 'Sailor One.', el: 'Sailor One.' },
+  { id: 'images/one/shower-room.jpg', cat: 'one', en: 'Sailor One’s bathroom.', el: 'Το μπάνιο του Sailor One.' },
   { id: 'images/one/terrace-pool.jpg', cat: 'one', en: 'Sailor One’s terrace: the bay ahead, the pool just below.', el: 'Η βεράντα του Sailor One: ο κόλπος μπροστά, η πισίνα ακριβώς από κάτω.' },
   { id: 'images/gym/inside.jpg', cat: 'shore', en: 'The gym nearby: free weights, racks and machines, open to the garden.', el: 'Το γυμναστήριο κοντά μας: βάρη, πάγκοι και μηχανήματα, ανοιχτά προς τον κήπο.' },
   { id: 'images/ebike-beach.jpg', cat: 'shore', en: 'An e-bike ride to the beach, Mount Athos on the horizon.', el: 'Με ηλεκτρικό ποδήλατο ως την παραλία, με το Άγιο Όρος στον ορίζοντα.' },
