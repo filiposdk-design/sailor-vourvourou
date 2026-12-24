@@ -603,7 +603,6 @@
           <p class="mt-4 text-[13px] text-mist flex items-start gap-2"><i data-lucide="shield-check" class="w-4 h-4 mt-[3px] shrink-0 text-teal"></i><span data-i18n="sum.trust">Nothing to pay until we confirm · Reply within 2 hours</span></p>
           <p class="label text-mist mt-8" data-i18n="sum.owners">Or talk to the owners</p>
           <div id="sumContact" class="mt-2 border-t hair"></div>
-          <button type="button" id="reqEmail" class="link mt-5 text-[14px] text-mist hover:text-ink"><i data-lucide="mail" class="w-4 h-4"></i><span data-i18n="sum.email">Prefer email? Send your dates by email</span></button>
         </div>
       </aside>
     </div>
@@ -687,7 +686,7 @@
         <div class="unveil aspect-[4/3] overflow-hidden rounded-[4px]"><img loading="lazy" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1687956737469-7d3216f588f2?auto=format&fit=crop&w=900&q=80" alt="White rocks and turquoise water from above"></div>
         <p class="label text-mist mt-6" data-i18n="tip.k2">Insider · 02</p>
         <h3 class="h3 mt-3" data-i18n="tip2.t">Swim Karydi before nine</h3>
-        <p class="mt-4 text-mist" data-i18n="tip2.b">By midday Karydi fills up. At eight in the morning the rocks are warm, the water is glass, and you’ll share it with a few locals and their dogs.</p>
+        <p class="mt-4 text-mist" data-i18n="tip2.b">By midday Karydi fills up. At eight in the morning the rocks are warm, the water is glass, and you’ll share it with just a few locals.</p>
       </article>
       <article class="reveal" data-d="2">
         <div class="unveil aspect-[4/3] overflow-hidden rounded-[4px]"><img loading="lazy" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1768322264423-4b0adf0cf31b?auto=format&fit=crop&w=900&q=80" alt="Grilled fish and octopus with salad"></div>
@@ -784,7 +783,6 @@
           <li id="ftPhones" class="flex flex-col items-start gap-3"></li>
           <li><a href="#" data-wa-direct class="link"><i data-lucide="message-circle" class="w-4 h-4"></i><span>WhatsApp</span></a></li>
           <li><a href="#" data-viber-direct class="link"><i data-lucide="phone-call" class="w-4 h-4"></i><span>Viber</span></a></li>
-          <li><a href="#" id="ftMail" class="link"><i data-lucide="mail" class="w-4 h-4"></i><span id="ftMailTxt"></span></a></li>
           <li class="text-linen/70 flex gap-2"><i data-lucide="map-pin" class="w-4 h-4 mt-1 shrink-0"></i><span data-i18n="ft.addr">Vourvourou, 630 78, Sithonia, Halkidiki, Greece</span></li>
         </ul>
       </div>
@@ -824,7 +822,6 @@
 const CONFIG = {
   whatsapp: '306945188048',               // WhatsApp requests go to the first number
   phones: ['306945188048', '306946456745'],
-  email: 'stay@sailor-vourvourou.gr',      // [confirm]
   licenseTwo: '00003950502',               // Sailor Two AMA number
   // Booked ranges per suite: ['YYYY-MM-DD' arrival, 'YYYY-MM-DD' departure). Wire to iCal/PMS later.
   booked: { one: [], two: [], three: [] }
@@ -874,11 +871,11 @@ const EL = {
   'dir.foot':'Καλέστε ή στείλτε μας μήνυμα και θα σας πούμε την ακριβή τιμή για τις ημερομηνίες σας.',
   'stay.label':'Σχεδιάστε τη διαμονή','stay.h':'Διαλέξτε ημερομηνίες <em>και μιλήστε μαζί μας</em> απευθείας.',
   'cal.hint':'Πατήστε την άφιξη και μετά την αναχώρηση.','cal.avail':'Διαθέσιμο','cal.booked':'Κλεισμένο','cal.high':'Υψηλή περίοδος','cal.min':'Ελάχιστη διαμονή 3 βράδια','cal.clear':'Καθαρισμός',
-  'sum.title':'Η διαμονή σας','sum.cta':'Ρωτήστε στο WhatsApp','sum.owners':'Ή μιλήστε με τους ιδιοκτήτες','sum.trust':'Δεν πληρώνετε τίποτα πριν επιβεβαιώσουμε · Απάντηση εντός 2 ωρών','sum.email':'Προτιμάτε email; Στείλτε τις ημερομηνίες με email',
+  'sum.title':'Η διαμονή σας','sum.cta':'Ρωτήστε στο WhatsApp','sum.owners':'Ή μιλήστε με τους ιδιοκτήτες','sum.trust':'Δεν πληρώνετε τίποτα πριν επιβεβαιώσουμε · Απάντηση εντός 2 ωρών',
   'sh.label':'Η ακτή','sh.h':'Ό,τι αξίζει είναι <em>σε απόσταση είκοσι λεπτών.</em>','sh.intro':'Ο κόλπος της Βουρβουρού προστατεύεται από τον Διάπορο και τα νησάκια του, γι’ αυτό η θάλασσα είναι ήρεμη τις περισσότερες μέρες. Αυτές είναι οι αποστάσεις, και όσα λέμε στους φίλους μας.','sh.scale':'Κόλπος Βουρβουρού · όχι υπό κλίμακα',
   'tip.k':'Συμβουλή · 01','tip.k2':'Συμβουλή · 02','tip.k3':'Συμβουλή · 03',
   'tip1.t':'Πάρτε μόνοι σας μια βάρκα','tip1.b':'Τα μικρά σκάφη κάτω από 30 ίππους δεν χρειάζονται δίπλωμα. Νοικιάστε ένα για όλη τη μέρα, πηγαίνετε στην πίσω πλευρά του Διάπορου, και θα βρείτε ήσυχους κολπίσκους με ήρεμα, πεντακάθαρα νερά και κανέναν γύρω σας.',
-  'tip2.t':'Κολύμπι στο Καρύδι πριν τις εννιά','tip2.b':'Μέχρι το μεσημέρι το Καρύδι γεμίζει. Στις οχτώ το πρωί οι βράχοι είναι ζεστοί, το νερό γυαλί, και το μοιράζεστε με λίγους ντόπιους και τα σκυλιά τους.',
+  'tip2.t':'Κολύμπι στο Καρύδι πριν τις εννιά','tip2.b':'Μέχρι το μεσημέρι το Καρύδι γεμίζει. Στις οχτώ το πρωί οι βράχοι είναι ζεστοί, το νερό γυαλί, και το μοιράζεστε μόνο με λίγους ντόπιους.',
   'tip3.t':'Φάτε εκεί που δένουν οι ψαρόβαρκες','tip3.b':'Οι ταβέρνες δίπλα στο νερό σερβίρουν ό,τι ψάρεψαν το πρωί. Ψάρι ημέρας στα κάρβουνα, μια χωριάτικη, και ένα κανάτι τοπικό λευκό. Ρωτήστε μας ποια προτιμάμε αυτή την εβδομάδα.',
   'ex.label':'Επιπλέον','ex.h':'Προσθέστε κάτι <em>ακόμα</em> στην εβδομάδα.','ex.intro':'Προσθέστε ό,τι θέλετε στο αίτημα. Τα οργανώνουμε όλα πριν φτάσετε. Οι τιμές είναι ενδεικτικές και επιβεβαιώνονται με την κράτηση.',
   'host.label':'Σημειώσεις','host.h':'Ένα σημείωμα από <em>τον οικοδεσπότη σας.</em>',
@@ -898,8 +895,7 @@ const S = {
     empty: 'Choose your dates and send them to us. We’ll reply with availability and your rate.', minErr: n => `This period needs at least ${n} nights.`, closed: 'Closed for the season. We reopen in May.',
     extras: 'Extras', arrive: 'Arrive', depart: 'Depart', added: 'Added', add: 'Add to request',
     mbIdle: 'Call, WhatsApp or Viber', call: 'Call',
-    msg: d => d.a ? `Hello! I'd like to ask about ${d.suite} from ${d.a} to ${d.b} (${d.n} nights) for ${d.g} guests.${d.extras ? ` Extras: ${d.extras}.` : ''} Is it available, and what would the rate be?` : `Hello! I'd like to ask about availability at ${d.suite} for ${d.g} guests.`,
-    subject: d => d.a ? `Stay request — ${d.suite}, ${d.a}–${d.b}` : `Stay request — ${d.suite}`
+    msg: d => d.a ? `Hello! I'd like to ask about ${d.suite} from ${d.a} to ${d.b} (${d.n} nights) for ${d.g} guests.${d.extras ? ` Extras: ${d.extras}.` : ''} Is it available, and what would the rate be?` : `Hello! I'd like to ask about availability at ${d.suite} for ${d.g} guests.`
   },
   el: {
     adults: n => n === 1 ? '1 ενήλικας' : `${n} ενήλικες`, guests: n => n === 1 ? '1 άτομο' : `${n} άτομα`,
@@ -907,8 +903,7 @@ const S = {
     empty: 'Διαλέξτε ημερομηνίες και στείλτε τες μας. Θα σας απαντήσουμε για διαθεσιμότητα και τιμή.', minErr: n => `Αυτή η περίοδος θέλει τουλάχιστον ${n} βράδια.`, closed: 'Κλειστά για τη σεζόν. Ανοίγουμε ξανά τον Μάιο.',
     extras: 'Επιπλέον', arrive: 'Άφιξη', depart: 'Αναχώρηση', added: 'Προστέθηκε', add: 'Προσθήκη',
     mbIdle: 'Τηλέφωνο, WhatsApp ή Viber', call: 'Κλήση',
-    msg: d => d.a ? `Γεια σας! Θα ήθελα να ρωτήσω για το ${d.suite} από ${d.a} έως ${d.b} (${d.n} βράδια) για ${d.g} άτομα.${d.extras ? ` Επιπλέον: ${d.extras}.` : ''} Είναι διαθέσιμο και ποια είναι η τιμή;` : `Γεια σας! Θα ήθελα να ρωτήσω για διαθεσιμότητα στο ${d.suite} για ${d.g} άτομα.`,
-    subject: d => d.a ? `Αίτημα κράτησης — ${d.suite}, ${d.a}–${d.b}` : `Αίτημα κράτησης — ${d.suite}`
+    msg: d => d.a ? `Γεια σας! Θα ήθελα να ρωτήσω για το ${d.suite} από ${d.a} έως ${d.b} (${d.n} βράδια) για ${d.g} άτομα.${d.extras ? ` Επιπλέον: ${d.extras}.` : ''} Είναι διαθέσιμο και ποια είναι η τιμή;` : `Γεια σας! Θα ήθελα να ρωτήσω για διαθεσιμότητα στο ${d.suite} για ${d.g} άτομα.`
   }
 };
 
@@ -940,7 +935,7 @@ const GALLERY = [
   { id: 'images/three/kitchenette.jpg', cat: 'three', en: 'Sailor Three’s kitchenette: two hobs, kettle and coffee.', el: 'Η κουζινούλα του Sailor Three: δύο εστίες, βραστήρας και καφές.' },
   { id: 'images/one/bedroom-two.jpg', cat: 'one', en: 'Sailor One, bedroom two: fresh linen and towels laid out.', el: 'Sailor One, δεύτερο υπνοδωμάτιο: φρέσκα σεντόνια και πετσέτες.' },
   { id: 'images/two/bed-balcony.jpg', cat: 'two', en: 'Sailor Two.', el: 'Sailor Two.' },
-  { id: 'images/three/living.jpg', cat: 'three', en: 'Sailor Three: one large open-plan space, with a corner sofa and a 140 × 200 bed.', el: 'Sailor Three: ένας μεγάλος ενιαίος χώρος, με γωνιακό καναπέ και κρεβάτι 140×200.' },
+  { id: 'images/three/living.jpg', cat: 'three', en: 'Sailor Three: one large open-plan space, with a corner sofa that turns into a 140 × 200 bed.', el: 'Sailor Three: μεγάλος ενιαίος χώρος με γωνιακό καναπέ που γίνεται κρεβάτι 140×200.' },
   { id: 'images/two/bathroom.jpg', cat: 'two', en: 'Sailor Two.', el: 'Sailor Two.' },
   { id: '1526420420164-b4ae06c5f886', cat: 'shore', en: 'The bay after sunset.', el: 'Ο κόλπος μετά τη δύση.' },
   { id: 'images/three/bathroom.jpg', cat: 'three', en: 'Sailor Three.', el: 'Sailor Three.' },
@@ -1289,7 +1284,7 @@ function buildMsg() {
   const q = quote(), t = T(), ok = q && !q.short;
   const d = { suite: SUITES[state.suite].name, g: state.guests, a: ok ? fmtDate(state.start) : null, b: ok ? fmtDate(state.end) : null, n: ok ? q.n : 0,
     extras: ok && q.ex.length ? q.ex.map(e => XTXT[e.id][state.lang][0]).join(', ') : '' };
-  return { text: t.msg(d), subject: t.subject(d) };
+  return { text: t.msg(d) };
 }
 function renderContact() {
   const t = T(), m = buildMsg().text;
@@ -1305,11 +1300,9 @@ function renderContact() {
 function openExternal(url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
 function stayShort() { const q = quote(); if (q && q.short) { const c = $('#sumBody'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); return true; } return false; }
 $('#reqBtn').addEventListener('click', () => { if (stayShort()) return; saveStay(); openExternal(waLink(CONFIG.whatsapp, buildMsg().text)); });
-$('#reqEmail').addEventListener('click', () => { if (stayShort()) return; const m = buildMsg(); location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.text)}`; });
 $$('[data-wa-direct]').forEach(a => { a.href = waLink(CONFIG.whatsapp); a.target = '_blank'; a.rel = 'noopener'; });
 $$('[data-viber-direct]').forEach(a => { a.href = viberLink(CONFIG.whatsapp); });
 $$('[data-tel-direct]').forEach(a => { a.href = 'tel:+' + CONFIG.phones[0]; });
-$('#ftMail').href = `mailto:${CONFIG.email}`; $('#ftMailTxt').textContent = CONFIG.email;
 $('#ftPhones').innerHTML = CONFIG.phones.map(p => `<a href="tel:+${p}" class="link tnum"><i data-lucide="phone" class="w-4 h-4"></i><span>${fmtPhone(p)}</span></a>`).join('');
 $('#lic2').textContent = CONFIG.licenseTwo;
 
