@@ -1,0 +1,8 @@
+{
+  // Cloudflare deploy settings: serves this folder as a static site.
+  // .assetsignore limits what is published to index.html and images/.
+  "name": "sailor",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "assets": { "directory": "./" }
+}
