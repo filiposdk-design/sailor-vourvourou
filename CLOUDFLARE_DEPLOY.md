@@ -69,11 +69,11 @@ content and the WhatsApp button, exactly as before. Then add prices, the IBAN an
 
 ## Custom domain
 
-Add the domain to the same account, then add this to `wrangler.jsonc` and deploy:
+`sailorvourvourou.gr` is registered at Papaki. It reaches the site through two routes, `sailorvourvourou.gr/*` and
+`www.sailorvourvourou.gr/*` (sailor → Domains), which sit on top of the domain's proxied A and www records. Keep those two
+records **Proxied**. Keep the mail records (`imap`, `pop`, `smtp`, `autoconfig`, MX) **DNS only**, or email stops working.
 
-```jsonc
-"routes": [{ "pattern": "sailorvourvourou.gr", "custom_domain": true }]
-```
+At Papaki the nameservers must be `brian.ns.cloudflare.com` and `peaches.ns.cloudflare.com`.
 
 ## Optional
 
