@@ -1,5 +1,6 @@
 import { ApiError, json, newId, type AppEnv } from './lib.ts';
 
+const FOREVER = 'public, max-age=31536000, immutable';
 const MAX = 5 * 1024 * 1024;
 const EXT: Record<string, string> = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' };
 
@@ -36,14 +37,16 @@ export async function uploadMedia(req: Request, env: AppEnv): Promise<Response> 
 }
 
 /** Deletes an upload and its thumbnail, unless something on the site still uses it. */
-export async function deleteMedia(env: AppEnv, key: string): Promise<Response> {
+export async function deleteMedia(req: Request, env: AppEnv, key: string): Promise<Response> {
   if (!/^m\/[a-z0-9-]+\.(webp|jpg|png)$/.test(key) || key.includes('-thumb.')) throw new ApiError(422, 'bad_key');
   const used = await env.DB.prepare(`SELECT 1 FROM suites WHERE instr(COALESCE(cover_image_json,''), ?1) OR instr(gallery_json, ?1)
     UNION SELECT 1 FROM local_guide WHERE instr(COALESCE(image_json,''), ?1)
     UNION SELECT 1 FROM site_settings WHERE instr(public_settings_json, ?1) LIMIT 1`).bind(key).first();
   if (used) throw new ApiError(409, 'photo_in_use');
   const stem = key.replace(/\.\w+$/, '-thumb.');
-  await env.MEDIA.delete([key, ...Object.values(EXT).map(e => stem + e)]);
+  const files = [key, ...Object.values(EXT).map(e => stem + e)];
+  await env.MEDIA.delete(files);
+  await Promise.all(files.map(f => caches.default.delete(new URL('/media/' + f, req.url).toString())));
   return json({ ok: true });
 }
 
@@ -53,14 +56,19 @@ export async function serveMedia(req: Request, env: AppEnv, ctx: ExecutionContex
   if (!/^m\/[a-z0-9-]+\.(webp|jpg|png)$/.test(key)) throw new ApiError(404, 'not_found');
   const cacheKey = new Request(new URL(path, req.url).toString());
   const plain = req.method === 'GET' && !req.headers.has('If-None-Match');
-  if (plain) { const hit = await caches.default.match(cacheKey); if (hit) return hit; }
+  if (plain) { const hit = await caches.default.match(cacheKey); if (hit) { const h = new Headers(hit.headers); h.set('Cache-Control', FOREVER); return new Response(hit.body, { headers: h }); } }
   const obj = await env.MEDIA.get(key, { onlyIf: req.headers });
   if (!obj) throw new ApiError(404, 'not_found');
-  const headers = new Headers({ ETag: obj.httpEtag, 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' });
+  const headers = new Headers({ ETag: obj.httpEtag, 'Cache-Control': FOREVER, 'X-Content-Type-Options': 'nosniff' });
   obj.writeHttpMetadata(headers);
   if (!('body' in obj)) return new Response(null, { status: 304, headers });
   headers.set('Content-Length', String(obj.size));
   const res = new Response(req.method === 'HEAD' ? null : obj.body, { headers });
-  if (plain) ctx.waitUntil(caches.default.put(cacheKey, res.clone()));
+  if (plain) {
+    // Browsers may keep a photo for a year, but our edge copy lasts a day, so a deleted photo disappears everywhere.
+    const copy = new Response(res.clone().body, { headers });
+    copy.headers.set('Cache-Control', 'public, max-age=86400');
+    ctx.waitUntil(caches.default.put(cacheKey, copy));
+  }
   return res;
 }

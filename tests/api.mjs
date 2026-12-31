@@ -100,6 +100,7 @@ await call('PATCH', '/api/admin/suites/two', { gallery: [...two.gallery, up.data
 ok('photo in use kept', (await call('DELETE', '/api/admin/media/' + encodeURIComponent(up.data.key))).status === 409);
 await call('PATCH', '/api/admin/suites/two', { gallery: two.gallery });
 ok('photo removed', (await call('DELETE', '/api/admin/media/' + encodeURIComponent(up.data.key))).status === 200);
+ok('deleted photo leaves the cache', (await call('GET', '/media/' + up.data.key)).status === 404);
 ok('path tricks', (await call('GET', '/media/..%2f..%2fsecrets')).status === 404);
 
 // Guide trash

@@ -19,5 +19,5 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   process.stderr.write('Password (at least 12 characters, not shown while typing): ');
   const pw = await ask('');
   if (pw.length < 12) { console.error('Please use at least 12 characters.'); process.exit(1); }
-  console.log(await hashPassword(pw));
+  console.log(await hashPassword(pw, Number(process.argv[2]) || undefined));
 }

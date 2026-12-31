@@ -1,7 +1,7 @@
 import data from './seed-data.json';
 import { bumpVersion, nowIso, todayAthens, type AppEnv } from './lib.ts';
 
-const HI = { en: 'Hello {name},', el: 'Γεια σας {name},' };
+const HI = { en: 'Hello {name},', el: 'Γεια σας,' };
 // Message templates. A line whose {token} has no value yet is left out when the message is written.
 const TEMPLATES = {
   quote: {

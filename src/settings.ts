@@ -24,7 +24,7 @@ const iban = (v: unknown, f: string) => {
 
 type Fields = Record<string, (v: unknown, f: string) => unknown>;
 export const PUBLIC_FIELDS: Fields = {
-  seasonBanner: (v, f) => ({ enabled: obj(v).enabled === true, textEn: s(90)(obj(v).textEn, f), textEl: s(90)(obj(v).textEl, f) }),
+  seasonBanner: (v, f) => ({ enabled: obj(v).enabled === true, textEn: s(60)(obj(v).textEn, f), textEl: s(60)(obj(v).textEl, f) }),
   directBookingPerkEn: s(60), directBookingPerkEl: s(60),
   showManualBlocksOnSite: v => v === true,
   checkInTime: s(20), checkOutTime: s(20), poolHours: s(40),

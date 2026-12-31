@@ -170,7 +170,7 @@ export async function adminRoute(req: Request, env: AppEnv, path: string): Promi
   if (route === 'GET state') return state(env);
   if (route === 'POST seed') return json(await seed(env));
   if (route === 'POST media') return uploadMedia(req, env);
-  if (head === 'media' && req.method === 'DELETE') return deleteMedia(env, decodeURIComponent(path.slice('media/'.length)));
+  if (head === 'media' && req.method === 'DELETE') return deleteMedia(req, env, decodeURIComponent(path.slice('media/'.length)));
   if (route === 'POST rates/copy-year') return copyYear(req, env);
   if (head === 'settings' && req.method === 'PUT' && (id === 'public' || id === 'private')) return saveSettings(req, env, id);
   if (Object.hasOwn(TABLES, head) && extra === undefined) return crud(req, env, TABLES[head]!, id, new URL(req.url).searchParams.get('force') === '1');

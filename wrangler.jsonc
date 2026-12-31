@@ -3,6 +3,8 @@
   // One Worker serves everything: the website and /admin (static files in public/),
   // the API under /api/*, and uploaded photos under /media/*.
   "name": "sailor",
+  // The Sailor client's Cloudflare account. Commands refuse to run against any other login.
+  "account_id": "561d3a2d85623a249b40f8df6e742dbe",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-15",
   "workers_dev": true,

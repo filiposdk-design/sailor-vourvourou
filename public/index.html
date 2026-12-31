@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sailor · Vourvourou</title>
+<meta name="description" content="Three bright suites with balconies over a quiet pool, a short walk above the calmest bay in Halkidiki.">
+<script type="application/ld+json" id="ld">
+{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Sailor","description":"Three bright suites with balconies over a quiet pool, a short walk above the calmest bay in Halkidiki.","telephone":["+306945188048","+306946456745"],"address":{"@type":"PostalAddress","addressLocality":"Vourvourou, Sithonia","addressRegion":"Halkidiki","postalCode":"63078","addressCountry":"GR"},"checkinTime":"15:00","checkoutTime":"11:00","petsAllowed":false,"numberOfRooms":3}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -36,6 +40,7 @@
     --hair:rgba(24,34,29,.12); --hair-light:rgba(243,238,228,.18);
     --ease:cubic-bezier(0.16,1,0.3,1);
   }
+  [hidden]{display:none!important}
   html,body{overflow-x:clip}
   html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
   body{background:var(--linen);color:var(--ink);font-family:"DM Sans",Commissioner,system-ui,sans-serif;font-size:clamp(16px,1.05vw,18px);line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -263,11 +268,12 @@
 <!-- ═══════════ 01 · HERO ═══════════ -->
 <section class="relative min-h-[100svh] flex flex-col justify-end overflow-hidden bg-ink text-linen" aria-label="Welcome">
   <div class="absolute inset-0">
-    <img class="kenburns w-full h-full object-cover" src="https://images.unsplash.com/photo-1631260513127-96af176d3fbb?auto=format&fit=crop&w=2000&q=80" srcset="https://images.unsplash.com/photo-1631260513127-96af176d3fbb?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1631260513127-96af176d3fbb?auto=format&fit=crop&w=1400&q=80 1400w, https://images.unsplash.com/photo-1631260513127-96af176d3fbb?auto=format&fit=crop&w=2000&q=80 2000w" sizes="100vw" alt="Aerial view of pine forest meeting turquoise water on the Sithonia coast" fetchpriority="high">
+    <img id="heroImg" class="kenburns w-full h-full object-cover" src="https://images.unsplash.com/photo-1631260513127-96af176d3fbb?auto=format&fit=crop&w=2000&q=80" srcset="https://images.unsplash.com/photo-1631260513127-96af176d3fbb?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1631260513127-96af176d3fbb?auto=format&fit=crop&w=1400&q=80 1400w, https://images.unsplash.com/photo-1631260513127-96af176d3fbb?auto=format&fit=crop&w=2000&q=80 2000w" sizes="100vw" alt="Aerial view of pine forest meeting turquoise water on the Sithonia coast" fetchpriority="high">
     <div class="absolute inset-0 hero-scrim"></div>
   </div>
-  <div class="absolute inset-x-0 top-[96px] md:top-[112px] wrap flex justify-end pointer-events-none">
-    <p class="label text-linen/75 text-right leading-6">40.19° N · 23.79° E<br><span class="opacity-70">Log 01 / <span data-i18n="hero.arrival">Arrival</span></span></p>
+  <div class="absolute inset-x-0 top-[96px] md:top-[112px] wrap flex justify-end gap-4 items-start pointer-events-none">
+    <p id="seasonBanner" hidden class="glass mr-auto rounded-[14px] px-4 py-2 text-[13px] md:text-[14px] leading-snug max-w-[34ch]"></p>
+    <p class="shrink-0 label text-linen/75 text-right leading-6">40.19° N · 23.79° E<br><span class="opacity-70">Log 01 / <span data-i18n="hero.arrival">Arrival</span></span></p>
   </div>
 
   <div class="relative wrap pt-40 pb-8 md:pb-12 hero-in">
@@ -365,12 +371,12 @@
 
     <div class="mt-16 md:mt-20 grid md:grid-cols-2 lg:grid-cols-3 gap-14 md:gap-x-8 lg:gap-x-10">
       <!-- Sailor One -->
-      <article class="reveal">
+      <article data-card="one" class="reveal">
         <div class="unveil aspect-[4/5] overflow-hidden rounded-[4px] relative">
           <img loading="lazy" class="w-full h-full object-cover" src="images/one/terrace-pool.jpg" alt="Sailor One: the terrace, with the bay ahead and the pool below">
           <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s1.tag">For up to five</span>
         </div>
-        <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap">Sailor One</h3>
+        <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap" data-i18n="s1.name">Sailor One</h3>
         <p class="mt-5 text-[17px] max-w-[42ch]" data-i18n="s1.line">Two bedrooms, a living room with a full kitchen, and a sea-view terrace above the pool. Cross-ventilated, so the breeze flows right through. Room for the whole family.</p>
         <ul class="mt-6 grid grid-cols-2 border-t hair text-[14px]">
           <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s1.sp1">Up to 5 guests</span></li>
@@ -378,44 +384,47 @@
           <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="bed-double" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s1.sp3">2 double beds + sofa bed</span></li>
           <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="waves" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="sp.pool">Outdoor pool</span></li>
         </ul>
+        <p data-note hidden class="mt-4 text-[14px] text-teal"></p>
         <div class="mt-7 flex flex-wrap gap-3">
           <button type="button" class="btn btn-ink" data-reserve="one"><span data-i18n="cta.reserve">Reserve</span><i data-lucide="arrow-right" class="arrow"></i></button>
           <button type="button" class="btn btn-line" data-inside="one" data-i18n="cta.inside">Look inside</button>
         </div>
       </article>
       <!-- Sailor Two -->
-      <article class="reveal md:mt-24" data-d="2">
+      <article data-card="two" class="reveal md:mt-24" data-d="2">
         <div class="unveil aspect-[4/5] overflow-hidden rounded-[4px] relative">
           <img loading="lazy" class="w-full h-full object-cover" src="images/two/balcony-view.jpg" alt="Sailor Two: the balcony looking down on the pool and the sea">
           <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s2.tag">For two</span>
         </div>
-        <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap">Sailor Two</h3>
+        <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap" data-i18n="s2.name">Sailor Two</h3>
         <p class="mt-5 text-[17px] max-w-[42ch]" data-i18n="s2.line">A bright studio for two, with a balcony over the pool and a strip of sea beyond the olives.</p>
         <ul class="mt-6 grid grid-cols-2 border-t hair text-[14px]">
           <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s2.sp1">2 adults</span></li>
-          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="square-dashed" class="w-4 h-4 text-mist shrink-0"></i><span>25 m²</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="square-dashed" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s2.sp2">25 m²</span></li>
           <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="bed-double" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s2.sp3">Double bed</span></li>
           <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="waves" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="sp.pool">Outdoor pool</span></li>
         </ul>
+        <p data-note hidden class="mt-4 text-[14px] text-teal"></p>
         <div class="mt-7 flex flex-wrap gap-3">
           <button type="button" class="btn btn-ink" data-reserve="two"><span data-i18n="cta.reserve">Reserve</span><i data-lucide="arrow-right" class="arrow"></i></button>
           <button type="button" class="btn btn-line" data-inside="two" data-i18n="cta.inside">Look inside</button>
         </div>
       </article>
       <!-- Sailor Three -->
-      <article class="reveal lg:mt-12" data-d="3">
+      <article data-card="three" class="reveal lg:mt-12" data-d="3">
         <div class="unveil aspect-[4/5] overflow-hidden rounded-[4px] relative">
           <img loading="lazy" class="w-full h-full object-cover" src="images/three/balcony-pool.jpg" alt="Sailor Three: the view from the balcony over the pool and olives to the bay">
           <span class="absolute top-4 left-4 label bg-linen/90 text-ink rounded-full px-3 py-2" data-i18n="s3.tag">For up to three</span>
         </div>
-        <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap">Sailor Three</h3>
+        <h3 class="display text-[clamp(2.9rem,4.4vw,4.4rem)] leading-[.9] mt-8 whitespace-nowrap" data-i18n="s3.name">Sailor Three</h3>
         <p class="mt-5 text-[17px] max-w-[42ch]" data-i18n="s3.line">A little more room, with a sofa bed for a third guest, a balcony over the pool and the bay on the horizon. Cross-ventilated, so the breeze flows right through.</p>
         <ul class="mt-6 grid grid-cols-2 border-t hair text-[14px]">
           <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s3.sp1">Up to 3 guests</span></li>
-          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="square-dashed" class="w-4 h-4 text-mist shrink-0"></i><span>35 m²</span></li>
+          <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="square-dashed" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s3.sp2">35 m²</span></li>
           <li class="py-3 border-b hair flex items-center gap-2"><i data-lucide="bed-double" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="s3.sp3">Double + sofa bed</span></li>
           <li class="py-3 border-b hair flex items-center gap-2 pl-4 border-l"><i data-lucide="waves" class="w-4 h-4 text-mist shrink-0"></i><span data-i18n="sp.pool">Outdoor pool</span></li>
         </ul>
+        <p data-note hidden class="mt-4 text-[14px] text-teal"></p>
         <div class="mt-7 flex flex-wrap gap-3">
           <button type="button" class="btn btn-ink" data-reserve="three"><span data-i18n="cta.reserve">Reserve</span><i data-lucide="arrow-right" class="arrow"></i></button>
           <button type="button" class="btn btn-line" data-inside="three" data-i18n="cta.inside">Look inside</button>
@@ -581,10 +590,10 @@
           </div>
           <div id="cal" class="mt-6 grid md:grid-cols-2 gap-10"></div>
           <div class="mt-8 pt-5 border-t hair flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-mist">
-            <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-ink/40"></span><span data-i18n="cal.avail">Available</span></span>
-            <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-ink/10"></span><span class="line-through" data-i18n="cal.booked">Booked</span></span>
+            <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-ink/40"></span><span data-i18n="cal.avail">Open dates</span></span>
+            <span id="legendBooked" hidden class="items-center gap-2"><span class="w-3 h-3 rounded-full bg-ink/10 inline-block mr-2"></span><span class="line-through" data-i18n="cal.booked">Booked</span></span>
             <span class="flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-brass"></span><span data-i18n="cal.high">High season</span></span>
-            <span class="label ml-auto" data-i18n="cal.min">Minimum stay 3 nights</span>
+            <span class="label ml-auto" id="calMin" data-i18n="cal.min">Minimum stay 3 nights</span>
           </div>
           <button type="button" id="calClear" class="link mt-5 text-[14px]" data-i18n="cal.clear">Clear dates</button>
         </div>
@@ -599,6 +608,23 @@
           </div>
           <div class="rule is-in mt-6"></div>
           <div id="sumBody" class="mt-6"></div>
+          <div id="direct-request" hidden>
+            <button type="button" id="askBtn" class="btn btn-teal w-full mt-8 !min-h-[56px]" aria-expanded="false" aria-controls="reqForm"><span data-i18n="rq.open">Send a booking request</span><i data-lucide="arrow-right" class="arrow"></i></button>
+            <form id="reqForm" hidden class="mt-6 grid gap-4" novalidate>
+              <div><label class="block text-[14px] font-medium mb-1.5" for="rqName" data-i18n="rq.name">Your name</label><input class="input" id="rqName" name="guestName" autocomplete="name" maxlength="100" required></div>
+              <div><label class="block text-[14px] font-medium mb-1.5" for="rqPhone" data-i18n="rq.phone">Phone or WhatsApp, with country code</label><input class="input" id="rqPhone" name="guestPhone" type="tel" autocomplete="tel" maxlength="30" placeholder="+44 …"></div>
+              <div><label class="block text-[14px] font-medium mb-1.5" for="rqEmail" data-i18n="rq.email">Email</label><input class="input" id="rqEmail" name="guestEmail" type="email" autocomplete="email" maxlength="120"></div>
+              <div><label class="block text-[14px] font-medium mb-1.5" for="rqKids" data-i18n="rq.kids">How many of you are children?</label><select class="input" id="rqKids"></select></div>
+              <div><label class="block text-[14px] font-medium mb-1.5" for="rqNotes" data-i18n="rq.notes">Anything we should know? (optional)</label><textarea class="input" id="rqNotes" rows="3" maxlength="1200"></textarea></div>
+              <label class="flex gap-3 items-start text-[14px] cursor-pointer py-1"><input type="checkbox" id="rqAny" class="mt-0.5 w-5 h-5 shrink-0 accent-[#2E6E6A]"><span data-i18n="rq.any">Another suite is fine if this one is taken</span></label>
+              <label class="flex gap-3 items-start text-[14px] cursor-pointer py-1"><input type="checkbox" id="rqOk" required class="mt-0.5 w-5 h-5 shrink-0 accent-[#2E6E6A]"><span data-i18n="rq.gdpr">I agree that Sailor keeps these details to answer my request. We delete them whenever you ask.</span></label>
+              <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Website <input name="website" id="rqSite" tabindex="-1" autocomplete="off"></label></div>
+              <p id="rqErr" role="alert" class="text-[14px] text-[#A2462E]" hidden></p>
+              <button class="btn btn-teal w-full !min-h-[56px]" id="rqSend"><span data-i18n="rq.send">Send request</span></button>
+              <p class="text-[13px] text-mist" data-i18n="rq.note">This is a request, not a booking. The owners check every request personally and reply to confirm.</p>
+            </form>
+            <div id="reqDone" hidden tabindex="-1" class="mt-6 border-t hair pt-6"></div>
+          </div>
           <button type="button" id="reqBtn" class="btn btn-teal w-full mt-8 !min-h-[56px]"><i data-lucide="message-circle"></i><span data-i18n="sum.cta">Ask on WhatsApp</span></button>
           <p class="mt-4 text-[13px] text-mist flex items-start gap-2"><i data-lucide="shield-check" class="w-4 h-4 mt-[3px] shrink-0 text-teal"></i><span data-i18n="sum.trust">Nothing to pay until we confirm · Reply within 2 hours</span></p>
           <p class="label text-mist mt-8" data-i18n="sum.owners">Or talk to the owners</p>
@@ -675,7 +701,7 @@
     </div>
 
     <!-- Insider cards -->
-    <div class="mt-20 md:mt-28 grid md:grid-cols-3 gap-10 md:gap-8">
+    <div class="mt-20 md:mt-28 grid md:grid-cols-3 gap-10 md:gap-8" id="tips">
       <article class="reveal">
         <div class="unveil aspect-[4/3] overflow-hidden rounded-[4px]"><img loading="lazy" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1785054158917-83f04ff69e03?auto=format&fit=crop&w=900&q=80" alt="A small boat on clear turquoise water"></div>
         <p class="label text-mist mt-6" data-i18n="tip.k">Insider · 01</p>
@@ -738,6 +764,14 @@
   </div>
 </section>
 
+<!-- ═══════════ REVIEWS · stays hidden until the owners publish one ═══════════ -->
+<section id="reviews" hidden class="section">
+  <div class="wrap">
+    <h2 class="h2" data-i18n="rv.h">What guests <em>say.</em></h2>
+    <div id="reviewList" class="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12"></div>
+  </div>
+</section>
+
 <!-- ═══════════ 11 · FAQ ═══════════ -->
 <section id="faq" class="section">
   <div class="wrap grid lg:grid-cols-12 gap-12 lg:gap-10">
@@ -783,7 +817,9 @@
           <li id="ftPhones" class="flex flex-col items-start gap-3"></li>
           <li><a href="#" data-wa-direct class="link"><i data-lucide="message-circle" class="w-4 h-4"></i><span>WhatsApp</span></a></li>
           <li><a href="#" data-viber-direct class="link"><i data-lucide="phone-call" class="w-4 h-4"></i><span>Viber</span></a></li>
-          <li class="text-linen/70 flex gap-2"><i data-lucide="map-pin" class="w-4 h-4 mt-1 shrink-0"></i><span data-i18n="ft.addr">Vourvourou, 630 78, Sithonia, Halkidiki, Greece</span></li>
+          <li class="text-linen/70 flex gap-2"><i data-lucide="map-pin" class="w-4 h-4 mt-1 shrink-0"></i><a id="ftMap" data-i18n="ft.addr">Vourvourou, 630 78, Sithonia, Halkidiki, Greece</a></li>
+          <li id="ftMail" hidden><a class="link"><i data-lucide="mail" class="w-4 h-4"></i><span></span></a></li>
+          <li id="ftIg" hidden><a class="link" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </div>
       <div class="md:col-span-4 text-[15px]">
@@ -840,7 +876,10 @@ const EXTRAS = [
   { id: 'late',  img: 'images/common/pool-umbrella.jpg' }
 ];
 // Local property photos are referenced by path; anything else is an Unsplash photo id (area imagery)
-const IMG = (id, w = 1400) => id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+// Photos uploaded in the admin have keys that start with m/ and come from /media.
+const cms = { live: false, version: null, media: '/media', rates: [], open: { start: '05-01', end: '10-31' }, gallery: {}, est: null };
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const IMG = (id, w = 1400) => id.startsWith('m/') ? `${cms.media}/${id}` : id.startsWith('https:') ? `${id}?auto=format&fit=crop&w=${w}&q=80` : id.includes('/') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 /* ════════════════ i18n ════════════════ */
 const EL = {
@@ -870,7 +909,7 @@ const EL = {
   'dir.th':'Απευθείας κράτηση ή πλατφόρμες','dir.col1':'Πλατφόρμες','dir.col2':'Απευθείας','dir.r2':'Αλλαγή ημερομηνιών','dir.r2a':'Εξαρτάται από την τιμή που κλείσατε','dir.r2b':'Κάνουμε ό,τι μπορούμε να μεταφέρουμε τη διαμονή σας','dir.r3':'Καλάθι καλωσορίσματος','dir.r3b':'Περιλαμβάνεται','dir.r4':'Ώρα check-in','dir.r4a':'Σταθερό ωράριο','dir.r4b':'Ευέλικτο κατόπιν αιτήματος','dir.r5':'Με ποιον μιλάτε','dir.r5a':'Τηλεφωνικό κέντρο','dir.r5b':'Ο οικοδεσπότης, στο WhatsApp',
   'dir.foot':'Καλέστε ή στείλτε μας μήνυμα και θα σας πούμε την ακριβή τιμή για τις ημερομηνίες σας.',
   'stay.label':'Σχεδιάστε τη διαμονή','stay.h':'Διαλέξτε ημερομηνίες <em>και μιλήστε μαζί μας</em> απευθείας.',
-  'cal.hint':'Πατήστε την άφιξη και μετά την αναχώρηση.','cal.avail':'Διαθέσιμο','cal.booked':'Κλεισμένο','cal.high':'Υψηλή περίοδος','cal.min':'Ελάχιστη διαμονή 3 βράδια','cal.clear':'Καθαρισμός',
+  'cal.hint':'Πατήστε την άφιξη και μετά την αναχώρηση.','cal.avail':'Ανοιχτές ημερομηνίες','cal.booked':'Κλεισμένο','cal.high':'Υψηλή περίοδος','cal.min':'Ελάχιστη διαμονή 3 βράδια','cal.clear':'Καθαρισμός',
   'sum.title':'Η διαμονή σας','sum.cta':'Ρωτήστε στο WhatsApp','sum.owners':'Ή μιλήστε με τους ιδιοκτήτες','sum.trust':'Δεν πληρώνετε τίποτα πριν επιβεβαιώσουμε · Απάντηση εντός 2 ωρών',
   'sh.label':'Η ακτή','sh.h':'Ό,τι αξίζει είναι <em>σε απόσταση είκοσι λεπτών.</em>','sh.intro':'Ο κόλπος της Βουρβουρού προστατεύεται από τον Διάπορο και τα νησάκια του, γι’ αυτό η θάλασσα είναι ήρεμη τις περισσότερες μέρες. Αυτές είναι οι αποστάσεις, και όσα λέμε στους φίλους μας.','sh.scale':'Κόλπος Βουρβουρού · όχι υπό κλίμακα',
   'tip.k':'Συμβουλή · 01','tip.k2':'Συμβουλή · 02','tip.k3':'Συμβουλή · 03',
@@ -885,6 +924,9 @@ const EL = {
   'cl.label':'Αναχώρηση','cl.h':'Τρεις σουίτες. Εννέα νησιά. <em>Οι δικές σας ημερομηνίες;</em>','cl.sub':'Οι καλοκαιρινές εβδομάδες κλείνουν πρώτες. Καλέστε ή στείλτε μας τις ημερομηνίες σας. Δεν χρεώνεστε πριν επιβεβαιώσουμε.','ct.call':'Καλέστε μας',
   'ft.tag':'Τρεις σουίτες δίπλα στην πισίνα, πάνω από την ακτή της Βουρβουρού.','ft.contact':'Επικοινωνία','ft.addr':'Βουρβουρού, 630 78, Σιθωνία, Χαλκιδική','ft.stay':'Η διαμονή','ft.hours':'Check-in 15:00–18:00 · Check-out έως 11:00','ft.season':'Ανοιχτά Μάιο–Οκτώβριο','ft.lic':'ΑΜΑ','ft.copy':'© 2027 Sailor Βουρβουρού',
   'mb.cta':'Επικοινωνία',
+  'rq.open':'Στείλτε αίτημα κράτησης','rq.name':'Το όνομά σας','rq.phone':'Τηλέφωνο ή WhatsApp','rq.email':'Email','rq.kids':'Πόσα είναι παιδιά;','rq.notes':'Κάτι που πρέπει να ξέρουμε; (προαιρετικό)',
+  'rq.any':'Δεχόμαστε και άλλη σουίτα αν αυτή είναι κλεισμένη','rq.gdpr':'Συμφωνώ να κρατήσει το Sailor αυτά τα στοιχεία για να απαντήσει στο αίτημά μου. Τα διαγράφουμε όποτε μας το ζητήσετε.','rq.send':'Αποστολή αιτήματος',
+  'rq.note':'Αυτό είναι αίτημα, όχι κράτηση. Οι ιδιοκτήτες ελέγχουν κάθε αίτημα προσωπικά και σας απαντούν για επιβεβαίωση.','rv.h':'Τι λένε <em>οι επισκέπτες.</em>',
 };
 
 // Strings used by scripts
@@ -894,7 +936,10 @@ const S = {
     nights: n => n === 1 ? '1 night' : `${n} nights`,
     empty: 'Choose your dates and send them to us. We’ll reply with availability and your rate.', minErr: n => `This period needs at least ${n} nights.`, closed: 'Closed for the season. We reopen in May.',
     extras: 'Extras', arrive: 'Arrive', depart: 'Depart', added: 'Added', add: 'Add to request',
-    mbIdle: 'Call, WhatsApp or Viber', call: 'Call',
+    mbIdle: 'Call, WhatsApp or Viber', call: 'Call', minLabel: n => `Minimum stay ${n} ${n === 1 ? 'night' : 'nights'}`,
+    est: 'Estimated total', perNight: 'per night', estNote: 'An estimate. The owners confirm the dates and the final rate personally.', noPrice: 'The owners will confirm your rate and availability personally.', none: 'None',
+    err: { name: 'Please tell us your name.', contact_required: 'Please leave a phone number or an email so we can reply.', consent_required: 'Please tick the box so we can keep your details and reply.', email: 'Please check your email address.', phone: 'Please check your phone number.', min_nights: n => `These dates need at least ${n} nights.`, closed: 'We’re closed on some of those dates.', unavailable: 'Those dates are taken. Please try others.', capacity: 'That suite is too small for your group.', too_many_requests: 'You’ve sent a few requests already. Please message us on WhatsApp instead.', other: 'Your request didn’t go through. Please try again, or message us on WhatsApp.' },
+    doneH: 'Request sent.', doneB: 'The owners will check your dates and reply to you personally. Your request number is', doneWa: 'Tell us on WhatsApp too', doneMsg: (c, d) => `Hello! I just sent request ${c} on your website for ${d.suite}, ${d.a} to ${d.b}, ${d.g} guests.`,
     msg: d => d.a ? `Hello! I'd like to ask about ${d.suite} from ${d.a} to ${d.b} (${d.n} nights) for ${d.g} guests.${d.extras ? ` Extras: ${d.extras}.` : ''} Is it available, and what would the rate be?` : `Hello! I'd like to ask about availability at ${d.suite} for ${d.g} guests.`
   },
   el: {
@@ -902,7 +947,10 @@ const S = {
     nights: n => n === 1 ? '1 βράδυ' : `${n} βράδια`,
     empty: 'Διαλέξτε ημερομηνίες και στείλτε τες μας. Θα σας απαντήσουμε για διαθεσιμότητα και τιμή.', minErr: n => `Αυτή η περίοδος θέλει τουλάχιστον ${n} βράδια.`, closed: 'Κλειστά για τη σεζόν. Ανοίγουμε ξανά τον Μάιο.',
     extras: 'Επιπλέον', arrive: 'Άφιξη', depart: 'Αναχώρηση', added: 'Προστέθηκε', add: 'Προσθήκη',
-    mbIdle: 'Τηλέφωνο, WhatsApp ή Viber', call: 'Κλήση',
+    mbIdle: 'Τηλέφωνο, WhatsApp ή Viber', call: 'Κλήση', minLabel: n => `Ελάχιστη διαμονή ${n} ${n === 1 ? 'βράδυ' : 'βράδια'}`,
+    est: 'Εκτίμηση συνόλου', perNight: 'το βράδυ', estNote: 'Ενδεικτική τιμή. Οι ιδιοκτήτες επιβεβαιώνουν προσωπικά τις ημερομηνίες και την τελική τιμή.', noPrice: 'Οι ιδιοκτήτες θα σας επιβεβαιώσουν προσωπικά την τιμή και τη διαθεσιμότητα.', none: 'Κανένα',
+    err: { name: 'Γράψτε μας το όνομά σας.', contact_required: 'Αφήστε ένα τηλέφωνο ή email για να σας απαντήσουμε.', consent_required: 'Τσεκάρετε το κουτάκι για να κρατήσουμε τα στοιχεία σας και να απαντήσουμε.', email: 'Ελέγξτε το email σας.', phone: 'Ελέγξτε το τηλέφωνό σας.', min_nights: n => `Αυτές οι ημερομηνίες θέλουν τουλάχιστον ${n} βράδια.`, closed: 'Είμαστε κλειστά κάποιες από αυτές τις ημερομηνίες.', unavailable: 'Αυτές οι ημερομηνίες είναι κλεισμένες. Δοκιμάστε άλλες.', capacity: 'Αυτή η σουίτα είναι μικρή για την παρέα σας.', too_many_requests: 'Έχετε στείλει ήδη μερικά αιτήματα. Στείλτε μας καλύτερα στο WhatsApp.', other: 'Το αίτημα δεν στάλθηκε. Δοκιμάστε ξανά ή στείλτε μας στο WhatsApp.' },
+    doneH: 'Το αίτημα στάλθηκε.', doneB: 'Οι ιδιοκτήτες θα ελέγξουν τις ημερομηνίες και θα σας απαντήσουν προσωπικά. Ο αριθμός του αιτήματός σας είναι', doneWa: 'Πείτε μας το και στο WhatsApp', doneMsg: (c, d) => `Γεια σας! Μόλις έστειλα το αίτημα ${c} από το site για ${d.suite}, ${d.a} έως ${d.b}, ${d.g} άτομα.`,
     msg: d => d.a ? `Γεια σας! Θα ήθελα να ρωτήσω για το ${d.suite} από ${d.a} έως ${d.b} (${d.n} βράδια) για ${d.g} άτομα.${d.extras ? ` Επιπλέον: ${d.extras}.` : ''} Είναι διαθέσιμο και ποια είναι η τιμή;` : `Γεια σας! Θα ήθελα να ρωτήσω για διαθεσιμότητα στο ${d.suite} για ${d.g} άτομα.`
   }
 };
@@ -1038,15 +1086,18 @@ const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')
 const parseISO = s => { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const same = (a, b) => a && b && a.getTime() === b.getTime();
 const nightsBetween = (a, b) => Math.round((b - a) / 864e5);
-const season = d => { const m = d.getMonth() + 1; return (m === 5 || m === 10) ? 'shoulder' : (m === 6 || m === 9) ? 'mid' : m === 7 ? 'high' : m === 8 ? 'peak' : null; };
+// Open season as inclusive MM-DD limits, set by the owners
+const openDay = d => { const x = iso(d).slice(5), o = cms.open; return o.start <= o.end ? x >= o.start && x <= o.end : x >= o.start || x <= o.end; };
+const season = d => { if (!openDay(d)) return null; const m = d.getMonth() + 1; return (m === 5 || m === 10) ? 'shoulder' : (m === 6 || m === 9) ? 'mid' : m === 7 ? 'high' : m === 8 ? 'peak' : 'shoulder'; };
+const monthOpen = d => { for (let i = 1, n = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); i <= n; i++) if (openDay(new Date(d.getFullYear(), d.getMonth(), i))) return true; return false; };
 const isBooked = (d, suite) => (CONFIG.booked[suite] || []).some(([a, b]) => d >= parseISO(a) && d < parseISO(b));
 const nightOpen = (d, suite) => d >= today && season(d) && !isBooked(d, suite);
-const minStay = () => 3;
+const minStay = (d, suite = state.suite) => { const x = d && iso(d), r = x && cms.rates.find(r => r.suite_id === suite && r.start_date <= x && x < r.end_date); return r ? r.min_nights : SUITES[suite].min || 3; };
 const fmtDate = (d, opts = { day: 'numeric', month: 'short', year: 'numeric' }) => d.toLocaleDateString(locale(), opts);
 
 function firstOpenMonth() {
   let d = new Date(today.getFullYear(), today.getMonth(), 1);
-  for (let i = 0; i < 24; i++) { const last = new Date(d.getFullYear(), d.getMonth() + 1, 0); if (season(d) && last >= today) return d; d = new Date(d.getFullYear(), d.getMonth() + 1, 1); }
+  for (let i = 0; i < 24; i++) { const last = new Date(d.getFullYear(), d.getMonth() + 1, 0); if (monthOpen(d) && last >= today) return d; d = new Date(d.getFullYear(), d.getMonth() + 1, 1); }
   return d;
 }
 function rangeValid(a, b, suite) { for (let d = new Date(a); d < b; d = addDays(d, 1)) if (!nightOpen(d, suite)) return false; return true; }
@@ -1070,7 +1121,7 @@ function applyLang() {
   });
   $$('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (!EN['ph:' + k]) EN['ph:' + k] = el.placeholder; el.placeholder = state.lang === 'el' ? EL[k] : EN['ph:' + k]; });
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
-  renderGallery(false); renderTab(false); renderLocs(); renderRail(); renderFaq(); renderGuests(); renderCal(); renderSummary(); syncMobileBar();
+  renderGallery(false); renderTab(false); renderLocs(); renderRail(); renderFaq(); renderReviews(); renderSite(); renderKids(); renderGuests(); renderCal(); renderSummary(); syncMobileBar();
   icons();
 }
 function icons() { if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5 } }); }
@@ -1128,7 +1179,7 @@ function observe(root = document) { $$('.reveal, .unveil, .chart, .rule:not(.is-
 /* ════════════════ HERO BAR ════════════════ */
 const hSuite = $('#hSuite'), hIn = $('#hIn'), hOut = $('#hOut'), hGuests = $('#hGuests');
 function renderGuests() {
-  const max = hSuite.value === 'either' ? 5 : SUITES[hSuite.value].max;
+  const max = hSuite.value === 'either' ? Math.max(...Object.values(SUITES).map(x => x.max)) : SUITES[hSuite.value].max;
   const cur = Math.min(state.guests, max);
   hGuests.innerHTML = Array.from({ length: max }, (_, i) => `<option value="${i + 1}" ${i + 1 === cur ? 'selected' : ''}>${T().adults(i + 1)}</option>`).join('');
   $('#gLabel').textContent = T().guests(state.guests);
@@ -1156,7 +1207,8 @@ hOut.addEventListener('change', () => {
 });
 $('#heroBar').addEventListener('submit', e => { e.preventDefault(); if (hSuite.value === 'either') setSuite(fitSuite()); scrollToEl($('#stay')); });
 // Smallest suite that fits the party: Two (2), Three (3), One (4)
-function fitSuite() { return state.guests > 3 ? 'one' : state.guests > 2 ? 'three' : 'two'; }
+const bySize = () => Object.keys(SUITES).sort((a, b) => SUITES[a].max - SUITES[b].max);
+function fitSuite() { return bySize().find(s => SUITES[s].max >= state.guests) || bySize().at(-1); }
 
 /* ════════════════ SUITE ════════════════ */
 function setSuite(s) {
@@ -1165,17 +1217,20 @@ function setSuite(s) {
   $$('#staySeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.suite === s)));
   updateAll();
 }
-$$('#staySeg button').forEach(b => b.addEventListener('click', () => setSuite(b.dataset.suite)));
-$$('[data-reserve]').forEach(b => b.addEventListener('click', () => { setSuite(b.dataset.reserve); scrollToEl($('#stay')); }));
-$$('[data-inside]').forEach(b => b.addEventListener('click', () => { setTabSuite(b.dataset.inside); scrollToEl($('#inside')); }));
+// Picking a suite by name replaces "Either" in the top bar
+const pickSuite = s => { hSuite.value = s; setSuite(s); };
+$('#staySeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickSuite(b.dataset.suite); });
+$('#suites').addEventListener('click', e => {
+  const a = e.target.closest('[data-reserve]'), b = e.target.closest('[data-inside]');
+  if (a) { pickSuite(a.dataset.reserve); scrollToEl($('#stay')); } else if (b) { setTabSuite(b.dataset.inside); scrollToEl($('#inside')); }
+});
 $('#gMinus').addEventListener('click', () => { if (state.guests > 1) { state.guests--; updateAll(); } });
 $('#gPlus').addEventListener('click', () => {
   if (state.guests < SUITES[state.suite].max) { state.guests++; updateAll(); }
-  else if (state.suite === 'two') { state.guests = 3; setSuite('three'); }
-  else if (state.suite === 'three') { state.guests = 4; setSuite('one'); }
+  else { const next = bySize().find(s => SUITES[s].max > state.guests); if (next) { state.guests++; hSuite.value = next; setSuite(next); } }
 });
 
-function updateAll() { syncHero(); renderCal(); renderSummary(); syncMobileBar(); $('#gMinus').disabled = state.guests <= 1; saveStay(); }
+function updateAll() { syncHero(); fetchEstimate(); renderCal(); renderSummary(); syncMobileBar(); $('#gMinus').disabled = state.guests <= 1; saveStay(); }
 // Remember the stay so it survives the trip to WhatsApp and back (mobile browsers often reload the tab)
 function saveStay() {
   store.set('sailor.stay', JSON.stringify({ suite: state.suite, guests: state.guests, start: state.start ? iso(state.start) : null, end: state.end ? iso(state.end) : null, extras: [...state.extras] }));
@@ -1201,7 +1256,7 @@ function renderCal() {
     const first = new Date(m.getFullYear(), m.getMonth(), 1);
     const offset = (first.getDay() + 6) % 7;
     const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
-    const closedMonth = !season(first);
+    const closedMonth = !monthOpen(first);
     let cells = '';
     for (let i = 0; i < offset; i++) cells += '<span></span>';
     for (let d = 1; d <= days; d++) {
@@ -1224,6 +1279,7 @@ function renderCal() {
   }).join('');
   const min = new Date(today.getFullYear(), today.getMonth(), 1);
   $('#calPrev').disabled = state.view <= min; $('#calPrev').style.opacity = state.view <= min ? .3 : 1;
+  $('#calMin').textContent = T().minLabel(minStay(state.start || new Date(state.view.getFullYear(), state.view.getMonth(), 15)));
   paintRange();
 }
 // Updates selection classes on the existing buttons (never rebuilds the DOM, so taps are never lost)
@@ -1272,9 +1328,70 @@ function renderSummary() {
     </div>
     ${q.short ? `<p class="mt-5 text-[14px] text-[#A2462E] flex gap-2"><i data-lucide="info" class="w-4 h-4 mt-[3px] shrink-0"></i>${t.minErr(q.min)}</p>` : ''}
     <p class="pt-5 font-serif text-[30px] leading-none">${t.nights(q.n)} · ${t.guests(state.guests)}</p>
-    ${q.ex.length ? `<p class="mt-4 text-[14px] text-mist"><span class="label">${t.extras}</span><br>${q.ex.map(e => XTXT[e.id][state.lang][0]).join(' · ')}</p>` : ''}`;
+    ${q.ex.length ? `<p class="mt-4 text-[14px] text-mist"><span class="label">${t.extras}</span><br>${q.ex.map(e => XTXT[e.id][state.lang][0]).join(' · ')}</p>` : ''}
+    ${estimateHtml(q)}`;
   renderContact(); icons();
 }
+
+/* ════════════════ ESTIMATE ════════════════ */
+const stayKey = () => state.start && state.end ? [state.suite, iso(state.start), iso(state.end), state.guests].join('|') : '';
+async function api(path, body) {
+  const res = await fetch('/api/public/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await res.json(); if (!res.ok) throw Object.assign(new Error(data.error), { data }); return data;
+}
+let estTimer = 0;
+function fetchEstimate() {
+  clearTimeout(estTimer);
+  const key = stayKey(); if (!cms.live || !key || cms.est?.key === key) return;
+  estTimer = setTimeout(async () => {
+    try { const e = await api('estimate', { suiteId: state.suite, checkIn: iso(state.start), checkOut: iso(state.end), adults: state.guests, children: 0 }); if (stayKey() === key) { cms.est = { key, ...e }; renderSummary(); } } catch (e) {}
+  }, 200);
+}
+const money = n => state.lang === 'el' ? `${n.toLocaleString('el-GR')} €` : `€${n.toLocaleString('en-GB')}`;
+function estimateHtml(q) {
+  const e = cms.est, t = T();
+  if (!cms.live || q.short || !e || e.key !== stayKey()) return '';
+  if (e.problems.length) { const p = t.err[e.problems[0]]; return `<p class="mt-5 text-[14px] text-[#A2462E]">${typeof p === 'function' ? p(e.minNights) : p}</p>`; }
+  if (e.total == null) return `<p class="mt-4 text-[14px] text-mist">${t.noPrice}</p>`;
+  return `<div class="mt-5 pt-5 border-t hair"><ul class="text-[14px] text-mist grid gap-1.5">${e.breakdown.map(b => `<li class="flex justify-between gap-4 tnum"><span>${t.nights(b.nights)} × ${money(b.price)}</span><span>${money(b.nights * b.price)}</span></li>`).join('')}</ul>
+    <p class="mt-4 flex justify-between items-baseline gap-4"><span class="font-medium">${t.est}</span><span class="font-serif text-[34px] leading-none tnum">${money(e.total)}</span></p>
+    <p class="mt-3 text-[13px] text-mist">${t.estNote}</p></div>`;
+}
+
+/* ════════════════ REQUEST FORM ════════════════ */
+const reqForm = $('#reqForm'), askBtn = $('#askBtn');
+function renderKids() { const k = $('#rqKids'), cur = Math.min(+k.value || 0, state.guests - 1); k.innerHTML = Array.from({ length: state.guests }, (_, i) => `<option value="${i}" ${i === cur ? 'selected' : ''}>${i || T().none}</option>`).join(''); }
+function shake() { const c = $('#sumBody'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
+askBtn.addEventListener('click', () => {
+  if (!state.start || !state.end) { shake(); scrollToEl($('#calWrap'), -100); return; }
+  if (stayShort()) return;
+  if (cms.est?.key === stayKey() && cms.est.problems.length) return shake();
+  $('#rqAny').checked = hSuite.value === 'either'; renderKids();
+  reqForm.hidden = false; askBtn.hidden = true; askBtn.setAttribute('aria-expanded', 'true'); $('#rqName').focus();
+});
+function reqError(msg, field) { const p = $('#rqErr'); p.textContent = msg; p.hidden = !msg; $$('.input', reqForm).forEach(x => x.classList.toggle('err', x === field)); if (field) field.focus(); }
+reqForm.addEventListener('submit', async e => {
+  e.preventDefault(); const t = T(), v = id => $(id).value.trim();
+  if (!state.start || !state.end || stayShort()) { shake(); return scrollToEl($('#calWrap'), -100); }
+  if (!v('#rqName')) return reqError(t.err.name, $('#rqName'));
+  if (!v('#rqPhone') && !v('#rqEmail')) return reqError(t.err.contact_required, $('#rqPhone'));
+  if (!$('#rqEmail').validity.valid) return reqError(t.err.email, $('#rqEmail'));
+  if (!$('#rqOk').checked) return reqError(t.err.consent_required, $('#rqOk'));
+  reqError(''); const kids = +$('#rqKids').value || 0, send = $('#rqSend'); send.disabled = true; send.style.opacity = .6;
+  const extras = EXTRAS.filter(x => state.extras.has(x.id)).map(x => XTXT[x.id][state.lang][0]).join(', ');
+  const any = $('#rqAny').checked, d = { suite: SUITES[state.suite].name, a: fmtDate(state.start), b: fmtDate(state.end), g: state.guests };
+  try {
+    const r = await api('inquiries', { suiteId: any ? null : state.suite, checkIn: iso(state.start), checkOut: iso(state.end), adults: state.guests - kids, children: kids, guestName: v('#rqName'), guestPhone: v('#rqPhone'), guestEmail: v('#rqEmail'), guestLanguage: state.lang,
+      guestNotes: [any ? `${SUITES[state.suite].name} +` : '', extras ? `${t.extras}: ${extras}` : '', v('#rqNotes')].filter(Boolean).join('\n'), gdprConsent: true, website: $('#rqSite').value });
+    reqForm.reset(); reqForm.hidden = true; const done = $('#reqDone');
+    done.innerHTML = `<p class="font-serif text-[30px] leading-none">${t.doneH}</p><p class="mt-4 text-mist">${t.doneB}</p><p class="mt-2 font-medium text-[22px] tnum">${esc(r.requestCode)}</p>
+      <a class="btn btn-line w-full mt-6 !whitespace-normal text-center" target="_blank" rel="noopener" href="${esc(waLink(CONFIG.whatsapp, t.doneMsg(r.requestCode, d)))}"><i data-lucide="message-circle"></i><span>${t.doneWa}</span></a>`;
+    done.hidden = false; $('#reqBtn').hidden = true; done.focus({ preventScroll: true }); icons(); scrollToEl($('#sumCard'), -90);
+  } catch (x) {
+    const code = x.data?.details?.field === 'guestEmail' ? 'email' : x.data?.details?.field === 'guestPhone' ? 'phone' : x.message, m = t.err[code] ?? t.err.other;
+    reqError(typeof m === 'function' ? m(x.data?.details?.minNights ?? 3) : m, code === 'email' ? $('#rqEmail') : code === 'phone' ? $('#rqPhone') : null);
+  } finally { send.disabled = false; send.style.opacity = ''; }
+});
 
 /* ════════════════ CONTACT ════════════════ */
 const fmtPhone = p => '+' + p.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/, '$1 $2 $3 $4');
@@ -1300,10 +1417,13 @@ function renderContact() {
 function openExternal(url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
 function stayShort() { const q = quote(); if (q && q.short) { const c = $('#sumBody'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); return true; } return false; }
 $('#reqBtn').addEventListener('click', () => { if (stayShort()) return; saveStay(); openExternal(waLink(CONFIG.whatsapp, buildMsg().text)); });
+function renderLinks() {
 $$('[data-wa-direct]').forEach(a => { a.href = waLink(CONFIG.whatsapp); a.target = '_blank'; a.rel = 'noopener'; });
 $$('[data-viber-direct]').forEach(a => { a.href = viberLink(CONFIG.whatsapp); });
 $$('[data-tel-direct]').forEach(a => { a.href = 'tel:+' + CONFIG.phones[0]; });
 $('#ftPhones').innerHTML = CONFIG.phones.map(p => `<a href="tel:+${p}" class="link tnum"><i data-lucide="phone" class="w-4 h-4"></i><span>${fmtPhone(p)}</span></a>`).join('');
+}
+renderLinks();
 $('#lic2').textContent = CONFIG.licenseTwo;
 
 /* ════════════════ MOBILE BAR ════════════════ */
@@ -1330,9 +1450,9 @@ function renderGallery(animate = true) {
   $('#bento').innerHTML = items.map((g, i) => {
     const block = Math.floor(i / 4), cls = (block % 2 ? PATTERN_B : PATTERN_A)[i % 4];
     const w = cls.includes('row-span-2') ? 1400 : cls ? 1100 : 700;
-    return `<button type="button" class="tile ${cls} ${animate ? 'enter' : ''}" style="animation-delay:${i * 50}ms" data-i="${i}" aria-label="${g[state.lang] || g.alt?.[state.lang] || ''}">
-      <img loading="lazy" src="${IMG(g.id, w)}" alt="${g[state.lang] || g.alt?.[state.lang] || ''}" style="object-position:${g.pos || 'center'}" onload="this.classList.add('ld')" onerror="this.classList.add('ld')">
-      ${g[state.lang] ? `<span class="cap text-left text-[14px] leading-snug">${g[state.lang]}</span>` : ""}</button>`;
+    return `<button type="button" class="tile ${cls} ${animate ? 'enter' : ''}" style="animation-delay:${i * 50}ms" data-i="${i}" aria-label="${esc(g[state.lang] || g.alt?.[state.lang])}">
+      <img loading="lazy" src="${IMG(g.thumb && w < 800 ? g.thumb : g.id, w)}" alt="${esc(g[state.lang] || g.alt?.[state.lang])}" style="object-position:${g.pos || 'center'}" onload="this.classList.add('ld')" onerror="this.classList.add('ld')">
+      ${g[state.lang] ? `<span class="cap text-left text-[14px] leading-snug">${esc(g[state.lang])}</span>` : ""}</button>`;
   }).join('');
 }
 $('#chips').addEventListener('click', e => {
@@ -1375,7 +1495,7 @@ function trap(e, root) {
 /* ════════════════ TABS ════════════════ */
 let tabFront = 0;
 function setTabSuite(s) { state.tabSuite = s; $$('#inSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.suite === s))); renderTab(true); }
-$$('#inSeg button').forEach(b => b.addEventListener('click', () => setTabSuite(b.dataset.suite)));
+$('#inSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTabSuite(b.dataset.suite); });
 $('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (!t) return; state.tab = t.dataset.tab; renderTab(true); });
 $('#tabs').addEventListener('keydown', e => {
   if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
@@ -1383,19 +1503,25 @@ $('#tabs').addEventListener('keydown', e => {
   state.tab = n.dataset.tab; renderTab(true); n.focus();
 });
 function moveInk() { const a = $(`#tabs .tab[data-tab="${state.tab}"]`); if (!a) return; const ink = $('#tabInk'); ink.style.width = a.offsetWidth + 'px'; ink.style.transform = `translateX(${a.offsetLeft - $('#tabs').scrollLeft}px)`; }
+// The tab's usual photo, or the suite's first ones if the owners have since removed it
+function tabPhoto(tab, s) {
+  const usual = TABS[tab].img[s], own = cms.gallery[s];
+  if (!own || !own.length || own.includes(usual)) return usual || 'images/common/pool.jpg';
+  return own[Object.keys(TABS).indexOf(tab) % own.length];
+}
 function renderTab(animate) {
   const d = TABS[state.tab], c = d[state.lang], s = state.tabSuite;
   $$('#tabs .tab').forEach(t => { const on = t.dataset.tab === state.tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
   moveInk();
-  const specs = Array.isArray(c.s) ? c.s : c.s[s];
+  const specs = Array.isArray(c.s) ? c.s : c.s[s] || [];
   $('#tabText').innerHTML = `<div class="${animate ? 'panel-in' : ''}">
-    <p class="label text-mist">${SUITES[s].name}</p>
+    <p class="label text-mist">${esc(SUITES[s].name)}</p>
     <h3 class="h3 mt-4">${c.t}</h3>
     <p class="mt-5 lede">${c.b}</p>
-    <ul class="mt-8 border-t hair">${specs.map(x => `<li class="py-3.5 border-b hair flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span>${x}</li>`).join('')}</ul>
+    <ul class="mt-8 border-t hair">${specs.map(x => `<li class="py-3.5 border-b hair flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span>${esc(x)}</li>`).join('')}</ul>
     <button type="button" class="btn btn-ink mt-9" data-reserve-tab><span>${state.lang === 'el' ? EL['cta.reserve'] : 'Reserve'}</span><i data-lucide="arrow-right" class="arrow"></i></button></div>`;
-  $('[data-reserve-tab]').addEventListener('click', () => { setSuite(s); scrollToEl($('#stay')); });
-  const imgs = $$('#tabImgs img'), src = IMG(d.img[s], 1600), front = imgs[tabFront];
+  $('[data-reserve-tab]').addEventListener('click', () => { pickSuite(s); scrollToEl($('#stay')); });
+  const imgs = $$('#tabImgs img'), src = IMG(tabPhoto(state.tab, s), 1600), front = imgs[tabFront];
   if (front.getAttribute('src') === src) return icons();
   const back = imgs[1 - tabFront];
   back.alt = c.t; back.src = src;
@@ -1409,9 +1535,9 @@ addEventListener('resize', moveInk); $('#tabs').addEventListener('scroll', moveI
 /* ════════════════ SHORE ════════════════ */
 function renderLocs() {
   $('#locList').innerHTML = LOCS.map(l => `<li class="loc-row border-b hair py-4 flex items-baseline gap-5 cursor-default" data-pin="${l.pin}">
-    <span class="label text-brass w-6 shrink-0">${String(l.pin).padStart(2, '0')}</span>
-    <span class="flex-1 text-[17px]">${l[state.lang][0]}</span>
-    <span class="label text-mist text-right">${l[state.lang][1]}</span></li>`).join('');
+    <span class="label text-brass w-6 shrink-0">${l.pin ? String(l.pin).padStart(2, '0') : '·'}</span>
+    <span class="flex-1 text-[17px]">${l.url ? `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l[state.lang][0])}</a>` : esc(l[state.lang][0])}</span>
+    <span class="label text-mist text-right">${esc(l[state.lang][1])}</span></li>`).join('');
 }
 function hot(pin, on) { $$(`.pin[data-pin="${pin}"], .loc-row[data-pin="${pin}"]`).forEach(x => x.classList.toggle('hot', on)); }
 $('#locList').addEventListener('mouseover', e => { const r = e.target.closest('.loc-row'); $$('.hot').forEach(x => x.classList.remove('hot')); if (r) hot(r.dataset.pin, true); });
@@ -1459,6 +1585,136 @@ $('#faqList').addEventListener('click', e => {
   acc.dataset.open = String(on); b.setAttribute('aria-expanded', String(on));
 });
 
+/* ════════════════ CMS ════════════════
+   The page above is complete on its own. If the owners' content is available it is laid over it:
+   first from the last visit (instantly, before anything is drawn), then from the server if it has changed.
+   If the server can't be reached, the built-in content and the WhatsApp button keep working. */
+$$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (!(k in EN)) EN[k] = el.innerHTML; });
+const BASE = { seq: GALLERY.map(g => g.cat), en: { ...EN }, el: { ...EL }, num: { one: 1, two: 2, three: 3 }, max: { one: 5, two: 2, three: 3 }, bed: { en: structuredClone(TABS.bed.en.s), el: structuredClone(TABS.bed.el.s) }, pool: { en: TABS.pool.en.s, el: TABS.pool.el.s },
+  faq: FAQ.map(f => ({ en: [...f.en], el: [...f.el] })), closed: { en: S.en.closed, el: S.el.closed }, view: ['Sea & garden view', 'Θέα θάλασσα & κήπο'] };
+const put = (k, en, el) => { EN[k] = esc(en || el); EL[k] = esc(el || en); };
+const monthName = md => new Date(2024, +md.slice(0, 2) - 1, 1).toLocaleDateString('en-GB', { month: 'long' });
+const accusative = md => ['Ιανουάριο', 'Φεβρουάριο', 'Μάρτιο', 'Απρίλιο', 'Μάιο', 'Ιούνιο', 'Ιούλιο', 'Αύγουστο', 'Σεπτέμβριο', 'Οκτώβριο', 'Νοέμβριο', 'Δεκέμβριο'][+md.slice(0, 2) - 1];
+let reviews = [], site = null;
+
+/** A suite the page doesn't know yet gets a copy of an existing card. */
+function ensureSuite(id) {
+  if (BASE.num[id]) return;
+  BASE.num[id] = id; const src = $('[data-card="two"]'), c = src.cloneNode(true); c.dataset.card = id;
+  $$('[data-i18n]', c).forEach(x => { x.dataset.i18n = x.dataset.i18n.replace(/^s2\./, `s${id}.`); });
+  $('[data-reserve]', c).dataset.reserve = id; $('[data-inside]', c).dataset.inside = id; src.parentNode.append(c); observe(c.parentNode);
+  for (const [box, key] of [['#staySeg', 'suite'], ['#inSeg', 'suite'], ['#chips', 'filter']]) { const b = $(`${box} [data-${key}="two"]`), n = b.cloneNode(true); n.dataset[key] = id; n.setAttribute('aria-pressed', 'false'); box === '#chips' ? $('[data-filter="shore"]').before(n) : b.parentNode.append(n); }
+  const o = document.createElement('option'); o.value = id; $('#hSuite [value="either"]').before(o);
+}
+function layerSuites(list, amenities, set) {
+  const live = new Set(list.map(s => s.id));
+  Object.keys(SUITES).forEach(k => delete SUITES[k]);
+  list.forEach((s, i) => {
+    ensureSuite(s.id); const id = s.id, n = BASE.num[id], card = $(`[data-card="${id}"]`), P = k => `s${n}.${k}`;
+    SUITES[id] = { name: s.name_en, max: s.max_guests, min: s.default_min_nights };
+    put(P('name'), s.name_en, s.name_el); put(P('tag'), s.tagline_en, s.tagline_el); put(P('line'), s.description_en, s.description_el); put(P('sp3'), s.bed_config_en, s.bed_config_el);
+    if (s.max_guests === BASE.max[id]) { EN[P('sp1')] = BASE.en[P('sp1')]; EL[P('sp1')] = BASE.el[P('sp1')]; } else put(P('sp1'), `Up to ${s.max_guests} guests`, `Έως ${s.max_guests} άτομα`);
+    if (s.bedrooms > 1 || !s.size_sqm) put(P('sp2'), s.bedrooms === 1 ? '1 bedroom' : `${s.bedrooms} bedrooms`, s.bedrooms === 1 ? '1 υπνοδωμάτιο' : `${s.bedrooms} υπνοδωμάτια`); else put(P('sp2'), `${s.size_sqm} m²`, `${s.size_sqm} m²`);
+    card.style.order = i; const img = $('.unveil img', card), c = s.cover_image;
+    if (c) { const u = IMG(c.key); if (img.getAttribute('src') !== u) img.src = u; img.style.objectPosition = `${c.focalX}% ${c.focalY}%`; card.dataset.altEn = c.altEn; card.dataset.altEl = c.altEl; }
+    card.dataset.noteEn = s.availability_note_en || s.availability_note_el; card.dataset.noteEl = s.availability_note_el || s.availability_note_en;
+    cms.gallery[id] = s.gallery.map(p => p.key);
+    for (const [L, j] of [['en', 0], ['el', 1]]) {
+      const view = j ? s.view_label_el || s.view_label_en : s.view_label_en || s.view_label_el, beds = BASE.bed[L][id] ?? [''], staticBeds = BASE[L][P('sp3')], bedNow = j ? s.bed_config_el || s.bed_config_en : s.bed_config_en || s.bed_config_el;
+      TABS.pool[L].s = { ...(Array.isArray(TABS.pool[L].s) ? {} : TABS.pool[L].s), [id]: BASE.pool[L].map((x, k) => (k === 1 ? view : x)).filter(Boolean) };
+      TABS.bed[L].s = { ...TABS.bed[L].s, [id]: [staticBeds === esc(bedNow) ? beds[0] : bedNow, ...beds.slice(1)].filter(Boolean) };
+      TABS.details[L].s = { ...(Array.isArray(TABS.details[L].s) ? {} : TABS.details[L].s), [id]: [...s.amenities.map(a => amenities[a]?.[L]).filter(Boolean), `Check-in ${set.checkInTime}`, j ? `Check-out έως ${set.checkOutTime}` : `Check-out by ${set.checkOutTime}`] };
+    }
+  });
+  $$('[data-card]').forEach(c => (c.hidden = !live.has(c.dataset.card)));
+  $$('#staySeg [data-suite], #inSeg [data-suite], #chips [data-filter], #hSuite option').forEach(b => { const id = b.dataset.suite || b.dataset.filter || b.value; if (!BASE.num[id]) return; b.hidden = !live.has(id); if (SUITES[id]) { b.textContent = SUITES[id].name; b.style.order = ''; } });
+  for (const box of ['#staySeg', '#inSeg']) list.forEach(s => $(box).append($(`${box} [data-suite="${s.id}"]`)));
+  if (!SUITES[state.suite]) state.suite = list[0].id; if (!SUITES[state.tabSuite]) state.tabSuite = list[0].id;
+  if (state.filter !== 'all' && state.filter !== 'shore' && !SUITES[state.filter]) state.filter = 'all';
+}
+// Keeps the page's mix of suites and surroundings, and takes the photos of each in the owners' order
+function layerGallery(list, area) {
+  const q = Object.fromEntries([...list.map(s => [s.id, [...s.gallery]]), ['shore', [...(area ?? [])]]]), out = [];
+  const take = c => { const p = q[c]?.shift(); if (p) out.push({ id: p.key, thumb: p.thumbKey, cat: c, pos: `${p.focalX}% ${p.focalY}%`, en: p.captionEn || p.captionEl, el: p.captionEl || p.captionEn, alt: { en: p.altEn || p.altEl, el: p.altEl || p.altEn } }); };
+  BASE.seq.forEach(take); while (Object.values(q).some(x => x.length)) Object.keys(q).forEach(take);
+  if (out.length) GALLERY.splice(0, GALLERY.length, ...out);
+}
+function layerGuide(guide) {
+  const tips = guide.filter(g => g.featured).slice(0, 3), rows = guide.filter(g => !g.featured);
+  $$('#tips > article').forEach((a, i) => {
+    const g = tips[i]; a.hidden = !g; if (!g) return;
+    put(`tip${i + 1}.t`, g.title_en, g.title_el); put(`tip${i + 1}.b`, g.description_en, g.description_el);
+    if (g.maps_url) for (const D of [EN, EL]) D[`tip${i + 1}.t`] = `<a class="link" href="${esc(g.maps_url)}" target="_blank" rel="noopener">${D[`tip${i + 1}.t`]}</a>`;
+    const img = $('img', a); if (g.image) { const u = IMG(g.image.key, 900); if (img.getAttribute('src') !== u) img.src = u; img.style.objectPosition = `${g.image.focalX}% ${g.image.focalY}%`; }
+  });
+  $('#tips').hidden = !tips.length;
+  LOCS.splice(0, LOCS.length, ...rows.map(g => ({ pin: +(g.id.match(/^place-(\d)$/)?.[1] ?? 0), url: g.maps_url, en: [g.title_en, g.distance_label || g.distance_label_el], el: [g.title_el, g.distance_label_el || g.distance_label] })));
+  $$('.pin').forEach(p => { p.style.display = LOCS.some(l => l.pin === +p.dataset.pin) ? '' : 'none'; });
+}
+function layerSettings(set, rates) {
+  site = set; cms.open = set.seasonOpenDates ?? cms.open; const { start, end } = cms.open;
+  CONFIG.phones = [set.phone, set.phone2].filter(Boolean); CONFIG.whatsapp = set.whatsappNumber || CONFIG.phones[0] || CONFIG.whatsapp; if (!CONFIG.phones.length) CONFIG.phones = [CONFIG.whatsapp];
+  put('ft.hours', `Check-in ${set.checkInTime} · Check-out by ${set.checkOutTime}`, `Check-in ${set.checkInTime} · Check-out έως ${set.checkOutTime}`);
+  put('ft.season', `Open ${monthName(start)} to ${monthName(end)}`, `Ανοιχτά ${accusative(start)}–${accusative(end)}`);
+  S.en.closed = BASE.closed.en.replace('May', monthName(start)); S.el.closed = BASE.closed.el.replace('Μάιο', accusative(start));
+  if (set.directBookingPerkEn) EN['hero.value'] = BASE.en['hero.value'].replace('Welcome basket on arrival', () => esc(set.directBookingPerkEn));
+  if (set.directBookingPerkEl) EL['hero.value'] = BASE.el['hero.value'].replace('Καλάθι καλωσορίσματος', () => esc(set.directBookingPerkEl));
+  const [a, b] = String(set.checkInTime).split(/\s*[–-]\s*/), hours = { en: b ? `between ${a} and ${b}` : `from ${a}`, el: b ? `από ${a} έως ${b}` : `από ${a}` };
+  const mins = [...new Set([...rates.map(r => r.min_nights), ...Object.values(SUITES).map(s => s.min)])].sort((x, y) => x - y), lo = mins[0], hi = mins.at(-1);
+  FAQ.forEach((f, i) => {
+    const o = BASE.faq[i]; f.en = [...o.en]; f.el = [...o.el];
+    f.en[1] = f.en[1].replace('between 15:00 and 18:00', () => esc(hours.en)).replace('check-out by 11:00', () => `check-out by ${esc(set.checkOutTime)}`); f.el[1] = f.el[1].replace('από 15:00 έως 18:00', () => esc(hours.el)).replace('check-out έως 11:00', () => `check-out έως ${esc(set.checkOutTime)}`);
+    if (o.en[0].includes('pool open') && set.poolHours) { f.en[1] += ` Hours: ${esc(set.poolHours)}.`; f.el[1] += ` Ώρες: ${esc(set.poolHours)}.`; }
+    if (o.en[0].includes('minimum stay') && lo) { f.en[1] = lo === hi ? `${S.en.nights(lo)}, all season.` : `From ${lo} to ${S.en.nights(hi)}, depending on the season.`; f.el[1] = lo === hi ? `${S.el.nights(lo)}, όλη τη σεζόν.` : `Από ${lo} έως ${S.el.nights(hi)}, ανάλογα με την περίοδο.`; }
+  });
+  const h = set.heroGallery?.[0], img = $('#heroImg');
+  if (h) { img.style.objectPosition = `${h.focalX}% ${h.focalY}%`; if (!img.src.startsWith(new URL(IMG(h.key).split('?')[0], location).href)) { img.removeAttribute('srcset'); img.src = IMG(h.key, 2000); } }
+}
+function renderReviews() {
+  $('#reviews').hidden = !reviews.length; if (!reviews.length) return;
+  const src = { google: 'Google', booking: 'Booking.com', airbnb: 'Airbnb', direct: state.lang === 'el' ? 'Απευθείας κράτηση' : 'Direct booking' };
+  $('#reviewList').innerHTML = reviews.slice(0, 6).map(r => `<figure><blockquote class="font-serif text-[clamp(1.3rem,1.8vw,1.6rem)] leading-[1.3]">${esc(state.lang === 'el' ? r.quote_el || r.quote_en : r.quote_en || r.quote_el)}</blockquote>
+    <figcaption class="mt-5 text-[14px] text-mist"><span class="text-ink font-medium">${esc(r.guest_name)}</span>${r.guest_country ? ', ' + esc(r.guest_country) : ''}<br>${r.rating}/5 · ${src[r.source]}${r.stay_month ? ' · ' + esc(r.stay_month) : ''}</figcaption></figure>`).join('');
+}
+// Parts of the page that depend on both the settings and the language
+function renderSite() {
+  $('#legendBooked').hidden = !cms.blocks; $('#legendBooked').style.display = cms.blocks ? 'flex' : '';
+  if (!site) return; const el = state.lang === 'el', pick = (a, b) => (el ? b || a : a || b);
+  const b = site.seasonBanner ?? {}, t = pick(b.textEn, b.textEl), box = $('#seasonBanner'); box.hidden = !(b.enabled && t); box.textContent = t || '';
+  $$('[data-card]').forEach(c => { const d = c.dataset, n = $('[data-note]', c), x = el ? d.noteEl : d.noteEn; n.hidden = !x; n.textContent = x || ''; const alt = pick(d.altEn, d.altEl); if (alt) $('.unveil img', c).alt = alt; });
+  const m = $('#ftMail'), g = $('#ftIg'), map = $('#ftMap');
+  m.hidden = !site.email; if (site.email) { $('a', m).href = 'mailto:' + site.email; $('span', m).textContent = site.email; }
+  g.hidden = !site.instagramUrl; if (site.instagramUrl) $('a', g).href = site.instagramUrl;
+  if (site.googleMapsUrl) { map.href = site.googleMapsUrl; map.target = '_blank'; map.rel = 'noopener'; map.className = 'link'; } else { map.removeAttribute('href'); map.className = ''; }
+  const seo = pick(site.seoEn?.title && site.seoEn, site.seoEl?.title && site.seoEl); if (seo) { document.title = seo.title; if (seo.description) $('meta[name="description"]').content = seo.description; }
+}
+function layerSchema(list, rates, set) {
+  const ld = JSON.parse($('#ld').textContent), prices = [...rates.map(r => r.nightly_price_eur), ...list.map(s => s.base_price_eur)].filter(Boolean), time = x => String(x).match(/\d{1,2}:\d{2}/)?.[0];
+  Object.assign(ld, { url: location.origin + '/', image: list.map(s => s.cover_image && new URL(IMG(s.cover_image.key), location).href).filter(Boolean), description: set.seoEn?.description || ld.description, telephone: CONFIG.phones.map(p => '+' + p), checkinTime: time(set.checkInTime), checkoutTime: time(set.checkOutTime), numberOfRooms: list.length,
+    containsPlace: list.map(s => ({ '@type': 'Suite', name: s.name_en, description: s.description_en, numberOfBedrooms: s.bedrooms, occupancy: { '@type': 'QuantitativeValue', maxValue: s.max_guests }, ...(s.size_sqm ? { floorSize: { '@type': 'QuantitativeValue', value: s.size_sqm, unitCode: 'MTK' } } : {}) })) });
+  if (prices.length) ld.priceRange = `€${Math.min(...prices)}–€${Math.max(...prices)}`; if (set.googleMapsUrl) ld.hasMap = set.googleMapsUrl; if (set.instagramUrl) ld.sameAs = [set.instagramUrl];
+  $('#ld').textContent = JSON.stringify(ld).replace(/</g, '\\u003c');
+}
+function layer(d) {
+  cms.media = d.mediaBase; cms.version = d.contentVersion; cms.rates = d.seasonalRates; cms.est = null; cms.blocks = !!d.blockedDates; reviews = d.testimonials;
+  CONFIG.booked = {}; (d.blockedDates ?? []).forEach(b => (CONFIG.booked[b.suite_id] ??= []).push([b.start_date, b.end_date]));
+  layerSuites(d.suites, d.amenities, d.settings); layerGallery(d.suites, d.settings.areaGallery); layerGuide(d.localGuide); layerSettings(d.settings, d.seasonalRates); layerSchema(d.suites, d.seasonalRates, d.settings); renderLinks();
+}
+const CACHE = 'sailor.cms.1';
+try { const c = JSON.parse(store.get(CACHE) || 'null'); if (c?.ready) layer(c); } catch (e) { store.set(CACHE, ''); }
+async function refreshContent() {
+  let d; try { const res = await fetch('/api/public/bootstrap'); if (!res.ok) return; d = await res.json(); } catch (e) { return; }
+  if (!d.ready) return store.set(CACHE, '');
+  const same = cms.version === d.contentVersion && cms.blocks === !!d.blockedDates; cms.live = true;
+  $('#direct-request').hidden = false; $('#reqBtn').classList.replace('btn-teal', 'btn-line'); $('#reqBtn').classList.replace('mt-8', 'mt-3');
+  if (!same) {
+    layer(d); store.set(CACHE, JSON.stringify(d));
+    if (state.start && (!nightOpen(state.start, state.suite) || (state.end && !rangeValid(state.start, state.end, state.suite)))) state.start = state.end = null;
+    state.guests = Math.min(state.guests, SUITES[state.suite].max); applyLang(); syncHero(); observe();
+  }
+  $$('#staySeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.suite === state.suite))); fetchEstimate();
+}
+
 /* ════════════════ INIT ════════════════ */
 state.view = firstOpenMonth();
 restoreStay();
@@ -1469,6 +1725,7 @@ renderTab(false);
 observe();
 requestAnimationFrame(moveInk);
 addEventListener('load', moveInk);
+refreshContent();
 })();
 </script>
 </body>
