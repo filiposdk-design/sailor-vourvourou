@@ -12,6 +12,7 @@
     "build": "npm run check && wrangler deploy --dry-run --outdir dist",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "secrets": "node scripts/secrets.mjs",
     "hash-password": "node scripts/hash-password.mjs",
     "deploy": "npm run check && npm run db:migrate:remote && wrangler deploy"
   },

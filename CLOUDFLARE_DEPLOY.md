@@ -49,23 +49,11 @@ npm run db:migrate:remote
 npm run deploy
 ```
 
-**6. Set the two secrets.** The first command asks for the owner's password (12+ characters) and prints a line starting
-with `pbkdf2:`. Paste that line when the second command asks.
+**6. Set the two secrets.** Open sailor → Settings → Variables and secrets in the dashboard, then run this. It asks for the
+owner's password and copies each value for you to paste, as type **Secret**.
 
 ```powershell
-npm run --silent hash-password
-```
-```powershell
-npx wrangler secret put ADMIN_PASSWORD_HASH
-```
-
-The next command prints a random value; paste it into the one after.
-
-```powershell
-node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
-```
-```powershell
-npx wrangler secret put SESSION_SECRET
+npm run secrets
 ```
 
 **7. Fill it in.** Open `/admin/`, sign in, and tap **Εισαγωγή από το site**. Until then the website shows its built-in
@@ -75,7 +63,7 @@ content and the WhatsApp button, exactly as before. Then add prices, the IBAN an
 
 - **Code:** push to `main`.
 - **Database changes:** add `migrations/0002_….sql` and push. The deploy applies it first.
-- **New password:** repeat the first two commands of step 6. Everyone is signed out.
+- **New password:** repeat step 6. Everyone is signed out.
 - **Undo a bad deploy:** `npx wrangler rollback`
 - **Backup:** `npx wrangler d1 export sailor-db --remote --output backup.sql`. The file holds guest details, so keep it private.
 
