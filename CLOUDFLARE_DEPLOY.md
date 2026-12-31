@@ -3,8 +3,11 @@
 One Worker (`sailor`) serves the website, `/admin`, the API and the photos. Content lives in D1, photos in R2.
 Everything runs in the client's Cloudflare account, which is pinned as `account_id` in `wrangler.jsonc`.
 
-Pushing to `main` deploys by itself. **Do steps 1–5 before merging the CMS into `main`**: without a real
-`database_id` the build fails (the site that is already live simply stays as it is).
+Pushing to `main` deploys by itself: Cloudflare runs `npx wrangler d1 migrations apply DB --remote && npx wrangler deploy`
+(set under sailor → Settings → Builds). If a step fails, the version already live stays up.
+
+**Already done on 31 December 2026, in the dashboard:** the database (`sailor-db`, stored in the EU), the photo store
+(`sailor-media`) and the deploy command above. The steps below are for setting it all up again somewhere else.
 
 ## First-time setup (about 10 minutes)
 
@@ -24,7 +27,7 @@ npx wrangler whoami
 edit the config for you, answer no.
 
 ```powershell
-npx wrangler d1 create sailor-db
+npx wrangler d1 create sailor-db --jurisdiction eu
 ```
 
 **3. Create the photo store.** R2 must be switched on once in the dashboard (Storage & databases → R2). Cloudflare asks
@@ -71,7 +74,7 @@ content and the WhatsApp button, exactly as before. Then add prices, the IBAN an
 ## Later changes
 
 - **Code:** push to `main`.
-- **Database changes:** add `migrations/0002_….sql`, run `npm run db:migrate:remote`, then push.
+- **Database changes:** add `migrations/0002_….sql` and push. The deploy applies it first.
 - **New password:** repeat the first two commands of step 6. Everyone is signed out.
 - **Undo a bad deploy:** `npx wrangler rollback`
 - **Backup:** `npx wrangler d1 export sailor-db --remote --output backup.sql`. The file holds guest details, so keep it private.

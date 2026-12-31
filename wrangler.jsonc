@@ -18,8 +18,8 @@
     {
       "binding": "DB",
       "database_name": "sailor-db",
-      // Replace with the id printed by `npx wrangler d1 create sailor-db` (see CLOUDFLARE_DEPLOY.md).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // sailor-db in the client's account, stored in the EU.
+      "database_id": "9471ca65-515a-4bf4-a1fb-2412649cb566",
       "migrations_dir": "migrations"
     }
   ],
