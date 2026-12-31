@@ -1,8 +1,27 @@
 {
-  // Cloudflare deploy settings: serves this folder as a static site.
-  // .assetsignore limits what is published to index.html and images/.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // One Worker serves everything: the website and /admin (static files in public/),
+  // the API under /api/*, and uploaded photos under /media/*.
   "name": "sailor",
-  "compatibility_date": "2026-12-30",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-15",
   "workers_dev": true,
-  "assets": { "directory": "./" }
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/media/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sailor-db",
+      // Replace with the id printed by `npx wrangler d1 create sailor-db` (see CLOUDFLARE_DEPLOY.md).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "sailor-media" }]
+  // Secrets (never in this file): ADMIN_PASSWORD_HASH, SESSION_SECRET.
+  // Optional, for Cloudflare Access: ACCESS_TEAM_DOMAIN, ACCESS_AUD. Optional: R2_PUBLIC_URL.
 }

@@ -84,7 +84,7 @@
   grid.innerHTML = ORDER.map((f, i) => {
     const id = 'P' + pad(i + 1), a = ans[f] || {};
     return `<article class="card ${a.s ? 'done' : ''}" data-f="${f}">
-      <div class="ph"><img loading="lazy" src="images/${f}.jpg" alt="Φωτογραφία ${id}"><span class="num">${id}</span></div>
+      <div class="ph"><img loading="lazy" src="../public/images/${f}.jpg" alt="Φωτογραφία ${id}"><span class="num">${id}</span></div>
       <div class="body">
         <p class="q">Σε ποιο ανήκει;</p>
         <div class="opts" role="radiogroup" aria-label="${id}">
